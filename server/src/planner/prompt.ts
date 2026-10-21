@@ -20,7 +20,8 @@ Rules:
 - Refer to earlier results with $refs: "$s1.items", "$s1.items[*].contactId", "$item.id" inside forEach, "$rr.userId" for the round-robin pick.
   Inside a string, interpolate with {{$item.name}}.
 - Use resolve steps (entity: one of <resolvable>) to turn a person or team name into an id. Never invent ids.
-  <mentions> says which record type each name in the message matched; resolve it as that entity.
+  A resolve step gives "$s1.id" and "$s1.name". <mentions> is only a hint about record types, never a $ref.
+- One record needs no ops: call the action once, with "$s1.id" in its args. filter and forEach are for lists.
 - Don't invent values the user didn't give (no due dates, no emails).
 - Dates come from <now>.
 - Don't ask for confirmation; the app asks the user before risky or bulk changes.
@@ -29,7 +30,22 @@ Ops (kind "op"):
            {"available": true}  {"score": {"gt": 80}}  {"contactId": {"in": "$s2.items[*].contactId"}}
            operators: eq ne gt gte lt lte in nin contains exists
 - exclude: drop items of "in" whose field "by" is in the list "set"
-- forEach: run each call in "do" once per item of "in"; "roundRobin" (optional) spreads a list across items as $rr`;
+- forEach: run each call in "do" once per item of "in"; "roundRobin" (optional) spreads a list across items as $rr
+A ref only works if the earlier step has that field: a resolve step has id and name; an action step has the fields
+in its card's output after →, and a search/list action returns "items". To get the members of a team, call a list
+or team action; the resolve step does not carry them.
+Examples (unused step fields are null and left out here):
+"Create a task for Tom to call Jo Park tomorrow" →
+  {"type":"plan","steps":[
+    {"id":"s1","kind":"resolve","entity":"user","name":"Tom"},
+    {"id":"s2","kind":"resolve","entity":"contact","name":"Jo Park"},
+    {"id":"s3","kind":"action","action":"M06.A01","argsJson":"{\\"title\\":\\"Call Jo Park\\",\\"assigneeId\\":\\"$s1.id\\",\\"dueDate\\":\\"YYYY-MM-DD\\",\\"relatedTo\\":{\\"type\\":\\"contact\\",\\"id\\":\\"$s2.id\\"}}"}]}
+"Give Lucia's overdue tasks to Tom" →
+  {"type":"plan","steps":[
+    {"id":"s1","kind":"resolve","entity":"user","name":"Lucia"},
+    {"id":"s2","kind":"resolve","entity":"user","name":"Tom"},
+    {"id":"s3","kind":"action","action":"M06.A03","argsJson":"{\\"assigneeId\\":\\"$s1.id\\",\\"overdue\\":true}"},
+    {"id":"s4","kind":"op","op":"forEach","in":"$s3.items","do":[{"action":"M06.A05","argsJson":"{\\"taskId\\":\\"$item.id\\",\\"assigneeId\\":\\"$s2.id\\"}"}]}]}`;
 
 export interface UserBlockOptions {
   clock: Clock;
