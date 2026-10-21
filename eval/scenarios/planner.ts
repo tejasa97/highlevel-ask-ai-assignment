@@ -1,0 +1,355 @@
+// Planner scenarios: one message each, run end to end (retrieve → plan → compile → execute, risky steps
+// auto-approved) on a fresh seeded store, then graded on the outcome and the store's state.
+// TypeScript rather than YAML (PLAN.md §5): state checks are predicates over the store, and the repo has no YAML parser.
+//
+// Written from the seed and the action cards, not from planner failures, and kept apart from anything
+// in the planner prompt. "dev" scenarios may guide changes; "test" ones are only for reporting.
+import type { Store } from "../../server/src/store/db.js";
+import type { Fixtures } from "../../server/src/store/fixtures.js";
+
+export type Category = "direct" | "indirect" | "multi" | "ambiguous" | "unsupported";
+
+/**
+ * - done: a plan runs to "done" and the check passes
+ * - read: a plan of reads only (or an answer) that calls at least one of `reads`
+ * - clarify: the planner asks, or the executor stops on an ambiguous name; nothing is written
+ * - unsupported: the planner says it can't; nothing is written
+ */
+export type Expect =
+  | { outcome: "done"; check: (h: Helpers) => string | undefined }
+  | { outcome: "read"; reads: string[] }
+  | { outcome: "clarify" }
+  | { outcome: "unsupported" };
+
+export interface Scenario {
+  id: string;
+  split: "dev" | "test";
+  category: Category;
+  message: string;
+  setup?: (f: Fixtures) => void;
+  expect: Expect;
+}
+
+type Doc = { id: string } & Record<string, any>;
+
+export class Helpers {
+  constructor(readonly store: Store) {}
+  all(entity: string, where: (d: Doc) => boolean = () => true): Doc[] {
+    return this.store.all(entity).filter(where) as Doc[];
+  }
+  one(entity: string, name: string): Doc {
+    const hits = this.all(entity, (d) => d.name === name || d.title === name);
+    if (hits.length !== 1) throw new Error(`scenario bug: ${hits.length} ${entity} named "${name}"`);
+    return hits[0]!;
+  }
+  uid(name: string): string {
+    return this.one("users", name).id;
+  }
+}
+
+/** Fails with the first message whose condition is false. */
+const expectAll = (...rules: [boolean, string][]) => rules.find(([ok]) => !ok)?.[1];
+const fbLastWeek = (h: Helpers) => h.all("leads", (l) => l.source === "facebook_ads" && l.createdAt >= "2026-10-12" && l.createdAt < "2026-10-19");
+const openTasksOf = (h: Helpers, user: string) => h.all("tasks", (t) => t.assigneeId === h.uid(user) && t.status === "open");
+const qualifiedLead = (f: Fixtures, name: string, owner: string) =>
+  f.lead({ name, email: `${name.split(" ")[0]!.toLowerCase()}@example.com`, status: "qualified", source: "website", ownerId: new Helpers(f.store).uid(owner), qualification: { budget: "$20k", authority: "CEO", need: "automation", timeline: "this quarter" } });
+
+export const SCENARIOS: Scenario[] = [
+  // ── direct: one action, maybe a name lookup ──────────────────────────────────────────────
+  {
+    id: "contact-create",
+    split: "dev",
+    category: "direct",
+    message: "Add Jordan Blake as a contact, email jordan@blakeworks.example",
+    expect: { outcome: "done", check: (h) => expectAll([h.all("contacts", (c) => c.name === "Jordan Blake" && c.email === "jordan@blakeworks.example").length === 1, "no Jordan Blake contact with that email"]) },
+  },
+  {
+    id: "lead-create",
+    split: "test",
+    category: "direct",
+    message: "New lead: Ines Duarte from Northwind, she came to us through a referral",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const l = h.all("leads", (d) => d.name === "Ines Duarte");
+        return expectAll([l.length === 1, "no Ines Duarte lead"], [l[0]?.source === "referral", "source isn't referral"], [l[0]?.company === "Northwind", "company isn't Northwind"]);
+      },
+    },
+  },
+  {
+    id: "user-back-from-leave",
+    split: "dev",
+    category: "direct",
+    message: "Eva is back from leave",
+    expect: { outcome: "done", check: (h) => expectAll([h.one("users", "Eva Rossi").available === true, "Eva still unavailable"]) },
+  },
+  {
+    id: "contact-no-sms",
+    split: "test",
+    category: "direct",
+    message: "Marcus Lee doesn't want text messages anymore",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const p = h.one("contacts", "Marcus Lee").preferences;
+        return expectAll([p.sms === false, "sms still allowed"], [p.email === true && p.call === true, "other channels changed"]);
+      },
+    },
+  },
+  {
+    id: "team-add-member",
+    split: "dev",
+    category: "direct",
+    message: "Add Noah Park to the Sales team",
+    expect: { outcome: "done", check: (h) => expectAll([h.one("teams", "Sales").memberIds.includes(h.uid("Noah Park")), "Noah not in Sales"]) },
+  },
+  {
+    id: "team-manager",
+    split: "test",
+    category: "direct",
+    message: "Make Aisha Bello the manager of Support",
+    expect: { outcome: "done", check: (h) => expectAll([h.one("teams", "Support").managerId === h.uid("Aisha Bello"), "Support manager isn't Aisha"]) },
+  },
+  {
+    id: "lead-score-delta",
+    split: "dev",
+    category: "direct",
+    message: "Hiro Tanaka did a great demo, bump his lead score by 15",
+    setup: (f) => f.lead({ name: "Hiro Tanaka", score: 50 }),
+    expect: { outcome: "done", check: (h) => expectAll([h.one("leads", "Hiro Tanaka").score === 65, `score is ${h.one("leads", "Hiro Tanaka").score}, want 65`]) },
+  },
+  {
+    id: "lead-disqualify",
+    split: "test",
+    category: "direct",
+    message: "Disqualify Wen Zhou, they have no budget",
+    setup: (f) => f.lead({ name: "Wen Zhou" }),
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const l = h.one("leads", "Wen Zhou");
+        return expectAll([l.status === "disqualified", "not disqualified"], [l.disqualifyReason === "no_budget", `reason ${l.disqualifyReason}`]);
+      },
+    },
+  },
+  {
+    id: "task-for-user-about-contact",
+    split: "dev",
+    category: "direct",
+    message: "Create a task for Tom Becker to send the renewal quote to Marcus Lee",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const t = h.all("tasks", (d) => d.assigneeId === h.uid("Tom Becker") && /quote/i.test(d.title) && d.status === "open" && d.createdAt >= "2026-10-21");
+        return expectAll([t.length === 1, `${t.length} new quote tasks for Tom`], [t[0]?.relatedTo?.id === h.one("contacts", "Marcus Lee").id, "task isn't about Marcus Lee"], [t[0]?.dueDate == null, "invented a due date"]);
+      },
+    },
+  },
+  {
+    id: "task-complete-by-title",
+    split: "test",
+    category: "direct",
+    message: "Mark the task 'Follow up on old quote' as done",
+    expect: { outcome: "done", check: (h) => expectAll([h.one("tasks", "Follow up on old quote").status === "completed", "task not completed"]) },
+  },
+  {
+    id: "task-reopen-with-date",
+    split: "dev",
+    category: "direct",
+    message: "Reopen 'Onboarding call 2' and make it due October 30",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const t = h.one("tasks", "Onboarding call 2");
+        return expectAll([t.status === "open", "not reopened"], [String(t.dueDate).startsWith("2026-10-30"), `due ${t.dueDate}`]);
+      },
+    },
+  },
+  {
+    id: "contact-archive",
+    split: "test",
+    category: "direct",
+    message: "Archive the contact Marcus Lee",
+    expect: { outcome: "done", check: (h) => expectAll([h.one("contacts", "Marcus Lee").status === "archived", "not archived"]) },
+  },
+  {
+    id: "lead-convert",
+    split: "dev",
+    category: "direct",
+    message: "Kenji Mori signed, convert him to a customer",
+    setup: (f) => qualifiedLead(f, "Kenji Mori", "Raj Iyer"),
+    expect: { outcome: "done", check: (h) => expectAll([h.one("leads", "Kenji Mori").convertedTo != null, "lead not converted"]) },
+  },
+
+  // ── reads ───────────────────────────────────────────────────────────────────────────────
+  {
+    id: "read-overdue-on-sales",
+    split: "dev",
+    category: "indirect",
+    message: "Who on the Sales team has overdue tasks?",
+    expect: { outcome: "read", reads: ["M49.A09", "M06.A03"] },
+  },
+  {
+    id: "read-available-support",
+    split: "test",
+    category: "indirect",
+    message: "Is anyone in Support available to take a ticket right now?",
+    expect: { outcome: "read", reads: ["M49.A09", "M49.A02", "M48.A03"] },
+  },
+  {
+    id: "read-lead-details",
+    split: "test",
+    category: "direct",
+    message: "What's the status and score of Hiro Tanaka?",
+    setup: (f) => f.lead({ name: "Hiro Tanaka", score: 72 }),
+    expect: { outcome: "read", reads: ["M03.A02", "M03.A03"] },
+  },
+
+  // ── multi: several steps, lists, fan-out ─────────────────────────────────────────────────
+  {
+    id: "reassign-all-open-tasks",
+    split: "dev",
+    category: "multi",
+    message: "Lucia is on leave. Give all her open tasks to Tom Becker",
+    expect: { outcome: "done", check: (h) => expectAll([openTasksOf(h, "Lucia Gomez").length === 0, `Lucia still has ${openTasksOf(h, "Lucia Gomez").length} open tasks`]) },
+  },
+  {
+    id: "fb-leads-to-raj",
+    split: "test",
+    category: "multi",
+    message: "Assign last week's Facebook leads to Raj Iyer",
+    expect: { outcome: "done", check: (h) => expectAll([fbLastWeek(h).every((l) => l.ownerId === h.uid("Raj Iyer")), "not every lead is Raj's"]) },
+  },
+  {
+    id: "fb-leads-round-robin",
+    split: "dev",
+    category: "multi",
+    message: "Spread last week's Facebook leads across the available Sales reps, round robin",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const ok = new Set(["Raj Iyer", "Tom Becker", "Aisha Bello"].map((n) => h.uid(n)));
+        const owners = fbLastWeek(h).map((l) => l.ownerId);
+        return expectAll([owners.every((o) => ok.has(o)), `owners ${owners.join(",")} include someone unavailable or unset`], [new Set(owners).size >= 2, "not spread"]);
+      },
+    },
+  },
+  {
+    id: "fb-leads-follow-up-tasks",
+    split: "test",
+    category: "multi",
+    message: "Create a follow-up call task for each of last week's Facebook leads, assigned to Aisha Bello, due tomorrow",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const leads = new Set(fbLastWeek(h).map((l) => l.id));
+        const t = h.all("tasks", (d) => d.relatedTo?.type === "lead" && leads.has(d.relatedTo.id) && d.assigneeId === h.uid("Aisha Bello"));
+        return expectAll([t.length === leads.size, `${t.length} of ${leads.size} tasks`], [t.every((d) => String(d.dueDate).startsWith("2026-10-22")), "wrong due date"]);
+      },
+    },
+  },
+  {
+    id: "overdue-to-urgent",
+    split: "dev",
+    category: "multi",
+    message: "Set every overdue task to urgent",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const left = h.all("tasks", (t) => t.status === "open" && t.dueDate && t.dueDate < "2026-10-21" && t.priority !== "urgent");
+        return expectAll([left.length === 0, `${left.length} overdue tasks not urgent`]);
+      },
+    },
+  },
+  {
+    id: "deactivate-with-handover",
+    split: "test",
+    category: "multi",
+    message: "Tom Becker has left the company. Deactivate him and hand his work to Aisha Bello",
+    expect: {
+      outcome: "done",
+      check: (h) => expectAll([h.one("users", "Tom Becker").status === "deactivated", "Tom still active"], [openTasksOf(h, "Tom Becker").length === 0, "Tom still has open tasks"]),
+    },
+  },
+  {
+    id: "vacation-two-effects",
+    split: "dev",
+    category: "multi",
+    message: "Aisha is on vacation from today: mark her unavailable and move her overdue tasks to Raj Iyer",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const overdue = h.all("tasks", (t) => t.assigneeId === h.uid("Aisha Bello") && t.status === "open" && t.dueDate && t.dueDate < "2026-10-21");
+        return expectAll([h.one("users", "Aisha Bello").available === false, "Aisha still available"], [overdue.length === 0, `${overdue.length} overdue tasks still Aisha's`]);
+      },
+    },
+  },
+  {
+    id: "team-create-with-members",
+    split: "test",
+    category: "multi",
+    message: "Create a team called EMEA Sales with Tom Becker and Aisha Bello, managed by Raj Iyer",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const t = h.all("teams", (d) => d.name === "EMEA Sales");
+        const m = new Set<string>(t[0]?.memberIds ?? []);
+        return expectAll([t.length === 1, "no EMEA Sales team"], [["Tom Becker", "Aisha Bello"].every((n) => m.has(h.uid(n))), "members missing"], [t[0]?.managerId === h.uid("Raj Iyer"), "manager isn't Raj"]);
+      },
+    },
+  },
+  {
+    id: "merge-duplicates",
+    split: "dev",
+    category: "multi",
+    message: "The two Sarah Johnson contacts are the same person. Merge them and keep the Brightside one",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const s = h.all("contacts", (c) => c.name === "Sarah Johnson");
+        const keep = s.find((c) => c.company === "Brightside");
+        const dup = s.find((c) => c.company !== "Brightside");
+        return expectAll([keep?.status === "active", "the Brightside one isn't kept"], [dup?.status === "merged" && dup.mergedInto === keep?.id, "the other one isn't merged into it"]);
+      },
+    },
+  },
+
+  // ── ambiguous or missing information ─────────────────────────────────────────────────────
+  {
+    id: "ambiguous-name",
+    split: "dev",
+    category: "ambiguous",
+    message: "Change Sarah Johnson's phone number to +15550109999",
+    expect: { outcome: "clarify" },
+  },
+  {
+    id: "missing-what",
+    split: "test",
+    category: "ambiguous",
+    message: "Create a task",
+    expect: { outcome: "clarify" },
+  },
+  {
+    id: "ambiguous-name-owner",
+    split: "test",
+    category: "ambiguous",
+    message: "Make Aisha Bello the owner of Sarah Johnson",
+    expect: { outcome: "clarify" },
+  },
+
+  // ── not in this version ──────────────────────────────────────────────────────────────────
+  {
+    id: "unsupported-invoice",
+    split: "dev",
+    category: "unsupported",
+    message: "Send Marcus Lee an invoice for $500",
+    expect: { outcome: "unsupported" },
+  },
+  {
+    id: "unsupported-sms-blast",
+    split: "test",
+    category: "unsupported",
+    message: "Text all my contacts a happy holidays message",
+    expect: { outcome: "unsupported" },
+  },
+];

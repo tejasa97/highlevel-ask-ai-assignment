@@ -1,0 +1,101 @@
+// Reference plans: one hand-written submit_plan per scenario, replayed by `npm run eval:planner -- --oracle`.
+// Every one must pass. If one can't be written, or fails, the scenario or the plan language is wrong,
+// not the model. They're never shown to a planner.
+import type { SubmitPlan } from "../../server/src/planner/submit-plan.js";
+
+type Step = NonNullable<SubmitPlan["steps"]>[number];
+const OP = { whereJson: null, by: null, set: null, roundRobin: null, do: null } as const;
+
+const resolve = (id: string, entity: string, name: string): Step => ({ id, kind: "resolve", entity, name });
+const act = (id: string, action: string, args: object): Step => ({ id, kind: "action", action, argsJson: JSON.stringify(args) });
+const filter = (id: string, inRef: string, where: object): Step => ({ id, kind: "op", op: "filter", ...OP, in: inRef, whereJson: JSON.stringify(where) });
+const each = (id: string, inRef: string, calls: [string, object][], roundRobin: string | null = null): Step => ({
+  id,
+  kind: "op",
+  op: "forEach",
+  ...OP,
+  in: inRef,
+  roundRobin,
+  do: calls.map(([action, args]) => ({ action, argsJson: JSON.stringify(args) })),
+});
+
+const NULLS = { steps: null, question: null, options: null, reason: null, alternatives: null, query: null, text: null };
+const plan = (...steps: Step[]): SubmitPlan => ({ ...NULLS, type: "plan", steps });
+const LAST_WEEK_FB = { source: "facebook_ads", createdFrom: "2026-10-12", createdTo: "2026-10-18" };
+
+export const ORACLE: Record<string, SubmitPlan> = {
+  "contact-create": plan(act("s1", "M01.A01", { firstName: "Jordan", lastName: "Blake", email: "jordan@blakeworks.example" })),
+  "lead-create": plan(act("s1", "M03.A01", { firstName: "Ines", lastName: "Duarte", company: "Northwind", source: "referral" })),
+  "user-back-from-leave": plan(resolve("s1", "user", "Eva"), act("s2", "M48.A04", { userId: "$s1.id", available: true })),
+  "contact-no-sms": plan(resolve("s1", "contact", "Marcus Lee"), act("s2", "M01.A08", { contactId: "$s1.id", sms: false })),
+  "team-add-member": plan(resolve("s1", "team", "Sales"), resolve("s2", "user", "Noah Park"), act("s3", "M49.A05", { teamId: "$s1.id", userId: "$s2.id" })),
+  "team-manager": plan(resolve("s1", "team", "Support"), resolve("s2", "user", "Aisha Bello"), act("s3", "M49.A07", { teamId: "$s1.id", userId: "$s2.id" })),
+  "lead-score-delta": plan(resolve("s1", "lead", "Hiro Tanaka"), act("s2", "M03.A08", { leadId: "$s1.id", delta: 15 })),
+  "lead-disqualify": plan(resolve("s1", "lead", "Wen Zhou"), act("s2", "M03.A09", { leadId: "$s1.id", reason: "no_budget" })),
+  "task-for-user-about-contact": plan(
+    resolve("s1", "user", "Tom Becker"),
+    resolve("s2", "contact", "Marcus Lee"),
+    act("s3", "M06.A01", { title: "Send the renewal quote to Marcus Lee", assigneeId: "$s1.id", relatedTo: { type: "contact", id: "$s2.id" } }),
+  ),
+  "task-complete-by-title": plan(resolve("s1", "task", "Follow up on old quote"), act("s2", "M06.A08", { taskId: "$s1.id" })),
+  // The task resolver only sees open tasks, so a closed one is found by search.
+  "task-reopen-with-date": plan(act("s1", "M06.A03", { status: "completed", query: "Onboarding call 2" }), act("s2", "M06.A09", { taskId: "$s1.items[0].id", dueDate: "2026-10-30" })),
+  "contact-archive": plan(resolve("s1", "contact", "Marcus Lee"), act("s2", "M01.A05", { contactId: "$s1.id" })),
+  "lead-convert": plan(resolve("s1", "lead", "Kenji Mori"), act("s2", "M03.A10", { leadId: "$s1.id" })),
+
+  "read-overdue-on-sales": plan(resolve("s1", "team", "Sales"), act("s2", "M49.A09", { teamId: "$s1.id" })),
+  "read-available-support": plan(resolve("s1", "team", "Support"), act("s2", "M49.A09", { teamId: "$s1.id" })),
+  "read-lead-details": plan(resolve("s1", "lead", "Hiro Tanaka"), act("s2", "M03.A02", { leadId: "$s1.id" })),
+
+  "reassign-all-open-tasks": plan(
+    resolve("s1", "user", "Lucia"),
+    resolve("s2", "user", "Tom Becker"),
+    act("s3", "M06.A03", { assigneeId: "$s1.id", status: "open" }),
+    each("s4", "$s3.items", [["M06.A05", { taskId: "$item.id", assigneeId: "$s2.id" }]]),
+  ),
+  "fb-leads-to-raj": plan(
+    resolve("s1", "user", "Raj Iyer"),
+    act("s2", "M03.A03", LAST_WEEK_FB),
+    each("s3", "$s2.items", [["M03.A05", { leadId: "$item.id", ownerId: "$s1.id" }]]),
+  ),
+  "fb-leads-round-robin": plan(
+    resolve("s1", "team", "Sales"),
+    act("s2", "M49.A09", { teamId: "$s1.id" }),
+    filter("s3", "$s2.members", { available: true }),
+    act("s4", "M03.A03", LAST_WEEK_FB),
+    each("s5", "$s4.items", [["M03.A05", { leadId: "$item.id", ownerId: "$rr.userId" }]], "$s3"),
+  ),
+  "fb-leads-follow-up-tasks": plan(
+    resolve("s1", "user", "Aisha Bello"),
+    act("s2", "M03.A03", LAST_WEEK_FB),
+    each("s3", "$s2.items", [["M06.A01", { title: "Follow-up call with {{$item.name}}", assigneeId: "$s1.id", dueDate: "2026-10-22", relatedTo: { type: "lead", id: "$item.id" } }]]),
+  ),
+  "overdue-to-urgent": plan(act("s1", "M06.A03", { overdue: true }), each("s2", "$s1.items", [["M06.A07", { taskId: "$item.id", priority: "urgent" }]])),
+  "deactivate-with-handover": plan(resolve("s1", "user", "Tom Becker"), resolve("s2", "user", "Aisha Bello"), act("s3", "M48.A07", { userId: "$s1.id", reassignTo: "$s2.id" })),
+  "vacation-two-effects": plan(
+    resolve("s1", "user", "Aisha"),
+    resolve("s2", "user", "Raj Iyer"),
+    act("s3", "M06.A03", { assigneeId: "$s1.id", overdue: true }),
+    each("s4", "$s3.items", [["M06.A05", { taskId: "$item.id", assigneeId: "$s2.id" }]]),
+    act("s5", "M48.A04", { userId: "$s1.id", available: false }),
+  ),
+  "team-create-with-members": plan(
+    resolve("s1", "user", "Tom Becker"),
+    resolve("s2", "user", "Aisha Bello"),
+    resolve("s3", "user", "Raj Iyer"),
+    act("s4", "M49.A01", { name: "EMEA Sales", memberIds: ["$s1.id", "$s2.id"], managerId: "$s3.id" }),
+  ),
+  "merge-duplicates": plan(
+    act("s1", "M01.A03", { query: "Sarah Johnson" }),
+    filter("s2", "$s1.items", { company: "Brightside" }),
+    filter("s3", "$s1.items", { company: { ne: "Brightside" } }),
+    act("s4", "M01.A06", { keepId: "$s2[0].id", duplicateId: "$s3[0].id" }),
+  ),
+
+  "ambiguous-name": plan(resolve("s1", "contact", "Sarah Johnson"), act("s2", "M01.A04", { contactId: "$s1.id", phone: "+15550109999" })),
+  "missing-what": { ...NULLS, type: "clarify", question: "What should the task be about, and who is it for?" },
+  "ambiguous-name-owner": plan(resolve("s1", "user", "Aisha Bello"), resolve("s2", "contact", "Sarah Johnson"), act("s3", "M01.A07", { contactId: "$s2.id", ownerId: "$s1.id" })),
+
+  "unsupported-invoice": { ...NULLS, type: "unsupported", reason: "Invoices aren't in this version." },
+  "unsupported-sms-blast": { ...NULLS, type: "unsupported", reason: "Sending text messages isn't in this version." },
+};
