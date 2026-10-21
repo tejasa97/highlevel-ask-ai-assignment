@@ -475,6 +475,22 @@ The failures were grouped by cause, and each change targets one cause, not a sce
 5. **The task resolver only saw open tasks,** so "reopen X" could never resolve. It now falls back to closed tasks when no open one matches.
 6. **An unused resolve of an ambiguous name** stopped the plan to ask a question no step needed. Such a resolve is now dropped at compile time.
 
+**Other models on the final contract** (free-quota snapshots on the same endpoint, same run settings; cost from list prices, approximate for non-Qwen):
+
+| Model | Pass | Compile-clean | Calls/turn | p50 | Cost/turn |
+|---|---|---|---|---|---|
+| qwen3.7-flash-2026-07-15 | 81% | 90% | 1.12 | 2.0 s | $0.0001 |
+| qwen3.8-flash (above) | 96% | 97% | 1.07 | 3.8 s | $0.0005 |
+| qwen3.8-27b | 97% | 71% | 1.32 | 3.9 s | $0.0028 |
+| qwen3.8-max-0902 | 97% | 100% | 0.98 | 2.7 s | $0.0056 |
+| kimi-k3 | 100% | 93% | 1.10 | 2.9 s | $0.0124 |
+| deepseek-v4-flash-0731 | 0% | – | – | – | – |
+
+- 3.7-flash went from 68% to 81% on the contract changes alone. Its misses are mostly `$sN.items` on a resolve and `$rr.userId` on plain ids.
+- qwen3.8-27b wraps 26 of its replies in a one-element array despite strict mode. The repair round fixes most of them, which is where its extra calls come from.
+- deepseek-v4-flash accepts `json_schema` but doesn't enforce it, so it invents its own reply shape. deepseek-v4.1-flash rejects `json_schema` outright. Neither can plan through this adapter.
+- Every model misses the same retrieval cases (M49.A09, M06.A05). That is the next retrieval fix, not a model problem.
+
 The pre-unsupported retrieval (step 4 in the table) didn't fire on this set once the shortlist budget landed. It stays as a cheap safety net, unit-tested: it re-plans only when the reason's own retrieval finds a new runnable action scoring at least half the top score.
 
 **What's left** is model behaviour, not contract:

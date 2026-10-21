@@ -10,6 +10,14 @@ const QWEN_PRICES: Record<string, Price> = {
   // so reported cost is an upper bound for them.
   "qwen3.8-flash": { input: 0.15, output: 0.47, cachedRead: 1 },
   "qwen3.8-max": { input: 2, output: 6, cachedRead: 1 },
+  // Dated snapshots and other vendors' models on the same endpoint, each with its own free quota. Snapshots bill as
+  // their base model; the rest are third-party list prices (not in Model Studio's sheet as checked 2026-10-21), so
+  // treat their cost as approximate. deepseek-v4.1-flash is left out: it rejects json_schema output.
+  "qwen3.7-flash-2026-07-15": { input: 0.03, output: 0.13, cachedRead: 0.2 },
+  "qwen3.8-max-0902": { input: 2, output: 6, cachedRead: 1 },
+  "deepseek-v4-flash-0731": { input: 0.352, output: 1.06, cachedRead: 1 },
+  "qwen3.8-27b": { input: 0.45, output: 3.2, cachedRead: 1 },
+  "kimi-k3": { input: 3, output: 15, cachedRead: 1 },
 };
 
 /**
