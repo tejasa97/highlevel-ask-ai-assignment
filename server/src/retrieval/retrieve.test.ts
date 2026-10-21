@@ -79,8 +79,9 @@ describe("retrieve", () => {
   });
 
   test("adds producers only for record types the planner can't resolve by name", () => {
+    // One pool, so the unbuilt opportunity actions that need a contact are on the list.
     const msg = "move the Acme deal to the negotiation stage";
-    const prod = (resolvable: string[]) => r.retrieve({ message: msg, resolvable }, { siblings: 0 }).picks.filter((p) => p.why === "producer");
+    const prod = (resolvable: string[]) => r.retrieve({ message: msg, resolvable }, { siblings: 0, unavailableSlots: null }).picks.filter((p) => p.why === "producer");
     // Nothing resolvable: a contact producer comes in alongside the others.
     const all = prod([]).map((p) => r.card(p.id)!.produces);
     assert.ok(all.includes("contact"), all.join());

@@ -49,9 +49,10 @@ export function score(q: Query, retriever: Retriever, ks: number[], resolvable: 
   const mentions = linked(q.q);
   const groups = q.need.map((n) => (Array.isArray(n) ? n : [n]));
   const recall: Record<number, number> = {};
-  let atDefault = retriever.retrieve({ message: q.q, context: q.context, resolvable, mentions }, { k: 15 });
+  // Catalog-wide, as if every action were built: this measures ranking, not how much of the catalog exists yet.
+  let atDefault = retriever.retrieve({ message: q.q, context: q.context, resolvable, mentions }, { k: 15, unavailableSlots: null });
   for (const k of ks) {
-    const r = k === 15 ? atDefault : retriever.retrieve({ message: q.q, context: q.context, resolvable, mentions }, { k });
+    const r = k === 15 ? atDefault : retriever.retrieve({ message: q.q, context: q.context, resolvable, mentions }, { k, unavailableSlots: null });
     const got = new Set(r.picks.map((p) => p.id));
     recall[k] = groups.length ? groups.filter((g) => g.some((id) => got.has(id))).length / groups.length : 1;
   }

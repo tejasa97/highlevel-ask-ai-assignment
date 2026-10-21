@@ -233,7 +233,7 @@ function errorClass(e: string): string {
 }
 
 function actionsOf(p: SubmitPlan | undefined): string[] {
-  const ids = (p?.steps ?? []).flatMap((s) => (s.kind === "action" ? [s.action] : s.kind === "op" ? (s.do ?? []).map((c) => c.action) : []));
+  const ids = (p?.steps ?? []).flatMap((s) => (s.kind === "action" ? [s.action] : s.kind === "forEach" ? s.do.map((c) => c.action) : []));
   return [...new Set(ids)];
 }
 

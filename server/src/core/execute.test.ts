@@ -18,17 +18,12 @@ const op = (
   id: string,
   o: "filter" | "exclude" | "forEach",
   fields: { in: string; where?: unknown; by?: string; set?: string; roundRobin?: string; do?: { action: string; args: unknown }[] },
-) => ({
-  id,
-  kind: "op" as const,
-  op: o,
-  in: fields.in,
-  whereJson: fields.where === undefined ? null : JSON.stringify(fields.where),
-  by: fields.by ?? null,
-  set: fields.set ?? null,
-  roundRobin: fields.roundRobin ?? null,
-  do: fields.do?.map((c) => ({ action: c.action, argsJson: JSON.stringify(c.args) })) ?? null,
-});
+): NonNullable<SubmitPlan["steps"]>[number] =>
+  o === "filter"
+    ? { id, kind: o, in: fields.in, whereJson: JSON.stringify(fields.where) }
+    : o === "exclude"
+      ? { id, kind: o, in: fields.in, by: fields.by!, set: fields.set! }
+      : { id, kind: o, in: fields.in, roundRobin: fields.roundRobin ?? null, do: fields.do!.map((c) => ({ action: c.action, argsJson: JSON.stringify(c.args) })) };
 const plan = (steps: SubmitPlan["steps"]): SubmitPlan => ({
   type: "plan",
   steps,
@@ -54,7 +49,7 @@ const facebookWorkflow = plan([
   action("s4", "M03.A03", { source: "facebook_ads", createdFrom: "2026-10-12", createdTo: "2026-10-18", unassigned: true }),
   op("s5", "forEach", {
     in: "$s4.items",
-    roundRobin: "$s3",
+    roundRobin: "$s3.items",
     do: [
       { action: "M03.A05", args: { leadId: "$item.id", ownerId: "$rr.userId" } },
       {
@@ -104,6 +99,22 @@ describe("facebook leads workflow", () => {
     assert.equal(second.status, "awaiting_confirmation");
     assert.equal(second.pending?.changed, true);
     assert.equal(second.pending?.count, first.pending!.count + 1);
+  });
+});
+
+describe("compile drops what can't matter", () => {
+  test("a resolve no step uses is dropped, unless it's the last step", () => {
+    const steps = compiled(
+      plan([
+        { id: "s1", kind: "resolve", entity: "contact", name: "Sarah Johnson" },
+        action("s2", "M01.A03", { query: "Sarah Johnson" }),
+        { id: "s3", kind: "resolve", entity: "user", name: "Tom Becker" },
+      ]),
+    ).steps;
+    assert.deepEqual(
+      steps.map((s) => s.id),
+      ["s2", "s3"],
+    );
   });
 });
 
@@ -181,7 +192,7 @@ describe("runtime outcomes", () => {
         action("s1", "M03.A03", { status: "new" }),
         op("s2", "filter", { in: "$s1.items", where: { score: { gte: 0 } } }),
         // us_404 doesn't exist, so every item fails on its own.
-        op("s3", "forEach", { in: "$s2", do: [{ action: "M03.A05", args: { leadId: "$item.id", ownerId: "us_404" } }] }),
+        op("s3", "forEach", { in: "$s2.items", do: [{ action: "M03.A05", args: { leadId: "$item.id", ownerId: "us_404" } }] }),
       ]),
     );
     const first = await execute(p, registry, ctx, { executionId: "ex4" });

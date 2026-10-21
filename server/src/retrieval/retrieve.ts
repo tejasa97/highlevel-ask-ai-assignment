@@ -11,7 +11,12 @@ import type { SearchCard } from "./cards.js";
 //      a picked card needs but nothing picked returns, and the previous turn's actions.
 
 export interface RetrieveOptions {
+  /** Ranked slots for actions this build can run. */
   k: number;
+  /** Ranked slots for catalog actions without a handler, kept apart so they can't crowd out runnable ones: the
+   *  planner only learns from them that a request is out of scope. null = one pool of k for the whole catalog
+   *  (what the retrieval eval measures, as if every action were built). */
+  unavailableSlots: number | null;
 
   /** Most cards one module may take from the ranked slots. */
   moduleCap: number;
@@ -37,6 +42,7 @@ export type Field = "name" | "synonyms" | "module" | "description";
 
 export const DEFAULTS: RetrieveOptions = {
   k: 15,
+  unavailableSlots: 5,
   moduleCap: 6,
   boost: { name: 3, synonyms: 2, module: 1.5, description: 1 },
   fuzzy: [5, 9],
@@ -160,12 +166,18 @@ export class Retriever {
     const taken = new Set<string>();
     const perModule = new Map<string, number>();
     const floor = o.floor * Math.max(...merged.map(([, f]) => f.best.score), 0);
+    let ranked = 0;
+    let unavailable = 0;
     for (const [id, f] of merged) {
-      if (picks.length >= o.k) break;
+      if (ranked >= o.k && (o.unavailableSlots === null || unavailable >= o.unavailableSlots)) break;
       if (f.best.score < floor) continue;
+      const apart = o.unavailableSlots !== null && !this.byId.get(id)!.available;
+      if (apart ? unavailable >= o.unavailableSlots! : ranked >= o.k) continue;
       const mod = id.slice(0, 3);
       if ((perModule.get(mod) ?? 0) >= o.moduleCap) continue;
       perModule.set(mod, (perModule.get(mod) ?? 0) + 1);
+      if (apart) unavailable++;
+      else ranked++;
       picks.push({ id, why: "bm25", rank: ranking.find((r) => r.id === id)!.rank, score: round(f.best.score), matched: byField(f.best) });
       taken.add(id);
     }
@@ -186,7 +198,7 @@ export class Retriever {
     }
 
     // Siblings only for the strongest picks: for weak ones they mostly add noise to the prompt.
-    for (const p of picks.filter((x) => x.why === "bm25").slice(0, o.siblings)) {
+    for (const p of picks.filter((x) => x.why === "bm25" && (o.unavailableSlots === null || this.byId.get(x.id)!.available)).slice(0, o.siblings)) {
       for (const s of this.byId.get(p.id)!.siblings) add(s, "sibling", p.id);
     }
 

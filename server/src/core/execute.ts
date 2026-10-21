@@ -161,14 +161,14 @@ export async function execute(plan: CompiledPlan, registry: Registry, ctx: Actio
         case "filter": {
           const list = asList(refValue(step.in), step.in);
           const where = substitute(step.where, lookup()) as Record<string, unknown>;
-          done(list.filter((x) => matches(x, where)));
+          done(listOf(list.filter((x) => matches(x, where))));
           break;
         }
 
         case "exclude": {
           const list = asList(refValue(step.in), step.in);
           const set = new Set(asList(refValue(step.set), step.set).map(String));
-          done(list.filter((x) => !set.has(String((x as Record<string, unknown>)?.[step.by]))));
+          done(listOf(list.filter((x) => !set.has(String((x as Record<string, unknown>)?.[step.by])))));
           break;
         }
 
@@ -229,7 +229,7 @@ export async function execute(plan: CompiledPlan, registry: Registry, ctx: Actio
               ? { key: p.key, label: p.label, status: "failed", error: p.error }
               : { label: p.label, ...runItem(ctx, opts.executionId, step.id, p.key, p.calls) },
           );
-          const output = prepared.map((p, i) => ({ item: p.item, results: items[i]!.results ?? [] }));
+          const output = listOf(prepared.map((p, i) => ({ item: p.item, results: items[i]!.results ?? [] })));
           const failed = items.filter((x) => x.status === "failed").length;
           if (failed > 0 && failed === items.length) fail({ code: "ALL_FAILED", message: `all ${failed} items failed` }, { items });
           else done(output, { items, status: failed ? "partial" : "done" });
@@ -248,6 +248,9 @@ export async function execute(plan: CompiledPlan, registry: Registry, ctx: Actio
   if (finals.every((r) => r.status === "failed" || r.status === "skipped")) return finish("failed");
   return finish("partial");
 }
+
+/** Filter, exclude and forEach return lists the way search actions do: { items, total }. */
+const listOf = (items: unknown[]) => ({ items, total: items.length });
 
 function concreteArgs(call: Call, lookup: (r: Ref) => unknown): { ok: true; value: Record<string, unknown> } | { ok: false; error: StepError } {
   try {

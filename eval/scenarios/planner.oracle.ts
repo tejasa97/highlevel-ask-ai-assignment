@@ -4,16 +4,13 @@
 import type { SubmitPlan } from "../../server/src/planner/submit-plan.js";
 
 type Step = NonNullable<SubmitPlan["steps"]>[number];
-const OP = { whereJson: null, by: null, set: null, roundRobin: null, do: null } as const;
 
 const resolve = (id: string, entity: string, name: string): Step => ({ id, kind: "resolve", entity, name });
 const act = (id: string, action: string, args: object): Step => ({ id, kind: "action", action, argsJson: JSON.stringify(args) });
-const filter = (id: string, inRef: string, where: object): Step => ({ id, kind: "op", op: "filter", ...OP, in: inRef, whereJson: JSON.stringify(where) });
+const filter = (id: string, inRef: string, where: object): Step => ({ id, kind: "filter", in: inRef, whereJson: JSON.stringify(where) });
 const each = (id: string, inRef: string, calls: [string, object][], roundRobin: string | null = null): Step => ({
   id,
-  kind: "op",
-  op: "forEach",
-  ...OP,
+  kind: "forEach",
   in: inRef,
   roundRobin,
   do: calls.map(([action, args]) => ({ action, argsJson: JSON.stringify(args) })),
@@ -38,7 +35,7 @@ export const ORACLE: Record<string, SubmitPlan> = {
     act("s3", "M06.A01", { title: "Send the renewal quote to Marcus Lee", assigneeId: "$s1.id", relatedTo: { type: "contact", id: "$s2.id" } }),
   ),
   "task-complete-by-title": plan(resolve("s1", "task", "Follow up on old quote"), act("s2", "M06.A08", { taskId: "$s1.id" })),
-  // The task resolver only sees open tasks, so a closed one is found by search.
+  // A search works as well as a resolve here: the resolver falls back to closed tasks when no open one matches.
   "task-reopen-with-date": plan(act("s1", "M06.A03", { status: "completed", query: "Onboarding call 2" }), act("s2", "M06.A09", { taskId: "$s1.items[0].id", dueDate: "2026-10-30" })),
   "contact-archive": plan(resolve("s1", "contact", "Marcus Lee"), act("s2", "M01.A05", { contactId: "$s1.id" })),
   "lead-convert": plan(resolve("s1", "lead", "Kenji Mori"), act("s2", "M03.A10", { leadId: "$s1.id" })),
@@ -63,7 +60,7 @@ export const ORACLE: Record<string, SubmitPlan> = {
     act("s2", "M49.A09", { teamId: "$s1.id" }),
     filter("s3", "$s2.members", { available: true }),
     act("s4", "M03.A03", LAST_WEEK_FB),
-    each("s5", "$s4.items", [["M03.A05", { leadId: "$item.id", ownerId: "$rr.userId" }]], "$s3"),
+    each("s5", "$s4.items", [["M03.A05", { leadId: "$item.id", ownerId: "$rr.userId" }]], "$s3.items"),
   ),
   "fb-leads-follow-up-tasks": plan(
     resolve("s1", "user", "Aisha Bello"),
@@ -89,7 +86,7 @@ export const ORACLE: Record<string, SubmitPlan> = {
     act("s1", "M01.A03", { query: "Sarah Johnson" }),
     filter("s2", "$s1.items", { company: "Brightside" }),
     filter("s3", "$s1.items", { company: { ne: "Brightside" } }),
-    act("s4", "M01.A06", { keepId: "$s2[0].id", duplicateId: "$s3[0].id" }),
+    act("s4", "M01.A06", { keepId: "$s2.items[0].id", duplicateId: "$s3.items[0].id" }),
   ),
 
   "ambiguous-name": plan(resolve("s1", "contact", "Sarah Johnson"), act("s2", "M01.A04", { contactId: "$s1.id", phone: "+15550109999" })),

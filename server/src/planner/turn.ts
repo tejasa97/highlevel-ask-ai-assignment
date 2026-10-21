@@ -6,12 +6,12 @@ import type { Retrieval, Retriever } from "../retrieval/retrieve.js";
 import type { Clock } from "../store/clock.js";
 import type { Store } from "../store/db.js";
 import { repairBlock, SYSTEM, userBlock } from "./prompt.js";
-import { SUBMIT_PLAN_SCHEMA, SubmitPlan } from "./submit-plan.js";
+import { submitPlanSchema, SubmitPlan } from "./submit-plan.js";
 import type { PlanResult, Planner, Tier } from "./types.js";
 
 // The planning half of a turn, shared by the dev server and the CLI:
 //   retrieve a shortlist → prompt → plan, with at most one search_tools round (a second retrieval for what the
-//   planner says is missing) and at most one repair round (compile errors fed back), in either order
+//   planner says is missing, also run unasked before an unsupported reply) and at most one repair round (compile errors fed back), in either order
 //   → a compiled plan or a reply. At most three planner calls. The plan may only use actions the planner was shown.
 
 export interface TurnDeps {
@@ -66,6 +66,7 @@ export interface RetrievalTrace {
 export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnEvent) => void = () => {}): Promise<TurnOutcome> {
   const { registry, retriever, planner, clock, store } = deps;
   const resolvable = registry.resolverEntities();
+  const schema = submitPlanSchema(resolvable);
   const named: Mention[] = store ? mentions(input.answering ? `${input.answering}\n${input.message}` : input.message, registry, store) : [];
   const allChars = registry.list().map(card).join("\n").length;
 
@@ -74,11 +75,13 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
   const seen = new Set<string>();
   const shortlist = (label: string, message: string, context?: Carry, linked: Mention[] = []) => {
     const r = retriever.retrieve({ message, context, resolvable, mentions: linked, exclude: [...seen] });
+    let found = 0; // new runnable actions about as good a match for the words as the best one
     for (const p of r.picks) {
       seen.add(p.id);
       const impl = registry.get(p.id);
       if (impl) offered.push(impl);
       else if (p.why === "bm25") notAvailable.push(`${p.id} ${retriever.card(p.id)!.name}`);
+      if (impl && p.why === "bm25" && (p.score ?? 0) >= r.topScore / 2) found++;
     }
     emit({
       type: "retrieval",
@@ -98,11 +101,12 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
         promptChars: { sent: offered.map(card).join("\n").length, allImplemented: allChars },
       },
     });
+    return found;
   };
   const prompt = () => userBlock({ clock, actions: offered, notAvailable, resolvable, mentions: named, message: input.message, context: input.context });
   const call = async (user: string, label: string) => {
     emit({ type: "planner.request", data: { label, tier: input.tier, system: SYSTEM, user, actions: offered.map((a) => a.id) } });
-    const r = await planner.plan({ tier: input.tier, system: SYSTEM, user, schema: SUBMIT_PLAN_SCHEMA });
+    const r = await planner.plan({ tier: input.tier, system: SYSTEM, user, schema });
     emit({ type: "planner.reply", data: { label, model: r.model, latencyMs: Math.round(r.latencyMs), usage: r.usage, json: r.json } });
     return r;
   };
@@ -113,10 +117,18 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
   let searched = false;
   let repaired = false;
   // Each reply is one of: search_tools (retrieve once more, re-plan), a plan (compile; repair once if invalid),
-  // or a reply for the user. The repair prompt may itself say "reply search_tools" or "reply unsupported".
+  // or a reply for the user (an unsupported one first gets the same one extra retrieval). The repair prompt may itself say "reply search_tools" or "reply unsupported".
   for (;;) {
     const parsed = SubmitPlan.safeParse(reply.json);
-    if (!parsed.success) return failed(`The planner's reply didn't match submit_plan: ${parsed.error.message}`);
+    if (!parsed.success) {
+      // Strict-mode providers can't get here; one without it (or a step carrying another kind's fields) gets one repair.
+      const errors = parsed.error.issues.map((i) => `${i.path.join(".") || "(reply)"}: ${i.message}`);
+      emit({ type: "compile.errors", data: { errors } });
+      if (repaired) return failed(`The planner's reply didn't match submit_plan:\n${errors.join("\n")}`);
+      repaired = true;
+      reply = await call(repairBlock(user, reply.json, errors), "repair");
+      continue;
+    }
     const d = parsed.data;
 
     if (d.type === "search_tools") {
@@ -127,6 +139,18 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
       user = prompt();
       reply = await call(user, "plan after search_tools");
       continue;
+    }
+
+    if (d.type === "unsupported" && !searched) {
+      // Before saying no, retrieve once on the planner's own account of what's missing (the reason, not the
+      // alternatives, which are what it can already do): the first shortlist can miss an action the message
+      // words differently. Only new runnable matches earn another look; otherwise the answer stands, with no extra call.
+      searched = true;
+      if (shortlist("verify unsupported", d.reason || input.message) > 0) {
+        user = prompt();
+        reply = await call(user, "plan after unsupported");
+        continue;
+      }
     }
 
     if (d.type !== "plan") {

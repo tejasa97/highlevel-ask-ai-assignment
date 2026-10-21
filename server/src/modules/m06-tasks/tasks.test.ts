@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { failure, testWorld } from "../../testkit.js";
+import { failure, registry, testWorld } from "../../testkit.js";
 
 test("create: past due date INVALID; missing related record NOT_FOUND; inactive assignee CONFLICT", async () => {
   const w = await testWorld();
@@ -69,4 +69,14 @@ test("a fault with one use fires once, rolls nothing in, then the call succeeds"
   assert.equal(failure(() => w.call("M06.A08", { taskId: t.id })).code, "TIMEOUT");
   assert.equal(w.store.get<{ status: string }>("tasks", t.id)!.status, "open");
   assert.equal(w.call("M06.A08", { taskId: t.id }).status, "completed");
+});
+
+test("resolver: an open task wins over a closed one with the same title; a closed-only title still resolves", async () => {
+  const w = await testWorld();
+  const resolve = (await registry()).resolver("task")!;
+  const done = w.call("M06.A01", { title: "Quarterly review" });
+  w.call("M06.A08", { taskId: done.id });
+  assert.deepEqual(resolve(w.store, "Quarterly review").map((c) => [c.id, c.detail]), [[done.id, "completed"]]);
+  const open = w.call("M06.A01", { title: "Quarterly review" });
+  assert.deepEqual(resolve(w.store, "Quarterly review").map((c) => c.id), [open.id]);
 });

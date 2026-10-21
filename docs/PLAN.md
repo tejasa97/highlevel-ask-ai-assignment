@@ -152,20 +152,24 @@ user:    <now> <context> <recent_turns> <actions> <message>   rebuilt every turn
 
 ```json
 { "type": "plan", "steps": [
-  { "id": "s1", "action": "M03.A03", "args": { "createdAfter": "2026-10-12", "createdBefore": "2026-10-18" } },
-  { "id": "s2", "action": "M11.A10", "args": { "waitingOn": "contact" } },
-  { "id": "s3", "action": "M21.A03", "args": { "status": "booked", "from": "2026-10-20" } },
-  { "id": "s4", "resolve": { "entity": "team", "name": "Sales" } },
-  { "id": "s5", "action": "M49.A09", "args": { "teamId": "$s4.id" } },
-  { "id": "s6", "op": "filter",  "in": "$s1.items", "where": { "contactId": { "in": "$s2.items[*].contactId" } } },
-  { "id": "s7", "op": "exclude", "in": "$s6", "by": "contactId", "set": "$s3.items[*].contactId" },
-  { "id": "s8", "op": "filter",  "in": "$s5.members", "where": { "available": true } },
-  { "id": "s9", "op": "forEach", "in": "$s7", "roundRobin": "$s8", "do": [
+  { "id": "s1", "kind": "action",  "action": "M03.A03", "args": { "createdAfter": "2026-10-12", "createdBefore": "2026-10-18" } },
+  { "id": "s2", "kind": "action",  "action": "M11.A10", "args": { "waitingOn": "contact" } },
+  { "id": "s3", "kind": "action",  "action": "M21.A03", "args": { "status": "booked", "from": "2026-10-20" } },
+  { "id": "s4", "kind": "resolve", "entity": "team", "name": "Sales" },
+  { "id": "s5", "kind": "action",  "action": "M49.A09", "args": { "teamId": "$s4.id" } },
+  { "id": "s6", "kind": "filter",  "in": "$s1.items", "where": { "contactId": { "in": "$s2.items[*].contactId" } } },
+  { "id": "s7", "kind": "exclude", "in": "$s6.items", "by": "contactId", "set": "$s3.items[*].contactId" },
+  { "id": "s8", "kind": "filter",  "in": "$s5.members", "where": { "available": true } },
+  { "id": "s9", "kind": "forEach", "in": "$s7.items", "roundRobin": "$s8.items", "do": [
       { "action": "M03.A05", "args": { "leadId": "$item.id", "ownerId": "$rr.userId" } },
       { "action": "M06.A01", "args": { "title": "Follow up with {{$item.name}}", "assigneeId": "$rr.userId",
                                        "relatedTo": { "type": "lead", "id": "$item.id" } } } ] }
 ] }
 ```
+- **Each step kind has only its own fields** (`resolve`, `action`, `filter`, `exclude`, `forEach`), one strict object per kind in the schema. A field from another kind is a parse error that gets the repair round, never dropped: when one step shape carried every field, a `filter` holding a `do` ran as a read-only no-op and the plan reported "done".
+- **Every list step gives `{items, total}`**, like a search action, so `$sN.items` is always the list whatever made it. A resolve gives `{id, name}`. On the wire `args` and `where` travel as `argsJson` / `whereJson` strings (args differ per action, and strict mode needs a closed schema); they're shown as objects here.
+- **`entity` is an enum** of the record types that have a resolver, so a resolve can't name a type that doesn't exist or put the name in the wrong field.
+- A resolve that no other step uses is dropped at compile time (unless it's the last step, the answer of a read-only plan): its only possible effect is stopping the plan to ask which record was meant.
 - The dates come from `<now>`. There's no `dueDate` because the user didn't give one, and there's no `confirm` field: see ③.
 - **`waitingOn: "contact"` is the trap in this prompt.** "Haven't replied" means *we* wrote last. "Unanswered" normally means the *customer* wrote last. The M11.A10 card states both cases plainly.
 
@@ -440,6 +444,47 @@ export const createContact = defineAction({
 ---
 
 ## 5. Evaluation harness
+
+### Planner eval (built, 2026-10-21)
+The first slice of this harness: one-turn planner scenarios, graded on the state they leave behind.
+- **Scenarios** (`eval/scenarios/planner.ts`): 30 one-turn requests over the v1 modules, split dev/test, in the categories direct, indirect, multi, ambiguous and unsupported. They're TypeScript rather than the YAML below: each check is a function over the store after the run (`h.one("contacts", "Marcus Lee").preferences.sms === false`), which says what's wrong ("sms still allowed") and needs no query language.
+- **Reference plans** (`planner.oracle.ts`): one hand-written `submit_plan` per scenario, replayed through the same compile and execute path with `--oracle`. They must all pass. A scenario with no passing reference plan is a broken scenario or a gap in the plan language, not a model failure. They're never shown to a planner.
+- **Runner**: `npm run eval:planner -- --model qwen3.8-flash --split all --runs 3` (from `server/`). Each run plans on a fresh seeded world, executes with confirmations auto-approved, and checks the outcome and the state. It reports:
+  - the pass rate by category;
+  - turns with no compile errors, plus repair rounds and how many of them fixed the plan;
+  - LLM calls per turn, planner p50/p95 and cost per turn;
+  - **shortlist coverage**: reference actions missing from the first shortlist and never offered at all, which separates retrieval misses from planning misses;
+  - compile errors grouped by kind.
+
+  Results go to `eval/results/` (gitignored).
+
+**What it found** (30 scenarios × 3 runs, split=all):
+
+| | qwen3.7-flash | qwen3.8-flash | qwen3.8-max |
+|---|---|---|---|
+| Baseline (one `op` step kind, pooled shortlist) | 59% | 86% | 89% |
+| + per-kind steps, uniform `{items, total}` | 68% | 88% | – |
+| + shortlist budget, `entity` enum, resolver fallback, unused resolves dropped | – (free quota exhausted) | 94% | – |
+| + one retrieval before replying unsupported | – | **96%** · 97% compile-clean · 1.07 calls · $0.0005/turn | – |
+
+The failures were grouped by cause, and each change targets one cause, not a scenario:
+1. **List shape differed by step kind.** A search gave `{items}` but a filter gave a bare array, so every model wrote `$sN.items` on filter output. The repair hint then pointed the wrong way (`$sN[*].items`). Now every list step gives `{items, total}`.
+2. **One step shape carried every field.** Stray fields were dropped silently, so a filter carrying `do` "succeeded" without writing anything. Now there is one strict object per kind, and a stray field is a repair.
+3. **Unbuilt actions crowded out runnable ones.** "text messages" ranked five unbuilt SMS actions above Set contact preferences. Unbuilt cards now have their own budget (`unavailableSlots`, default 5), so they can still say "that isn't in this version" without taking runnable slots.
+4. **Free-text `entity`.** 3.7-flash wrote `"Eva"` or `"user:Tom Becker"` as the entity. It's now an enum of the resolvable types.
+5. **The task resolver only saw open tasks,** so "reopen X" could never resolve. It now falls back to closed tasks when no open one matches.
+6. **An unused resolve of an ambiguous name** stopped the plan to ask a question no step needed. Such a resolve is now dropped at compile time.
+
+The pre-unsupported retrieval (step 4 in the table) didn't fire on this set once the shortlist budget landed. It stays as a cheap safety net, unit-tested: it re-plans only when the reason's own retrieval finds a new runnable action scoring at least half the top score.
+
+**What's left** is model behaviour, not contract:
+- extra unrequested writes (reactivating an active user, setting a team's assignment strategy);
+- ignoring a documented default (searching for a completed task without `status`);
+- `$rr.userId` when the round-robin list is already user ids, which a repair fixes.
+
+Two retrieval misses remain: M49.A09 for "available members" and M06.A05 under the module cap. Models route around both.
+
+**Next:** grow the set past 30 (one scenario moves the rate by 1.1 points), add multi-turn follow-ups, and run the test split only for reported numbers.
 
 ### Scenario format
 

@@ -17,21 +17,23 @@ Rules:
 - <not_available> lists catalog actions that fit the request but aren't in this version. If the request
   needs one, reply unsupported and name it; offer what <actions> can do instead in alternatives.
 - Text the user reads (question, reason, alternatives, text) names actions in plain words, never by id.
-- Refer to earlier results with $refs: "$s1.items", "$s1.items[*].contactId", "$item.id" inside forEach, "$rr.userId" for the round-robin pick.
-  Inside a string, interpolate with {{$item.name}}.
 - Use resolve steps (entity: one of <resolvable>) to turn a person or team name into an id. Never invent ids.
-  A resolve step gives "$s1.id" and "$s1.name". <mentions> is only a hint about record types, never a $ref.
+  <mentions> is only a hint about record types, never a $ref.
 - Don't invent values the user didn't give (no due dates, no emails).
 - Dates come from <now>.
 - Don't ask for confirmation; the app asks the user before risky or bulk changes.
-Ops (kind "op"):
-- filter:  keep items of "in" matching whereJson, a JSON object of field conditions:
+Steps (each kind has only its own fields):
+- resolve: one record by name. Gives $sN.id and $sN.name.
+- action:  one call of an action in <actions>. Gives the fields after → on its card.
+- filter:  the items of "in" matching whereJson, a JSON object of field conditions. Gives $sN.items.
            {"available": true}  {"score": {"gt": 80}}  {"contactId": {"in": "$s2.items[*].contactId"}}
            operators: eq ne gt gte lt lte in nin contains exists
-- exclude: drop items of "in" whose field "by" is in the list "set"
-- forEach: run each call in "do" once per item of "in"; "roundRobin" (optional) spreads a list across items as $rr
-A $ref can only name a field the earlier step has: a resolve step has id and name; an action step has the fields
-after → on its card (search and list actions return "items").`;
+- exclude: the items of "in" whose field "by" is not in the list "set". Gives $sN.items.
+- forEach: each call in "do" once per item of "in", as $item; "roundRobin" (a list, or null) hands its
+           entries out in turn as $rr. Gives $sN.items.
+$refs point back at earlier steps: "$s1.id", "$s2.items", "$s2.items[*].contactId" (that field of every item),
+"$s2.items[0].id"; "$item.id" and "$rr.userId" only inside forEach. Inside a string: "Call {{$item.name}}".
+Search, list, filter, exclude and forEach steps all put their records in "items".`;
 
 export interface UserBlockOptions {
   clock: Clock;

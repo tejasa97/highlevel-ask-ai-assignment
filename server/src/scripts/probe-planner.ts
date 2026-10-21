@@ -4,7 +4,7 @@
 // Plans through PLANNER (default: qwen if QWEN_API_KEY is set, else claude-cli, which is dev only, on the Claude subscription).
 import { makePlanner } from "../planner/index.js";
 import { SYSTEM, userBlock } from "../planner/prompt.js";
-import { badArgs, SUBMIT_PLAN_SCHEMA, SubmitPlan } from "../planner/submit-plan.js";
+import { badArgs, submitPlanSchema, SubmitPlan } from "../planner/submit-plan.js";
 import type { PlannerError, Tier } from "../planner/types.js";
 import { loadRegistry } from "../registry/registry.js";
 import { frozenClock } from "../store/clock.js";
@@ -25,7 +25,7 @@ let ok = 0;
 for (const message of MESSAGES) {
   const user = userBlock({ clock, actions: registry.list(), resolvable: registry.resolverEntities(), message });
   try {
-    const r = await planner.plan({ tier, system: SYSTEM, user, schema: SUBMIT_PLAN_SCHEMA });
+    const r = await planner.plan({ tier, system: SYSTEM, user, schema: submitPlanSchema(registry.resolverEntities()) });
     const parsed = SubmitPlan.safeParse(r.json);
     const bad = parsed.success ? badArgs(parsed.data) : [];
     const pass = parsed.success && bad.length === 0;

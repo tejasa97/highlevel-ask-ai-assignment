@@ -34,6 +34,12 @@ export interface CompiledPlan {
 export type CompileResult = { ok: true; plan: CompiledPlan } | { ok: false; errors: string[] };
 
 export const WHERE_OPS = ["eq", "ne", "gt", "gte", "lt", "lte", "in", "nin", "contains", "exists"] as const;
+/** Every step that returns many records returns them the way search actions do, so "$sN.items" is always the list. */
+const listOf = (item: JsonSchema): JsonSchema => ({
+  type: "object",
+  properties: { items: arrayOf(item), total: { type: "number" } },
+  required: ["items", "total"],
+});
 const RESOLVED: JsonSchema = {
   type: "object",
   properties: { id: { type: "string" }, name: { type: "string" } },
@@ -87,26 +93,22 @@ export function compile(plan: SubmitPlan, registry: Registry, offered?: Readonly
         if (!inType) continue;
         const item = (unwrap(inType).items ?? ANY) as JsonSchema;
 
-        if (s.op === "filter") {
+        if (s.kind === "filter") {
           const where = parseObject(s.whereJson, "whereJson", err);
           if (!where) continue;
           checkWhere(where, item, scope, err);
-          steps.push({ id: s.id, kind: "filter", in: s.in, where, deps: [...deps], type: inType });
-          types.set(s.id, inType);
-        } else if (s.op === "exclude") {
-          if (!s.by || !s.set) {
-            err(`exclude needs "by" (a field of each item) and "set" (a $ref to a list)`);
-            continue;
-          }
+          steps.push({ id: s.id, kind: "filter", in: s.in, where, deps: [...deps], type: listOf(item) });
+          types.set(s.id, listOf(item));
+        } else if (s.kind === "exclude") {
           checkField(item, s.by, `"by"`, err);
           const setType = listRef(s.set, scope, `"set"`, err);
           if (setType && kindOf((unwrap(setType).items ?? ANY) as JsonSchema) === "object") {
             err(`"set" ${s.set} is a list of objects; point at the field, e.g. ${s.set}[*].id`);
           }
-          steps.push({ id: s.id, kind: "exclude", in: s.in, by: s.by, set: s.set, deps: [...deps], type: inType });
-          types.set(s.id, inType);
+          steps.push({ id: s.id, kind: "exclude", in: s.in, by: s.by, set: s.set, deps: [...deps], type: listOf(item) });
+          types.set(s.id, listOf(item));
         } else {
-          if (!s.do?.length) {
+          if (!s.do.length) {
             err(`forEach needs at least one call in "do"`);
             continue;
           }
@@ -121,7 +123,7 @@ export function compile(plan: SubmitPlan, registry: Registry, offered?: Readonly
             compileCall(c.action, c.argsJson, registry, { ...inner, at: `${at} do[${i}]` }, (m) => errors.push(`${at} do[${i}]: ${m}`)),
           );
           if (calls.some((c) => !c)) continue;
-          const out = arrayOf({ type: "object", properties: { item, results: arrayOf(ANY) } });
+          const out = listOf({ type: "object", properties: { item, results: arrayOf(ANY) } });
           steps.push({ id: s.id, kind: "forEach", in: s.in, roundRobin: s.roundRobin, calls: calls as Call[], deps: [...deps], type: out });
           types.set(s.id, out);
         }
@@ -132,8 +134,12 @@ export function compile(plan: SubmitPlan, registry: Registry, offered?: Readonly
   }
 
   if (errors.length) return { ok: false, errors };
+  // A resolve no other step uses can only stop the plan to ask which record was meant, so it goes.
+  // The last step stays: it is the answer of a read-only plan.
+  const used = new Set(steps.flatMap((s) => s.deps));
+  const kept = steps.filter((s, i) => s.kind !== "resolve" || used.has(s.id) || i === steps.length - 1);
   const hash = createHash("sha256").update(JSON.stringify(raw)).digest("hex").slice(0, 16);
-  return { ok: true, plan: { steps, hash } };
+  return { ok: true, plan: { steps: kept, hash } };
 }
 
 interface Scope {

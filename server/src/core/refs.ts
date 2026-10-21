@@ -98,6 +98,7 @@ export function typeAt(schema: JsonSchema, path: Seg[], label: string): { type: 
     if (kind === "any") return { type: ANY };
     if ("field" in seg) {
       if (kind === "array") {
+        if (seg.field === "items") return { error: `${here} is already a list; use ${here} itself, or ${here}[*].id for a field of every item` };
         return { error: `${here} is a list; use ${here}[*].${seg.field} for that field of every item` };
       }
       if (kind !== "object") return { error: `${here} is a ${String(s.type)}, it has no field "${seg.field}"` };

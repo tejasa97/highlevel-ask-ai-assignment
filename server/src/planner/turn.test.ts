@@ -164,9 +164,36 @@ describe("planTurn", () => {
     if (u.out.kind === "reply") assert.match(u.out.text, /Alternatives: Create a task to follow up/);
   });
 
-  test("a reply that doesn't match submit_plan fails the turn", async () => {
-    const { out } = await run("create a task", scripted({ type: "plan" } as SubmitPlan));
+  test("before replying unsupported, one retrieval on the reason; nothing new and runnable, no extra call", async () => {
+    const planner = scripted(reply({ type: "unsupported", reason: "Invoices aren't in this version." }));
+    const { out, events } = await run("send Priya an invoice reminder", planner);
+    assert.ok(out.kind === "reply" && out.status === "unsupported");
+    assert.deepEqual(events.flatMap((e) => (e.type === "retrieval" ? [e.data.label] : [])), ["retrieve", "verify unsupported"]);
+    assert.equal(planner.requests.length, 1);
+  });
+
+  test("an unsupported reply whose reason names a runnable action it wasn't shown gets one more look", async () => {
+    const reason = reply({ type: "unsupported", reason: "Changing a contact's communication preferences needs an action I wasn't given." });
+    const planner = scripted(reason, reason);
+    // Words that match nothing built, so the first shortlist can't hold the preferences action.
+    const { out } = await run("Marcus Lee is fed up with us", planner);
+    assert.ok(out.kind === "reply" && out.status === "unsupported");
+    assert.equal(planner.requests.length, 2);
+    assert.ok(!offeredIn(planner.requests[0]!).includes("M01.A08"));
+    assert.ok(offeredIn(planner.requests[1]!).includes("M01.A08"));
+  });
+
+  test("a reply that doesn't match submit_plan gets one repair, then fails the turn", async () => {
+    const { out, events } = await run("create a task", scripted({ type: "plan" } as SubmitPlan, { type: "plan" } as SubmitPlan));
     assert.ok(out.kind === "reply" && out.status === "failed");
+    assert.equal(events.filter((e) => e.type === "planner.request").length, 2);
+  });
+
+  test("a step carrying another kind's fields is rejected, not silently trimmed", async () => {
+    const stray = { id: "s1", kind: "filter", in: "$s0.items", whereJson: "{}", do: [{ action: "M06.A08", argsJson: "{}" }] };
+    const { events } = await run("create a task", scripted(reply({ type: "plan", steps: [stray] as never }), reply({ type: "clarify", question: "?" })));
+    const errs = events.find((e) => e.type === "compile.errors");
+    assert.ok(errs && errs.type === "compile.errors" && errs.data.errors.some((m) => /do/.test(m)));
   });
 
   test("a model that sends \"\" instead of null still gets its answer through", async () => {

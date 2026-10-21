@@ -1,10 +1,12 @@
 import { z } from "zod";
 
-// The planner's reply. One static wire schema for every request, so it stays cacheable.
+// The planner's reply. One wire schema per registry (it lists the resolvable record types), the same for
+// every request, so it stays cacheable.
 // - Root is an object; every field is required and unused ones are null (strict-mode rules).
 // - Action args differ per action, so they travel as a JSON string (`argsJson`) and are
 //   checked against the action's own Zod schema after the reply.
 // - No recursion and no $defs: forEach.do is a flat list of action calls.
+// - One object shape per step kind, so a step can only carry its own fields (a filter can't hold a "do").
 
 const nullable = (t: string) => ({ type: [t, "null"] });
 const strings = { type: ["array", "null"], items: { type: "string" } };
@@ -19,7 +21,7 @@ const actionCall = {
   },
 };
 
-const step = {
+const step = (resolvable: readonly string[]) => ({
   anyOf: [
     {
       type: "object",
@@ -34,36 +36,55 @@ const step = {
       properties: {
         id: { type: "string" },
         kind: { enum: ["resolve"] },
-        entity: { type: "string", description: "contact | lead | user | team | ..." },
+        entity: { enum: [...resolvable] },
         name: { type: "string" },
       },
     },
     {
       type: "object",
       additionalProperties: false,
-      required: ["id", "kind", "op", "in", "whereJson", "by", "set", "roundRobin", "do"],
+      required: ["id", "kind", "in", "whereJson"],
       properties: {
         id: { type: "string" },
-        kind: { enum: ["op"] },
-        op: { enum: ["filter", "exclude", "forEach"] },
+        kind: { enum: ["filter"] },
         in: { type: "string", description: "$ref to a list" },
-        whereJson: nullable("string"),
-        by: nullable("string"),
-        set: nullable("string"),
+        whereJson: { type: "string", description: "JSON object of field conditions" },
+      },
+    },
+    {
+      type: "object",
+      additionalProperties: false,
+      required: ["id", "kind", "in", "by", "set"],
+      properties: {
+        id: { type: "string" },
+        kind: { enum: ["exclude"] },
+        in: { type: "string", description: "$ref to a list" },
+        by: { type: "string", description: "field of each item" },
+        set: { type: "string", description: "$ref to a list of values" },
+      },
+    },
+    {
+      type: "object",
+      additionalProperties: false,
+      required: ["id", "kind", "in", "do", "roundRobin"],
+      properties: {
+        id: { type: "string" },
+        kind: { enum: ["forEach"] },
+        in: { type: "string", description: "$ref to a list" },
+        do: { type: "array", items: actionCall },
         roundRobin: nullable("string"),
-        do: { type: ["array", "null"], items: actionCall },
       },
     },
   ],
-};
+});
 
-export const SUBMIT_PLAN_SCHEMA = {
+export const submitPlanSchema = (resolvable: readonly string[]) => ({
   type: "object",
   additionalProperties: false,
   required: ["type", "steps", "question", "options", "reason", "alternatives", "query", "text"],
   properties: {
     type: { enum: ["plan", "clarify", "unsupported", "answer", "search_tools"] },
-    steps: { type: ["array", "null"], items: step },
+    steps: { type: ["array", "null"], items: step(resolvable) },
     question: nullable("string"),
     options: strings,
     reason: nullable("string"),
@@ -71,24 +92,17 @@ export const SUBMIT_PLAN_SCHEMA = {
     query: nullable("string"),
     text: nullable("string"),
   },
-} as const;
+});
 
 // Canonical type: what the rest of the app sees after parsing.
-const ActionCall = z.object({ action: z.string(), argsJson: z.string() });
+// Strict like the wire schema: a field that belongs to another step kind is an error, never silently dropped.
+const ActionCall = z.strictObject({ action: z.string(), argsJson: z.string() });
 const Step = z.discriminatedUnion("kind", [
-  z.object({ id: z.string(), kind: z.literal("action"), ...ActionCall.shape }),
-  z.object({ id: z.string(), kind: z.literal("resolve"), entity: z.string(), name: z.string() }),
-  z.object({
-    id: z.string(),
-    kind: z.literal("op"),
-    op: z.enum(["filter", "exclude", "forEach"]),
-    in: z.string(),
-    whereJson: z.string().nullable(),
-    by: z.string().nullable(),
-    set: z.string().nullable(),
-    roundRobin: z.string().nullable(),
-    do: z.array(ActionCall).nullable(),
-  }),
+  z.strictObject({ id: z.string(), kind: z.literal("action"), ...ActionCall.shape }),
+  z.strictObject({ id: z.string(), kind: z.literal("resolve"), entity: z.string(), name: z.string() }),
+  z.strictObject({ id: z.string(), kind: z.literal("filter"), in: z.string(), whereJson: z.string() }),
+  z.strictObject({ id: z.string(), kind: z.literal("exclude"), in: z.string(), by: z.string(), set: z.string() }),
+  z.strictObject({ id: z.string(), kind: z.literal("forEach"), in: z.string(), do: z.array(ActionCall), roundRobin: z.string().nullable() }),
 ]);
 
 export const SubmitPlan = z.object({
@@ -118,9 +132,9 @@ export function badArgs(plan: SubmitPlan): { path: string; value: string }[] {
   };
   for (const s of plan.steps ?? []) {
     if (s.kind === "action") check(`${s.id}.argsJson`, s.argsJson);
-    if (s.kind === "op") {
-      check(`${s.id}.whereJson`, s.whereJson);
-      s.do?.forEach((c, i) => check(`${s.id}.do[${i}].argsJson`, c.argsJson));
+    if (s.kind === "filter") check(`${s.id}.whereJson`, s.whereJson);
+    if (s.kind === "forEach") {
+      s.do.forEach((c, i) => check(`${s.id}.do[${i}].argsJson`, c.argsJson));
     }
   }
   return bad;

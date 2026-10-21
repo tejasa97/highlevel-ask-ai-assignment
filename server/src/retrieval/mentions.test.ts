@@ -61,7 +61,7 @@ describe("mentions", () => {
 
   test("a linked name brings its record type's get and search actions", () => {
     const retriever = new Retriever(buildCards(registry));
-    const ids = (mentions?: { entity: string }[]) => retriever.retrieve({ message: "What is Sarah Johnson's status?", mentions }).picks.map((p) => p.id);
+    const ids = (mentions?: { entity: string }[]) => retriever.retrieve({ message: "What is Sarah Johnson's status?", mentions }, { siblings: 0 }).picks.map((p) => p.id);
     assert.ok(!ids().some((id) => id.startsWith("M01.")), "the words alone don't say contact");
     assert.deepEqual(ids([{ entity: "contact" }]).filter((id) => id.startsWith("M01.")), ["M01.A02", "M01.A03"]);
   });
