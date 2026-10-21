@@ -502,6 +502,38 @@ Two retrieval misses remain: M49.A09 for "available members" and M06.A05 under t
 
 **Next:** grow the set past 30 (one scenario moves the rate by 1.1 points), add multi-turn follow-ups, and run the test split only for reported numbers.
 
+### Typed record ids and compile errors that name the fix (2026-10-22)
+13 holdout scenarios (`--split holdout`) were written before this change and never tuned against. Changes:
+- **Ids carry their entity.** `idOf(entity)` tags every record-id field (`x-entity`), so a card reads `ownerId: user id`. Compile rejects a ref whose id type doesn't match its arg (`takes a user id, but $s1.id is a contact id`). `relatedId` stays untyped because it can point at several record types.
+- **Errors name the fix.** If a plan uses a field a resolve doesn't give, the error names the offered search or read action that does give it (`search with M01.A03 instead of resolving`). A field on a single value says to use the value itself. A ref-valued arg the action doesn't take is now an error; before, it was dropped before validation.
+
+Pass rate, 3 runs (holdout: 39 turns per model, so ±8 points is noise):
+
+| Model | 30 scenarios before → after | Compile-clean | Holdout before → after |
+|---|---|---|---|
+| qwen3.7-flash-2026-07-15 | 81% → 84% | 90% → 92% | 67% → 72% |
+| qwen3.8-27b | 97% → 99% | 71% → 83% | 69% → 72% (3 quota crashes) |
+| qwen3.8-max-0902 | 97% → 98% | 99% | 85% → 77% |
+| kimi-k3 | 100% → 100% | 97% | 92% → 92% |
+
+The qwen3.8-27b, max and kimi "after" numbers include two prompt lines that were then removed:
+- "an id arg takes the kind of id its card names (ownerId: user id)…";
+- "if a name matches several, the app asks the user…".
+
+They caused qwen3.8-max's holdout drop. In A/B reruns of the two round-robin scenarios (5 runs each), max went from 9/10 on the old prompt to 1/10 with those lines. It started asking "Which Sales team should I use?" and "Which user should be the owner?". The new cards on the old prompt scored 8/10, so the cause was the prompt, not the cards. The lines didn't help qwen3.7-flash either: 86%/72% with them, 84%/72% without. The committed prompt is the old one, and the flash row above is measured on it. The free quotas for qwen3.8-27b, qwen3.8-max and kimi-k3 ran out before those three could be rerun on it.
+
+Checked and found to be noise, because the old prompt scored the same:
+- qwen3.8-max asking about a due date on h-task-per-member (2/5 under both prompts);
+- qwen3.7-flash asking "What is Eva's user ID?" on user-back-from-leave (0/6 under both).
+
+**Still failing**, mostly on retrieval:
+- M01.A07 isn't shortlisted for h-copy-owner. Models now get the right error ("M01.A04 has no arg ownerId"), but the action they need isn't offered.
+- M48.A05 isn't shortlisted for h-role-add.
+- Round-robin: qwen3.8-27b keeps `$rr.userId` after the repair hint; qwen3.7-flash includes unavailable owners.
+- qwen3.7-flash replies unsupported for lack of ids on merge-duplicates and ambiguous-name.
+
+**Next:** retrieval for these misses, then a pass over action descriptions. Rerun max, 27b and kimi on the committed prompt once their quotas reset.
+
 ### Scenario format
 
 ```yaml
