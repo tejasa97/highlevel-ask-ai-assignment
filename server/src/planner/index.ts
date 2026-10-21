@@ -26,8 +26,8 @@ export function makePlanner(kind = process.env.PLANNER ?? (process.env.QWEN_API_
       baseURL,
       apiKey,
       models: {
-        strong: process.env.QWEN_MODEL ?? "qwen3.7-flash",
-        fast: process.env.QWEN_FAST_MODEL ?? "qwen3.7-flash",
+        strong: process.env.QWEN_MODEL ?? "qwen3.8-flash",
+        fast: process.env.QWEN_FAST_MODEL ?? "qwen3.8-flash",
       },
       prices: QWEN_PRICES,
       // Hybrid-thinking models: planning runs without thinking, for latency and cost.
