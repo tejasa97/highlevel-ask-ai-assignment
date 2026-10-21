@@ -45,14 +45,14 @@ export interface Scored {
 }
 
 /** `linked` gives the names in a question that match records, as the live turn would (mentions.ts). */
-export function score(q: Query, retriever: Retriever, ks: number[], resolvable: string[], linked: (message: string) => { entity: string }[] = () => []): Scored {
-  const mentions = linked(q.q);
+export async function score(q: Query, retriever: Retriever, ks: number[], resolvable: string[], linked: (message: string) => { entity: string }[] = () => []): Promise<Scored> {
   const groups = q.need.map((n) => (Array.isArray(n) ? n : [n]));
   const recall: Record<number, number> = {};
   // Catalog-wide, as if every action were built: this measures ranking, not how much of the catalog exists yet.
-  let atDefault = retriever.retrieve({ message: q.q, context: q.context, resolvable, mentions }, { k: 15, unavailableSlots: null });
+  const input = await retriever.prepare({ message: q.q, context: q.context, resolvable, mentions: linked(q.q) });
+  const atDefault = retriever.retrieve(input, { k: 15, unavailableSlots: null });
   for (const k of ks) {
-    const r = k === 15 ? atDefault : retriever.retrieve({ message: q.q, context: q.context, resolvable, mentions }, { k, unavailableSlots: null });
+    const r = k === 15 ? atDefault : retriever.retrieve(input, { k, unavailableSlots: null });
     const got = new Set(r.picks.map((p) => p.id));
     recall[k] = groups.length ? groups.filter((g) => g.some((id) => got.has(id))).length / groups.length : 1;
   }

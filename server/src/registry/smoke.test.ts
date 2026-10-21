@@ -10,7 +10,7 @@ import { world } from "../store/world.js";
 // Every registered action, twice: its example must succeed, and two broken versions of it must fail
 // with the right code (a made-up param → INVALID; an unknown id in a required id field → NOT_FOUND).
 
-const V1_MODULES = ["M01", "M03", "M06", "M48", "M49"];
+const V1_MODULES = ["M01", "M03", "M04", "M06", "M07", "M08", "M11", "M12", "M13", "M15", "M21", "M28", "M29", "M48", "M49"];
 const reg = await registry();
 
 test("v1 modules have all 10 actions", () => {
@@ -18,7 +18,8 @@ test("v1 modules have all 10 actions", () => {
 });
 
 test("every record-id arg names its record type, and the card shows it", () => {
-  const POLYMORPHIC = new Set(["relatedId"]); // a contact, lead or opportunity, per relatedType
+  // relatedId per relatedType; recordId per recordType (a note's or tag's record); an attendee of any kind.
+  const POLYMORPHIC = new Set(["relatedId", "recordId", "attendeeId"]);
   for (const a of reg.list()) {
     for (const [k, v] of Object.entries((a.inputSchema.properties ?? {}) as Record<string, JsonSchema>)) {
       if (/(^id|Ids?)$/.test(k) && !POLYMORPHIC.has(k)) assert.ok(entityOf(v), `${a.id} ${k} has no record type (use idOf)`);

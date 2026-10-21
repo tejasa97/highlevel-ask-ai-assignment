@@ -7,12 +7,15 @@ import type { Clock } from "../store/clock.js";
 import type { Store } from "../store/db.js";
 import { repairBlock, SYSTEM, userBlock } from "./prompt.js";
 import { submitPlanSchema, SubmitPlan } from "./submit-plan.js";
-import type { PlanResult, Planner, Tier } from "./types.js";
+import { type PlanResult, type Planner, PlannerError, type Tier } from "./types.js";
 
 // The planning half of a turn, shared by the dev server and the CLI:
 //   retrieve a shortlist → prompt → plan, with at most one search_tools round (a second retrieval for what the
 //   planner says is missing, also run unasked before an unsupported reply) and at most one repair round (compile errors fed back), in either order
 //   → a compiled plan or a reply. At most three planner calls. The plan may only use actions the planner was shown.
+
+/** How long one planner call may take before the turn gives up on it. */
+export const PLANNER_TIMEOUT_MS = 120_000;
 
 export interface TurnDeps {
   registry: Registry;
@@ -21,6 +24,8 @@ export interface TurnDeps {
   clock: Clock;
   /** Records to link names in the message against (see mentions.ts). Without it, names aren't linked. */
   store?: Store;
+  /** Per planner call; defaults to PLANNER_TIMEOUT_MS. */
+  plannerTimeoutMs?: number;
 }
 
 export interface TurnInput {
@@ -58,12 +63,24 @@ export interface RetrievalTrace {
   mentions: Mention[];
   topScore: number;
   ms: number;
+  /** Time spent embedding the question, with the embedding model loaded. */
+  embedMs?: number;
   picks: (Retrieval["picks"][number] & { name: string; module: string; available: boolean })[];
   /** Characters of action cards in the prompt: what was sent vs. every implemented action. */
   promptChars: { sent: number; allImplemented: number };
 }
 
 export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnEvent) => void = () => {}): Promise<TurnOutcome> {
+  try {
+    return await planTurnUnguarded(input, deps, emit);
+  } catch (err) {
+    // A provider failure or a call that never returned ends the turn with a reply; anything else is a bug and surfaces.
+    if (!(err instanceof PlannerError)) throw err;
+    return failed(err.kind === "timeout" ? `${err.message}. Nothing was changed; please try again.` : `The planner failed: ${err.message}`);
+  }
+}
+
+async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: TurnEvent) => void): Promise<TurnOutcome> {
   const { registry, retriever, planner, clock, store } = deps;
   const resolvable = registry.resolverEntities();
   const schema = submitPlanSchema(resolvable);
@@ -73,15 +90,16 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
   const offered: RegisteredAction[] = [];
   const notAvailable: string[] = [];
   const seen = new Set<string>();
-  const shortlist = (label: string, message: string, context?: Carry, linked: Mention[] = []) => {
-    const r = retriever.retrieve({ message, context, resolvable, mentions: linked, exclude: [...seen] });
-    let found = 0; // new runnable actions about as good a match for the words as the best one
+  const shortlist = async (label: string, message: string, context?: Carry, linked: Mention[] = []) => {
+    const started = performance.now();
+    const asked = await retriever.prepare({ message, context, resolvable, mentions: linked });
+    const r = retriever.retrieve({ ...asked, exclude: [...seen] });
+    const embedMs = retriever.hybrid ? Math.round(performance.now() - started - r.ms) : undefined;
     for (const p of r.picks) {
       seen.add(p.id);
       const impl = registry.get(p.id);
       if (impl) offered.push(impl);
-      else if (p.why === "bm25") notAvailable.push(`${p.id} ${retriever.card(p.id)!.name}`);
-      if (impl && p.why === "bm25" && (p.score ?? 0) >= r.topScore / 2) found++;
+      else if (p.why === "bm25" || p.why === "dense") notAvailable.push(`${p.id} ${retriever.card(p.id)!.name}`);
     }
     emit({
       type: "retrieval",
@@ -94,6 +112,7 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
         mentions: linked,
         topScore: r.topScore,
         ms: r.ms,
+        embedMs,
         picks: r.picks.map((p) => {
           const c = retriever.card(p.id)!;
           return { ...p, name: c.name, module: c.module, available: c.available };
@@ -101,17 +120,17 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
         promptChars: { sent: offered.map(card).join("\n").length, allImplemented: allChars },
       },
     });
-    return found;
+    return asked;
   };
   const prompt = () => userBlock({ clock, actions: offered, notAvailable, resolvable, mentions: named, message: input.message, context: input.context });
   const call = async (user: string, label: string) => {
     emit({ type: "planner.request", data: { label, tier: input.tier, system: SYSTEM, user, actions: offered.map((a) => a.id) } });
-    const r = await planner.plan({ tier: input.tier, system: SYSTEM, user, schema });
+    const r = await withDeadline(deps.plannerTimeoutMs ?? PLANNER_TIMEOUT_MS, (signal) => planner.plan({ tier: input.tier, system: SYSTEM, user, schema, signal }));
     emit({ type: "planner.reply", data: { label, model: r.model, latencyMs: Math.round(r.latencyMs), usage: r.usage, json: r.json } });
     return r;
   };
 
-  shortlist("retrieve", input.answering ? `${input.answering}\n${input.message}` : input.message, input.carry, named);
+  await shortlist("retrieve", input.answering ? `${input.answering}\n${input.message}` : input.message, input.carry, named);
   let user = prompt();
   let reply = await call(user, "plan");
   let searched = false;
@@ -135,7 +154,7 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
       if (searched) return { kind: "reply", status: "unsupported", text: `I couldn't find an action for that${d.query ? ` (${d.query})` : ""}.` };
       searched = true;
       // Retrieve again on the planner's own description of what's missing; the new cards join the old ones.
-      shortlist("search_tools", d.query || input.message);
+      await shortlist("search_tools", d.query || input.message);
       user = prompt();
       reply = await call(user, "plan after search_tools");
       continue;
@@ -144,9 +163,14 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
     if (d.type === "unsupported" && !searched) {
       // Before saying no, retrieve once on the planner's own account of what's missing (the reason, not the
       // alternatives, which are what it can already do): the first shortlist can miss an action the message
-      // words differently. Only new runnable matches earn another look; otherwise the answer stands, with no extra call.
+      // words differently. It gets another look only when the reason's best match, over the whole catalog less
+      // what the planner was already shown, is an action this build runs. When an unbuilt action matches better,
+      // "not in this version" is the planner's account and stands, with no extra call.
       searched = true;
-      if (shortlist("verify unsupported", d.reason || input.message) > 0) {
+      const shown = new Set(offered.map((a) => a.id));
+      const whole = retriever.retrieve(await shortlist("verify unsupported", d.reason || input.message));
+      const best = whole.noMatch ? undefined : whole.ranking.find((x) => !shown.has(x.id));
+      if (best && registry.get(best.id)) {
         user = prompt();
         reply = await call(user, "plan after unsupported");
         continue;
@@ -174,6 +198,23 @@ export function carryOf(plan: CompiledPlan, registry: Registry): Carry {
   ];
   const entities = [...new Set(prev.map((id) => registry.get(id)?.entities?.produces).filter((e): e is string => !!e))];
   return { prev, entities };
+}
+
+/** Runs `fn`, aborting its signal and rejecting if it hasn't settled after `ms`. */
+async function withDeadline<T>(ms: number, fn: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const ctl = new AbortController();
+  let timer: NodeJS.Timeout | undefined;
+  const expired = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      ctl.abort();
+      reject(new PlannerError(`The planner didn't answer within ${Math.round(ms / 1000)} s`, "timeout"));
+    }, ms);
+  });
+  try {
+    return await Promise.race([fn(ctl.signal), expired]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 const failed = (text: string): TurnOutcome => ({ kind: "reply", status: "failed", text });

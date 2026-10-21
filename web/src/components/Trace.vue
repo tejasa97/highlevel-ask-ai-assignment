@@ -53,7 +53,7 @@ const stepLine = (s) =>
         <div class="card-head">
           <span class="tag">{{ r.label }}</span>
           <span class="small"><b>{{ r.picks.filter((p) => p.available).length }}</b> cards sent · {{ r.picks.filter((p) => !p.available).length }} not in v1</span>
-          <span class="muted small">cards {{ r.promptChars.sent.toLocaleString() }} of {{ r.promptChars.allImplemented.toLocaleString() }} chars ({{ share(r.promptChars) }}) · top score {{ r.topScore }} · {{ r.ms }} ms</span>
+          <span class="muted small">cards {{ r.promptChars.sent.toLocaleString() }} of {{ r.promptChars.allImplemented.toLocaleString() }} chars ({{ share(r.promptChars) }}) · top score {{ r.topScore }} · {{ r.ms }} ms<template v-if="r.embedMs !== undefined"> + embedding {{ r.embedMs }} ms</template></span>
           <span v-if="r.noMatch" class="tag bad">no match</span>
         </div>
         <div class="small terms">
@@ -73,7 +73,7 @@ const stepLine = (s) =>
               <td><span class="mono">{{ p.id }}</span> {{ p.name }} <span class="muted">· {{ p.module }}</span> <span v-if="!p.available" class="tag">not in v1</span></td>
               <td>{{ p.why }}<span v-if="p.via" class="muted"> ← {{ p.via }}</span></td>
               <td class="mono">{{ p.score ?? "" }}</td>
-              <td class="muted">{{ matched(p.matched) }}</td>
+              <td class="muted">{{ p.why === "dense" ? "similar meaning (embeddings)" : matched(p.matched) }}</td>
             </tr>
           </tbody>
         </table>
@@ -86,7 +86,8 @@ const stepLine = (s) =>
         <span class="tag">{{ p.request.label }}</span>
         <span v-if="p.reply" class="mono">{{ p.reply.model }}</span>
         <span v-if="p.reply" class="muted small">{{ (p.reply.latencyMs / 1000).toFixed(1) }} s · {{ tokens(p.reply.usage) }} · ${{ p.reply.usage.costUsd.toFixed(4) }}</span>
-        <span v-else class="live">waiting for model…</span>
+        <span v-else-if="turn.live" class="live">waiting for model…</span>
+        <span v-else class="muted small">no reply</span>
       </div>
       <details class="sub"><summary>Prompt sent ({{ p.request.user.length.toLocaleString() }} chars, {{ p.request.actions.length }} action cards)</summary><pre class="prompt">{{ p.request.user }}</pre></details>
       <details class="sub"><summary>System prompt</summary><pre class="prompt">{{ p.request.system }}</pre></details>

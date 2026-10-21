@@ -8,7 +8,7 @@ import { frozenClock } from "../store/clock.js";
 import { world } from "../store/world.js";
 import type { SubmitPlan } from "./submit-plan.js";
 import { planTurn, type TurnEvent } from "./turn.js";
-import type { PlanRequest, Planner } from "./types.js";
+import { type PlanRequest, type Planner, PlannerError } from "./types.js";
 
 let registry: Registry;
 let retriever: Retriever;
@@ -159,14 +159,16 @@ describe("planTurn", () => {
   test("clarify and unsupported pass through with their options and alternatives", async () => {
     const q = await run("create a task", scripted(reply({ type: "clarify", question: "What should the task say?", options: ["Call Ana", "Email Ana"] })));
     assert.deepEqual(q.out, { kind: "reply", status: "clarify", text: "What should the task say?", options: ["Call Ana", "Email Ana"] });
-    const u = await run("send Priya an invoice reminder", scripted(reply({ type: "unsupported", reason: "Invoices aren't in this version.", alternatives: ["Create a task to follow up"] })));
+    const u = await run("add Priya to the Acme company", scripted(reply({ type: "unsupported", reason: "Companies aren't in this version.", alternatives: ["Create a task to follow up"] })));
     assert.ok(u.out.kind === "reply" && u.out.status === "unsupported");
     if (u.out.kind === "reply") assert.match(u.out.text, /Alternatives: Create a task to follow up/);
   });
 
   test("before replying unsupported, one retrieval on the reason; nothing new and runnable, no extra call", async () => {
-    const planner = scripted(reply({ type: "unsupported", reason: "Invoices aren't in this version." }));
-    const { out, events } = await run("send Priya an invoice reminder", planner);
+    // "version" also matches a built action (M07.A10, a note's versions), but an unbuilt companies action matches
+    // the reason better, so the answer stands.
+    const planner = scripted(reply({ type: "unsupported", reason: "Companies aren't in this version." }));
+    const { out, events } = await run("add Priya to the Acme company", planner);
     assert.ok(out.kind === "reply" && out.status === "unsupported");
     assert.deepEqual(events.flatMap((e) => (e.type === "retrieval" ? [e.data.label] : [])), ["retrieve", "verify unsupported"]);
     assert.equal(planner.requests.length, 1);
@@ -213,9 +215,41 @@ describe("planTurn", () => {
 
   test("the prompt names built and unbuilt matches separately", async () => {
     const planner = scripted(reply({ type: "unsupported", reason: "x" }));
-    await run("send an invoice reminder to Priya", planner);
+    await run("add a product called Gold Plan to Priya's invoice", planner);
     const user = planner.requests[0]!.user;
-    assert.match(user, /<not_available>[\s\S]*invoice[\s\S]*<\/not_available>/i);
+    assert.match(user, /<actions>[\s\S]*M28\.A04[\s\S]*<\/actions>/);
+    assert.match(user, /<not_available>[\s\S]*product[\s\S]*<\/not_available>/i);
+  });
+});
+
+describe("a planner that fails", () => {
+  const failing = (err: Error): Planner => ({ name: "failing", plan: async () => Promise.reject(err) });
+
+  test("a provider error ends the turn with a failed reply instead of throwing", async () => {
+    const { out } = await run("create a task to call Ana", failing(new PlannerError("claude exited 1: overloaded", "provider")));
+    assert.ok(out.kind === "reply" && out.status === "failed");
+    assert.match(out.text, /The planner failed: claude exited 1: overloaded/);
+  });
+
+  test("a call that never returns is abandoned after the deadline, and told to stop", async () => {
+    let signal: AbortSignal | undefined;
+    const hung: Planner = { name: "hung", plan: (req) => ((signal = req.signal), new Promise(() => {})) };
+    const events: TurnEvent[] = [];
+    const out = await planTurn({ message: "create a task to call Ana", tier: "fast" }, { registry, retriever, planner: hung, clock: frozenClock(), plannerTimeoutMs: 20 }, (e) => events.push(e));
+    assert.ok(out.kind === "reply" && out.status === "failed");
+    assert.match(out.text, /didn't answer within \d+ s\. Nothing was changed/);
+    assert.equal(signal?.aborted, true);
+    assert.ok(events.some((e) => e.type === "planner.request"), "the request was traced before the wait");
+  });
+
+  test("a reply inside the deadline is not affected by it", async () => {
+    const planner = scripted(createTask());
+    const out = await planTurn({ message: "create a task to call Ana", tier: "fast" }, { registry, retriever, planner, clock: frozenClock(), plannerTimeoutMs: 5_000 });
+    assert.equal(out.kind, "plan");
+  });
+
+  test("an error that isn't the planner's still surfaces", async () => {
+    await assert.rejects(run("create a task to call Ana", failing(new TypeError("bug"))), /bug/);
   });
 });
 
