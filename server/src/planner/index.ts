@@ -3,7 +3,7 @@ import { OpenAiCompatiblePlanner, type Price } from "./openai-compatible.js";
 import type { Planner } from "./types.js";
 
 // Model Studio international list prices, USD per 1M tokens, input ≤32K tokens per request (checked 2026-10-21).
-// Implicit cache hits bill at 20% of input for most models; qwen3.8-* are exceptions, so they aren't listed.
+// Implicit cache hits bill at 20% of input for most models; qwen3.8-* are exceptions (see below).
 const QWEN_PRICES: Record<string, Price> = {
   "qwen3.7-flash": { input: 0.03, output: 0.13, cachedRead: 0.2 },
   // Cached-token rates for qwen3.8-* differ from the 20% default and aren't in the price sheet; 1 = no discount,
