@@ -2,7 +2,7 @@
 // (retrieve → plan → compile, one repair → execute, risky steps auto-approved), graded on outcome and state.
 //   npm run eval:planner                                  dev split, 3 runs each, the configured planner
 //   npm run eval:planner -- --model qwen3.8-flash         another Qwen model (sets QWEN_MODEL/QWEN_FAST_MODEL)
-//   npm run eval:planner -- --split test --runs 1         held-out split (or "all")
+//   npm run eval:planner -- --split test --runs 1         held-out split ("all" = dev + test; "holdout" runs on its own)
 //   npm run eval:planner -- --only fb-leads-round-robin   some scenarios, comma-separated
 //   npm run eval:planner -- --oracle                      the hand-written reference plans instead of a model (checks the scenarios)
 //   npm run eval:planner -- --label base                  also saves eval/results/planner-<label>.json with every reply
@@ -39,7 +39,7 @@ const concurrency = Number(value("concurrency") ?? 4);
 
 const registry = await loadRegistry();
 const retriever = new Retriever(buildCards(registry));
-const scenarios = SCENARIOS.filter((s) => (only ? only.includes(s.id) : split === "all" || s.split === split));
+const scenarios = SCENARIOS.filter((s) => (only ? only.includes(s.id) : (split === "all" ? s.split !== "holdout" : s.split === split)));
 if (!scenarios.length) throw new Error("no scenarios match");
 const live = oracle ? undefined : makePlanner();
 

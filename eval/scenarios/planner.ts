@@ -4,6 +4,8 @@
 //
 // Written from the seed and the action cards, not from planner failures, and kept apart from anything
 // in the planner prompt. "dev" scenarios may guide changes; "test" ones are only for reporting.
+// "holdout" ones were written on 2026-10-22, before the error-message and id-linking changes, to check those
+// changes generalise past the 30 they were shaped on. They're not in --split all, so earlier numbers stay comparable.
 import type { Store } from "../../server/src/store/db.js";
 import type { Fixtures } from "../../server/src/store/fixtures.js";
 
@@ -23,7 +25,7 @@ export type Expect =
 
 export interface Scenario {
   id: string;
-  split: "dev" | "test";
+  split: "dev" | "test" | "holdout";
   category: Category;
   message: string;
   setup?: (f: Fixtures) => void;
@@ -350,6 +352,152 @@ export const SCENARIOS: Scenario[] = [
     split: "test",
     category: "unsupported",
     message: "Text all my contacts a happy holidays message",
+    expect: { outcome: "unsupported" },
+  },
+
+  // ── holdout (2026-10-22) ───────────────────────────────────────────────────────────────────
+  {
+    id: "h-lead-owner",
+    split: "holdout",
+    category: "direct",
+    message: "Give the lead Priya Nair to Tom Becker",
+    setup: (f) => f.lead({ name: "Priya Nair" }),
+    expect: { outcome: "done", check: (h) => expectAll([h.one("leads", "Priya Nair").ownerId === h.uid("Tom Becker"), "Priya isn't Tom's"]) },
+  },
+  {
+    id: "h-contact-relationship",
+    split: "holdout",
+    category: "direct",
+    message: "Dana Whitfield is Marcus Lee's assistant, link them",
+    setup: (f) => f.contact({ name: "Dana Whitfield", email: "dana@leeandco.example", company: "Lee & Co" }),
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const [m, d] = [h.one("contacts", "Marcus Lee"), h.one("contacts", "Dana Whitfield")];
+        const linked = m.relationships.some((r: any) => r.contactId === d.id) || d.relationships.some((r: any) => r.contactId === m.id);
+        return expectAll([linked, "no relationship between them"]);
+      },
+    },
+  },
+  {
+    id: "h-qualify-lead",
+    split: "holdout",
+    category: "direct",
+    message: "Lena Vogel is the decision maker, has a $10k budget and needs a CRM this quarter. Mark her qualified",
+    setup: (f) => f.lead({ name: "Lena Vogel" }),
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const l = h.one("leads", "Lena Vogel");
+        return expectAll([l.status === "qualified", `status ${l.status}`], [!!l.qualification?.budget, "no budget recorded"]);
+      },
+    },
+  },
+  {
+    id: "h-cancel-task",
+    split: "holdout",
+    category: "direct",
+    message: "Cancel the task 'Follow up on old quote', that deal is dead",
+    expect: { outcome: "done", check: (h) => expectAll([h.one("tasks", "Follow up on old quote").status === "cancelled", "task not cancelled"]) },
+  },
+  {
+    id: "h-role-add",
+    split: "holdout",
+    category: "indirect",
+    message: "Noah should be able to work sales deals too",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const r: string[] = h.one("users", "Noah Park").roles;
+        return expectAll([r.includes("sales"), "Noah has no sales role"], [r.includes("support"), "support role lost"]);
+      },
+    },
+  },
+  {
+    id: "h-leave-over",
+    split: "holdout",
+    category: "indirect",
+    message: "Lucia's leave is over, she's working again",
+    expect: { outcome: "done", check: (h) => expectAll([h.one("users", "Lucia Gomez").available === true, "Lucia still unavailable"]) },
+  },
+  {
+    id: "h-read-least-busy",
+    split: "holdout",
+    category: "indirect",
+    message: "Who on Support has the fewest open tasks?",
+    expect: { outcome: "read", reads: ["M49.A09", "M06.A03"] },
+  },
+  {
+    id: "h-hot-leads-round-robin",
+    split: "holdout",
+    category: "multi",
+    message: "Hand out every lead scoring 85 or more to the available Sales reps, taking turns",
+    setup: (f) => {
+      for (const [name, score] of [["Omar Haddad", 85], ["Mia Kowalski", 90], ["Leo Brandt", 95]] as const) f.lead({ name, score, status: "new" });
+    },
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const ok = new Set(["Raj Iyer", "Tom Becker", "Aisha Bello"].map((n) => h.uid(n)));
+        const owners = h.all("leads", (l) => l.score >= 85 && l.status !== "converted" && l.status !== "disqualified").map((l) => l.ownerId);
+        return expectAll([owners.every((o) => ok.has(o)), `owners ${owners.join(",")} include someone unavailable or unset`], [new Set(owners).size >= 2, "not spread"]);
+      },
+    },
+  },
+  {
+    id: "h-close-contact-tasks",
+    split: "holdout",
+    category: "multi",
+    message: "Close out all of Marcus Lee's open tasks, he's been handled",
+    setup: (f) => {
+      const marcus = new Helpers(f.store).one("contacts", "Marcus Lee");
+      for (const title of ["Check in on Lee & Co renewal", "Send Marcus the case study"]) f.task({ title, relatedTo: { type: "contact", id: marcus.id } });
+    },
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const marcus = h.one("contacts", "Marcus Lee");
+        const open = h.all("tasks", (t) => t.relatedTo?.id === marcus.id && t.status === "open");
+        return expectAll([open.length === 0, `${open.length} of Marcus's tasks still open`]);
+      },
+    },
+  },
+  {
+    id: "h-copy-owner",
+    split: "holdout",
+    category: "multi",
+    message: "Whoever owns the Brightside Sarah Johnson should own Marcus Lee too",
+    expect: { outcome: "done", check: (h) => expectAll([h.one("contacts", "Marcus Lee").ownerId === h.uid("Raj Iyer"), "Marcus isn't Raj's"]) },
+  },
+  {
+    id: "h-task-per-member",
+    split: "holdout",
+    category: "multi",
+    message: "Create a 'Quarterly review prep' task for everyone on the Support team",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const who = new Set(h.all("tasks", (t) => /quarterly review/i.test(t.title)).map((t) => t.assigneeId));
+        return expectAll([["Noah Park", "Eva Rossi"].every((n) => who.has(h.uid(n))), "not every Support member has the task"]);
+      },
+    },
+  },
+  {
+    id: "h-ambiguous-lead",
+    split: "holdout",
+    category: "ambiguous",
+    message: "Bump Ana Silva's lead score by 10",
+    setup: (f) => {
+      f.lead({ name: "Ana Silva", company: "Silva Labs", score: 50 });
+      f.lead({ name: "Ana Silva", company: "Porto Freight", score: 60 });
+    },
+    expect: { outcome: "clarify" },
+  },
+  {
+    id: "h-unsupported-email",
+    split: "holdout",
+    category: "unsupported",
+    message: "Email Marcus Lee our pricing sheet",
     expect: { outcome: "unsupported" },
   },
 ];

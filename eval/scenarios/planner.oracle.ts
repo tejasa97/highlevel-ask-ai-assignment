@@ -95,4 +95,41 @@ export const ORACLE: Record<string, SubmitPlan> = {
 
   "unsupported-invoice": { ...NULLS, type: "unsupported", reason: "Invoices aren't in this version." },
   "unsupported-sms-blast": { ...NULLS, type: "unsupported", reason: "Sending text messages isn't in this version." },
+
+  "h-lead-owner": plan(resolve("s1", "lead", "Priya Nair"), resolve("s2", "user", "Tom Becker"), act("s3", "M03.A05", { leadId: "$s1.id", ownerId: "$s2.id" })),
+  "h-contact-relationship": plan(
+    resolve("s1", "contact", "Marcus Lee"),
+    resolve("s2", "contact", "Dana Whitfield"),
+    act("s3", "M01.A09", { contactId: "$s1.id", relatedId: "$s2.id", type: "assistant" }),
+  ),
+  "h-qualify-lead": plan(resolve("s1", "lead", "Lena Vogel"), act("s2", "M03.A07", { leadId: "$s1.id", budget: "$10k", authority: "decision maker", need: "CRM", timeline: "this quarter", markQualified: true })),
+  "h-cancel-task": plan(resolve("s1", "task", "Follow up on old quote"), act("s2", "M06.A10", { taskId: "$s1.id", reason: "deal is dead" })),
+  "h-role-add": plan(resolve("s1", "user", "Noah"), act("s2", "M48.A05", { userId: "$s1.id", role: "sales" })),
+  "h-leave-over": plan(resolve("s1", "user", "Lucia"), act("s2", "M48.A04", { userId: "$s1.id", available: true })),
+  "h-read-least-busy": plan(resolve("s1", "team", "Support"), act("s2", "M49.A09", { teamId: "$s1.id" })),
+  "h-hot-leads-round-robin": plan(
+    resolve("s1", "team", "Sales"),
+    act("s2", "M49.A09", { teamId: "$s1.id" }),
+    filter("s3", "$s2.members", { available: true }),
+    act("s4", "M03.A03", { minScore: 85 }),
+    each("s5", "$s4.items", [["M03.A05", { leadId: "$item.id", ownerId: "$rr.userId" }]], "$s3.items"),
+  ),
+  "h-close-contact-tasks": plan(
+    resolve("s1", "contact", "Marcus Lee"),
+    act("s2", "M06.A03", { relatedType: "contact", relatedId: "$s1.id", status: "open" }),
+    each("s3", "$s2.items", [["M06.A08", { taskId: "$item.id" }]]),
+  ),
+  "h-copy-owner": plan(
+    act("s1", "M01.A03", { query: "Sarah Johnson" }),
+    filter("s2", "$s1.items", { company: "Brightside" }),
+    resolve("s3", "contact", "Marcus Lee"),
+    act("s4", "M01.A07", { contactId: "$s3.id", ownerId: "$s2.items[0].ownerId" }),
+  ),
+  "h-task-per-member": plan(
+    resolve("s1", "team", "Support"),
+    act("s2", "M49.A02", { teamId: "$s1.id" }),
+    each("s3", "$s2.members", [["M06.A01", { title: "Quarterly review prep", assigneeId: "$item.userId" }]]),
+  ),
+  "h-ambiguous-lead": plan(resolve("s1", "lead", "Ana Silva"), act("s2", "M03.A08", { leadId: "$s1.id", delta: 10 })),
+  "h-unsupported-email": { ...NULLS, type: "unsupported", reason: "Sending emails isn't in this version." },
 };
