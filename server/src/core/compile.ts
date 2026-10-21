@@ -234,11 +234,13 @@ function parseObject(s: string | null, what: string, err: (m: string) => void): 
   return null;
 }
 
-function compileCall(id: string, argsJson: string, registry: Registry, scope: Scope, err: (m: string) => void): Call | null {
+function compileCall(rawId: string, argsJson: string, registry: Registry, scope: Scope, err: (m: string) => void): Call | null {
+  // Action cards in the prompt read "M01.A01 Create contact", and some models copy the whole line into `action`.
+  const id = CATALOG_ACTIONS.has(rawId) ? rawId : (/^(M\d+\.A\d+)\s/.exec(rawId)?.[1] ?? rawId);
   const action = registry.get(id);
   const known = CATALOG_ACTIONS.get(id);
   if (!action) {
-    err(known ? `${id} (${known.name}) is not available in this version; reply unsupported if the request needs it` : `unknown action ${id}`);
+    err(known ? `${id} (${known.name}) is not available in this version; reply unsupported if the request needs it` : `unknown action ${JSON.stringify(id)}; "action" is only an id from <actions>, like M01.A01`);
     return null;
   }
   if (scope.offered && !scope.offered.has(id)) {

@@ -130,7 +130,7 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
     }
 
     if (d.type !== "plan") {
-      const text = [d.question ?? d.reason ?? d.text ?? "", d.alternatives?.length ? `Alternatives: ${d.alternatives.join("; ")}` : ""].filter(Boolean).join("\n");
+      const text = [d.question || d.reason || d.text || "", d.alternatives?.length ? `Alternatives: ${d.alternatives.join("; ")}` : ""].filter(Boolean).join("\n");
       return { kind: "reply", status: d.type, text, options: d.options ?? undefined };
     }
 

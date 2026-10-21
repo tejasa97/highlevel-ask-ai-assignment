@@ -70,7 +70,7 @@ const todo = CATALOG.filter((m) =>
 );
 console.log(`generating cards for ${todo.length} module(s)`);
 
-const planner = makePlanner();
+const planner = makePlanner("claude-cli"); // cards.json is stamped claude-sonnet-5-5, so this stays on Claude whatever PLANNER says
 const ids = new Set(CATALOG.flatMap((m) => m.actions.map((a) => a.id)));
 let cost = 0;
 

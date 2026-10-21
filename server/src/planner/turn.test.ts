@@ -65,6 +65,20 @@ describe("compile against what was offered", () => {
     assert.match(r.errors.join("\n"), /M02\.A03 \(.+\) is not available in this version/);
   });
 
+  test("an action copied with its card name (\"M06.A01 Create task\") still resolves to the id", () => {
+    const r = compile(createTask("M06.A01 Create task"), registry, new Set(["M06.A01"]));
+    assert.ok(r.ok, r.ok ? "" : r.errors.join("\n"));
+    assert.equal(r.plan.steps[0]!.kind === "action" && r.plan.steps[0]!.call.action.id, "M06.A01");
+    // the id still has to have been offered
+    assert.ok(!compile(createTask("M06.A01 Create task"), registry, new Set(["M01.A01"])).ok);
+  });
+
+  test("an unknown action says what the field should hold", () => {
+    const r = compile(createTask("create task"), registry, new Set(["M06.A01"]));
+    assert.ok(!r.ok);
+    assert.match(r.errors.join("\n"), /unknown action "create task"; "action" is only an id/);
+  });
+
   test("without an offered set, any implemented action compiles", () => {
     assert.ok(compile(createTask(), registry).ok);
   });
@@ -153,6 +167,11 @@ describe("planTurn", () => {
   test("a reply that doesn't match submit_plan fails the turn", async () => {
     const { out } = await run("create a task", scripted({ type: "plan" } as SubmitPlan));
     assert.ok(out.kind === "reply" && out.status === "failed");
+  });
+
+  test("a model that sends \"\" instead of null still gets its answer through", async () => {
+    const q = await run("how many leads do I have", scripted(reply({ type: "answer", question: "", reason: "", text: "You have 12 leads." })));
+    assert.deepEqual(q.out, { kind: "reply", status: "answer", text: "You have 12 leads.", options: undefined });
   });
 
   test("an answer to a question is retrieved together with the question", async () => {
