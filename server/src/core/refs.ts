@@ -78,6 +78,13 @@ export function kindOf(s: JsonSchema): Kind {
   return "any";
 }
 
+/** The record type an id (or a list of ids) points at, from its "x-entity" tag (registry/ids.ts). */
+export function entityOf(s: JsonSchema): string | null {
+  const u = unwrap(s);
+  if (u.type === "array") return entityOf((u.items ?? ANY) as JsonSchema);
+  return typeof u["x-entity"] === "string" ? u["x-entity"] : null;
+}
+
 export function fieldsOf(s: JsonSchema): string[] {
   const u = unwrap(s);
   return u.type === "object" ? Object.keys((u.properties ?? {}) as object) : [];
@@ -101,7 +108,10 @@ export function typeAt(schema: JsonSchema, path: Seg[], label: string): { type: 
         if (seg.field === "items") return { error: `${here} is already a list; use ${here} itself, or ${here}[*].id for a field of every item` };
         return { error: `${here} is a list; use ${here}[*].${seg.field} for that field of every item` };
       }
-      if (kind !== "object") return { error: `${here} is a ${String(s.type)}, it has no field "${seg.field}"` };
+      if (kind !== "object") {
+        const what = typeof s["x-entity"] === "string" ? `${s["x-entity"]} id` : String(s.type);
+        return { error: `${here} is a ${what}, it has no field "${seg.field}"; to use the value itself, write ${here}` };
+      }
       const props = (s.properties ?? {}) as Record<string, JsonSchema>;
       if (Object.keys(props).length === 0) return { type: ANY }; // open object
       const next = props[seg.field];

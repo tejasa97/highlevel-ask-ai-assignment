@@ -157,6 +157,47 @@ describe("compile errors the planner can act on", () => {
     assert.match(e, /\$rr needs "roundRobin"/);
   });
 
+  const resolve = (id: string, entity: string, name: string) => ({ id, kind: "resolve" as const, entity, name });
+  const errsOffered = (p: SubmitPlan) => {
+    const r = compile(p, registry, new Set(registry.list().map((a) => a.id)));
+    assert.equal(r.ok, false);
+    return (r as { errors: string[] }).errors.join("\n");
+  };
+
+  test("a resolve used as a list points at the search for that record type", () => {
+    const e = errsOffered(plan([resolve("s1", "contact", "Sarah Johnson"), op("s2", "filter", { in: "$s1.items", where: { company: "Brightside" } })]));
+    assert.match(e, /\$s1 is one contact/);
+    assert.match(e, /search with M01\.A03 Search contacts/);
+  });
+
+  test("a field a resolve doesn't give points at the read that does", () => {
+    const e = errsOffered(
+      plan([resolve("s1", "contact", "Sarah Johnson"), resolve("s2", "contact", "Marcus Lee"), action("s3", "M01.A07", { contactId: "$s2.id", ownerId: "$s1.ownerId" })]),
+    );
+    assert.match(e, /M01\.A02 Get contact details with \$s1\.id gives \.ownerId/);
+  });
+
+  test("a field on a single value says to use the value", () => {
+    const e = errs(
+      plan([
+        action("s1", "M03.A03", {}),
+        action("s2", "M48.A03", {}),
+        op("s3", "forEach", { in: "$s1.items", roundRobin: "$s2.items[*].id", do: [{ action: "M03.A05", args: { leadId: "$item.id", ownerId: "$rr.userId" } }] }),
+      ]),
+    );
+    assert.match(e, /\$rr is a user id, it has no field "userId"; to use the value itself, write \$rr/);
+  });
+
+  test("an id of the wrong record type", () => {
+    const e = errs(plan([resolve("s1", "contact", "Marcus Lee"), action("s2", "M01.A07", { contactId: "$s1.id", ownerId: "$s1.id" })]));
+    assert.match(e, /M01\.A07 arg ownerId takes a user id, but \$s1\.id is a contact id/);
+  });
+
+  test("an arg the action doesn't have, even with a $ref value", () => {
+    const e = errs(plan([resolve("s1", "user", "Raj Iyer"), resolve("s2", "contact", "Marcus Lee"), action("s3", "M01.A04", { contactId: "$s2.id", ownerId: "$s1.id" })]));
+    assert.match(e, /M01\.A04 has no arg ownerId; it takes contactId, firstName/);
+  });
+
   test("in that isn't a list", () => {
     assert.match(
       errs(plan([action("s1", "M03.A03", {}), op("s2", "forEach", { in: "$s1", do: [{ action: "M03.A05", args: { leadId: "$item.id", ownerId: "us_2" } }] })])),

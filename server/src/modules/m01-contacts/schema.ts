@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { idOf } from "../../registry/ids.js";
 
 export const RELATIONSHIPS = ["spouse", "family", "colleague", "manager", "report", "assistant", "referred_by", "referred", "other"] as const;
 export type Relationship = (typeof RELATIONSHIPS)[number];
@@ -26,20 +27,20 @@ export const Preferences = z.object({
 export type Preferences = z.infer<typeof Preferences>;
 
 export const Contact = z.object({
-  id: z.string(),
+  id: idOf("contact"),
   firstName: z.string(),
   lastName: z.string().nullable(),
   name: z.string(),
   email: z.string().nullable(),
   phone: z.string().nullable(),
   company: z.string().nullable(),
-  ownerId: z.string().nullable(),
+  ownerId: idOf("user").nullable(),
   tags: z.array(z.string()),
   preferences: Preferences,
-  relationships: z.array(z.object({ contactId: z.string(), type: z.enum(RELATIONSHIPS) })),
+  relationships: z.array(z.object({ contactId: idOf("contact"), type: z.enum(RELATIONSHIPS) })),
   status: z.enum(["active", "archived", "merged"]),
   /** Set when this contact was merged into another. */
-  mergedInto: z.string().nullable(),
+  mergedInto: idOf("contact").nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

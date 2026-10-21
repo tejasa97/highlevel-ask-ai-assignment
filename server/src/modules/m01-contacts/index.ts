@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { idOf } from "../../registry/ids.js";
 import { ActionError, defineAction, mustGet } from "../../registry/define.js";
 import { activeUser, atLeastOne, candidates, contains, fullName, inDateRange, Limit, listOf, page, requireState, sameEmail } from "../../registry/helpers.js";
 import type { ModuleExports } from "../../registry/registry.js";
@@ -12,7 +13,7 @@ export { Contact } from "./schema.js";
 
 // People the account does business with. Prospects not yet qualified live in M03 Leads.
 
-const ContactId = z.string().describe("contact id (ct_…)");
+const ContactId = idOf("contact");
 
 /** An active contact; archived and merged ones are read-only. */
 function editable(store: Store, id: string, doing: string): Contact {
@@ -36,7 +37,7 @@ const createContact = defineAction({
     email: z.email().optional(),
     phone: z.string().min(5).optional(),
     company: z.string().optional(),
-    ownerId: z.string().optional().describe("user id"),
+    ownerId: idOf("user").optional(),
     tags: z.array(z.string().min(1)).optional(),
   }),
   output: Contact,
@@ -87,7 +88,7 @@ const searchContacts = defineAction({
   risk: "read",
   input: z.strictObject({
     query: z.string().optional().describe("part of a name, email, phone or company"),
-    ownerId: z.string().optional(),
+    ownerId: idOf("user").optional(),
     unowned: z.boolean().optional().describe("true = only contacts with no owner"),
     tag: z.string().optional(),
     status: z.enum(["active", "archived"]).optional().describe("default active"),
@@ -231,7 +232,7 @@ const assignContactOwner = defineAction({
   id: "M01.A07",
   description: "Make a staff user the owner of a contact. For leads, use M03.A05 Assign lead owner.",
   risk: "write",
-  input: z.strictObject({ contactId: ContactId, ownerId: z.string().describe("user id") }),
+  input: z.strictObject({ contactId: ContactId, ownerId: idOf("user") }),
   output: Contact,
   siblings: ["M03.A05"],
   entities: { consumes: ["contact", "user"] },

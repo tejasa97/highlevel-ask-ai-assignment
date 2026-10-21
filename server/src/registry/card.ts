@@ -1,7 +1,8 @@
 import type { JsonSchema, RegisteredAction } from "./registry.js";
 
 // Action cards: the one-line form the planner reads in <actions>, generated from the Zod schemas.
-//   M03.A03 Search leads: <description> args { source?: "facebook_ads"|… } → { items: Lead[] }
+//   M03.A03 Search leads: <description> args { source?: "facebook_ads"|…, ownerId?: user id } → { items: Lead[] }
+// Record ids show the type of record they point at ("user id"; see registry/ids.ts).
 
 export function card(a: RegisteredAction): string {
   return `${a.id} ${a.name}: ${a.description} args ${sig(a.inputSchema, 0, true)} → ${sig(a.outputSchema, 0, false)}`;
@@ -24,6 +25,7 @@ export function sig(s: JsonSchema | undefined, depth = 0, withDocs = false): str
   if (Array.isArray(type)) return type.map((t) => sig({ ...s, type: t }, depth, withDocs)).join("|");
   switch (type) {
     case "string":
+      if (typeof s["x-entity"] === "string") return `${s["x-entity"]} id`;
       return s.format === "date" ? "date" : s.format === "date-time" ? "datetime" : s.format === "email" ? "email" : "string";
     case "integer":
     case "number":

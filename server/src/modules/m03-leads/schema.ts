@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { idOf } from "../../registry/ids.js";
 
 export const LEAD_SOURCES = ["facebook_ads", "google_ads", "website", "referral", "event", "manual"] as const;
 export const LEAD_STATUSES = ["new", "contacted", "qualified", "disqualified", "converted"] as const;
@@ -13,7 +14,7 @@ export const Qualification = z.object({
 export type Qualification = z.infer<typeof Qualification>;
 
 export const Lead = z.object({
-  id: z.string(),
+  id: idOf("lead"),
   firstName: z.string(),
   lastName: z.string().nullable(),
   name: z.string(),
@@ -22,15 +23,15 @@ export const Lead = z.object({
   company: z.string().nullable(),
   source: z.enum(LEAD_SOURCES),
   /** The campaign that brought the lead in, if any. */
-  campaignId: z.string().nullable(),
+  campaignId: idOf("campaign").nullable(),
   status: z.enum(LEAD_STATUSES),
   score: z.number().int().min(0).max(100),
-  ownerId: z.string().nullable(),
+  ownerId: idOf("user").nullable(),
   qualification: Qualification,
   disqualifyReason: z.enum(DISQUALIFY_REASONS).nullable(),
   disqualifyNote: z.string().nullable(),
   /** Set by Convert lead to opportunity. */
-  convertedTo: z.object({ contactId: z.string(), opportunityId: z.string() }).nullable(),
+  convertedTo: z.object({ contactId: idOf("contact"), opportunityId: idOf("opportunity") }).nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

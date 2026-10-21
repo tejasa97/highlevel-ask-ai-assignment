@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { z } from "zod";
+import { entityOf } from "../core/refs.js";
 import { call, failure, registry } from "../testkit.js";
+import { card } from "./card.js";
+import type { JsonSchema } from "./registry.js";
 import { world } from "../store/world.js";
 
 // Every registered action, twice: its example must succeed, and two broken versions of it must fail
@@ -12,6 +15,16 @@ const reg = await registry();
 
 test("v1 modules have all 10 actions", () => {
   for (const m of V1_MODULES) assert.equal(reg.list().filter((a) => a.moduleId === m).length, 10, m);
+});
+
+test("every record-id arg names its record type, and the card shows it", () => {
+  const POLYMORPHIC = new Set(["relatedId"]); // a contact, lead or opportunity, per relatedType
+  for (const a of reg.list()) {
+    for (const [k, v] of Object.entries((a.inputSchema.properties ?? {}) as Record<string, JsonSchema>)) {
+      if (/(^id|Ids?)$/.test(k) && !POLYMORPHIC.has(k)) assert.ok(entityOf(v), `${a.id} ${k} has no record type (use idOf)`);
+    }
+  }
+  assert.match(card(reg.get("M01.A07")!), /args \{ contactId: contact id, ownerId: user id \}/);
 });
 
 for (const action of reg.list()) {

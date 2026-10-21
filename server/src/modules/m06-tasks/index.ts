@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { idOf } from "../../registry/ids.js";
 import { ActionError, defineAction, mustGet } from "../../registry/define.js";
 import { activeUser, candidates, contains, Limit, listOf, notPast, page, requireState } from "../../registry/helpers.js";
 import type { ModuleExports } from "../../registry/registry.js";
@@ -10,7 +11,7 @@ export { Task } from "./schema.js";
 
 // To-dos for staff users, optionally about a contact, lead or opportunity.
 
-const TaskId = z.string().describe("task id (tk_…)");
+const TaskId = idOf("task");
 
 function openTask(store: Store, id: string, doing: string): Task {
   const t = mustGet<Task>(store, "tasks", id, "task");
@@ -26,7 +27,7 @@ const createTask = defineAction({
   input: z.strictObject({
     title: z.string().min(1),
     description: z.string().optional(),
-    assigneeId: z.string().optional().describe("user id"),
+    assigneeId: idOf("user").optional(),
     dueDate: z.iso.date().optional(),
     priority: z.enum(PRIORITIES).optional().describe("default normal"),
     relatedTo: z.strictObject(Related.shape).optional(),
@@ -74,7 +75,7 @@ const searchTasks = defineAction({
     "Find tasks by assignee, status, priority, due date range, overdue, linked record or title text. Dates are inclusive. Without status, returns open tasks.",
   risk: "read",
   input: z.strictObject({
-    assigneeId: z.string().optional(),
+    assigneeId: idOf("user").optional(),
     unassigned: z.boolean().optional().describe("true = only tasks with no assignee"),
     status: z.enum(["open", "completed", "cancelled"]).optional().describe("default open"),
     priority: z.enum(PRIORITIES).optional(),
@@ -129,7 +130,7 @@ const assignTask = defineAction({
   id: "M06.A05",
   description: "Give an open task to a staff user (or take it from whoever has it).",
   risk: "write",
-  input: z.strictObject({ taskId: TaskId, assigneeId: z.string().describe("user id") }),
+  input: z.strictObject({ taskId: TaskId, assigneeId: idOf("user") }),
   output: Task,
   entities: { consumes: ["task", "user"] },
   example: (f) => ({ taskId: f.task().id, assigneeId: "us_5" }),

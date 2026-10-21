@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { idOf } from "../../registry/ids.js";
 
 export const ROLES = ["admin", "manager", "sales", "support", "marketing", "billing"] as const;
 export type Role = (typeof ROLES)[number];
@@ -14,7 +15,7 @@ export const ROLE_PERMISSIONS: Record<Role, string[]> = {
 };
 
 export const User = z.object({
-  id: z.string(),
+  id: idOf("user"),
   firstName: z.string(),
   lastName: z.string().nullable(),
   name: z.string(),

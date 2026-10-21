@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { idOf } from "../../registry/ids.js";
 import { ActionError, defineAction, mustGet } from "../../registry/define.js";
 import { atLeastOne, candidates, contains, fullName, Limit, listOf, page, permissionsOf, requirePermission, sameEmail } from "../../registry/helpers.js";
 import type { ModuleExports } from "../../registry/registry.js";
@@ -14,7 +15,7 @@ export { User } from "./schema.js";
 
 // Staff accounts: the people who work in this CRM, not the customers in it (those are contacts and leads).
 
-const UserId = z.string().describe("user id (us_…)");
+const UserId = idOf("user");
 const Role_ = z.enum(ROLES);
 
 function activeAdmins(store: Store): User[] {
@@ -68,7 +69,7 @@ const inviteUser = defineAction({
 
 const UserProfile = User.extend({
   permissions: z.array(z.string()),
-  teams: z.array(z.object({ id: z.string(), name: z.string() })),
+  teams: z.array(z.object({ id: idOf("team"), name: z.string() })),
   openTasks: z.number(),
 });
 
@@ -97,7 +98,7 @@ const listUsers = defineAction({
     role: Role_.optional(),
     status: User.shape.status.optional().describe("default: everyone except deactivated"),
     available: z.boolean().optional().describe("true = not on leave"),
-    teamId: z.string().optional(),
+    teamId: idOf("team").optional(),
     query: z.string().optional().describe("part of a name or email"),
     limit: Limit,
   }),
@@ -190,7 +191,7 @@ const deactivateUser = defineAction({
   description:
     "Deactivate a staff user who left: they can no longer sign in and are removed from their teams. Pass reassignTo to hand their open tasks, open leads, contacts and open deals to someone else; otherwise those keep pointing at the deactivated user.",
   risk: "destructive",
-  input: z.strictObject({ userId: UserId, reassignTo: z.string().optional().describe("user id to receive their open work") }),
+  input: z.strictObject({ userId: UserId, reassignTo: idOf("user").optional().describe("receives their open work") }),
   output: z.object({
     user: User,
     reassigned: z.object({ tasks: z.number(), leads: z.number(), contacts: z.number(), opportunities: z.number() }),
@@ -257,7 +258,7 @@ const listPermissions = defineAction({
   risk: "read",
   input: z.strictObject({ userId: UserId }),
   output: z.object({
-    userId: z.string(),
+    userId: idOf("user"),
     name: z.string(),
     roles: z.array(Role_),
     permissions: z.array(z.object({ permission: z.string(), grantedBy: z.array(Role_) })),

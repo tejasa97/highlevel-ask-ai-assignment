@@ -3,7 +3,7 @@ import type { z } from "zod";
 import type { SubmitPlan } from "../planner/submit-plan.js";
 import { CATALOG_ACTIONS } from "../registry/catalog.js";
 import type { JsonSchema, RegisteredAction, Registry } from "../registry/registry.js";
-import { ANY, arrayOf, collectRefs, fieldsOf, kindOf, parseRef, RESERVED_ROOTS, type Ref, typeAt, unwrap } from "./refs.js";
+import { ANY, arrayOf, collectRefs, entityOf, fieldsOf, kindOf, parseRef, RESERVED_ROOTS, type Ref, typeAt, unwrap } from "./refs.js";
 
 // Stage 1 of validation: everything that can be checked before anything runs.
 // - structure: unique step ids, known actions that were offered to the planner this turn, JSON in argsJson/whereJson
@@ -40,11 +40,12 @@ const listOf = (item: JsonSchema): JsonSchema => ({
   properties: { items: arrayOf(item), total: { type: "number" } },
   required: ["items", "total"],
 });
-const RESOLVED: JsonSchema = {
+/** A resolve step's output: one record of `entity`. */
+const resolvedOf = (entity: string): JsonSchema => ({
   type: "object",
-  properties: { id: { type: "string" }, name: { type: "string" } },
+  properties: { id: { type: "string", "x-entity": entity }, name: { type: "string" } },
   required: ["id", "name"],
-};
+});
 
 /**
  * `offered`: the action ids the planner was shown this turn. A plan may only use those, so a model that
@@ -57,6 +58,7 @@ export function compile(plan: SubmitPlan, registry: Registry, offered?: Readonly
   if (raw.length === 0) return { ok: false, errors: ["plan has no steps"] };
 
   const types = new Map<string, JsonSchema>(); // step id → output type, filled in order
+  const resolves = new Map<string, string>(); // resolve step id → entity, for error hints
   const steps: CStep[] = [];
 
   for (const s of raw) {
@@ -70,7 +72,7 @@ export function compile(plan: SubmitPlan, registry: Registry, offered?: Readonly
       continue;
     }
     const deps = new Set<string>();
-    const scope: Scope = { types, deps, at, item: null, rr: null, offered };
+    const scope: Scope = { types, deps, at, item: null, rr: null, offered, resolves, registry };
     const err = (m: string) => errors.push(`${at}: ${m}`);
 
     // A step with errors still gets its output type, so later steps are checked against it
@@ -86,8 +88,9 @@ export function compile(plan: SubmitPlan, registry: Registry, offered?: Readonly
           err(`can't resolve entity "${s.entity}"; resolvable: ${registry.resolverEntities().join(", ")}`);
           continue;
         }
-        steps.push({ id: s.id, kind: "resolve", entity: s.entity, name: s.name, deps: [], type: RESOLVED });
-        types.set(s.id, RESOLVED);
+        steps.push({ id: s.id, kind: "resolve", entity: s.entity, name: s.name, deps: [], type: resolvedOf(s.entity) });
+        types.set(s.id, resolvedOf(s.entity));
+        resolves.set(s.id, s.entity);
       } else {
         const inType = listRef(s.in, scope, `"in"`, err);
         if (!inType) continue;
@@ -149,6 +152,8 @@ interface Scope {
   item: JsonSchema | null;
   rr: JsonSchema | null;
   offered?: ReadonlySet<string>;
+  resolves: Map<string, string>;
+  registry: Registry;
 }
 
 /** Static type of a ref, or null after reporting why it's wrong. */
@@ -162,10 +167,45 @@ function refType(raw: string, scope: Scope, err: (m: string) => void): JsonSchem
   if (!root) return null;
   const t = typeAt(root, ref.path, `$${ref.root}`);
   if ("error" in t) {
-    err(t.error);
+    const entity = scope.resolves.get(ref.root);
+    err(entity ? `${t.error}. ${resolveHint(ref, entity, scope)}` : t.error);
     return null;
   }
   return t.type;
+}
+
+/**
+ * A resolve gives one record's id and name, nothing else. When a plan reaches past that, name the offered
+ * actions that do give it: a search for every record matching a name, or a read for another field.
+ */
+function resolveHint(ref: Ref, entity: string, scope: Scope): string {
+  const $s = `$${ref.root}`;
+  const offered = [...(scope.offered ?? [])].map((id) => scope.registry.get(id)).filter((a): a is RegisteredAction => !!a && a.risk === "read");
+  const label = (a: RegisteredAction) => `${a.id} ${a.name}`;
+  const first = ref.path[0];
+  const one = `${$s} is one ${entity}: a resolve gives only $${ref.root}.id and $${ref.root}.name, and asks the user which one if the name matches several`;
+  if (!first || !("field" in first) || first.field === "items") {
+    const searches = offered.filter((a) => a.entities?.produces === entity && kindOf(propOf(a.outputSchema, "items") ?? {}) === "array");
+    return `${one}. To act on every ${entity} that matches, ${searches.length ? `search with ${searches.map(label).join(" or ")}` : `reply search_tools for a ${entity} search`} instead of resolving.`;
+  }
+  const field = first.field;
+  const reads = offered.flatMap((a) => {
+    if (!a.entities?.consumes?.includes(entity)) return [];
+    const path = propOf(a.outputSchema, field) ? field : fieldsOf(a.outputSchema).map((f) => `${f}.${field}`).find((p) => propOf(a.outputSchema, p));
+    return path ? [`${label(a)} with ${$s}.id gives .${path}`] : [];
+  });
+  return `${one}. ${reads.length ? `To get its ${field}: ${reads.join("; ")}` : `Reply search_tools for an action that reads a ${entity}'s ${field}`}.`;
+}
+
+/** The schema at a dotted path of object fields, or null. */
+function propOf(s: JsonSchema, path: string): JsonSchema | null {
+  let cur: JsonSchema | undefined = s;
+  for (const k of path.split(".")) {
+    const u: JsonSchema = unwrap(cur ?? {});
+    cur = ((u.properties ?? {}) as Record<string, JsonSchema>)[k];
+    if (!cur) return null;
+  }
+  return cur ?? null;
 }
 
 function rootType(ref: Ref, scope: Scope, err: (m: string) => void): JsonSchema | null {
@@ -269,12 +309,26 @@ function compileCall(rawId: string, argsJson: string, registry: Registry, scope:
       ok = false;
       continue;
     }
+    // Ref-valued args skip the zod check below, so an arg the action doesn't have is caught here.
+    const unknown = unknownKey(action.inputSchema, r.at);
+    if (unknown) {
+      err(`${id} has no arg ${unknown.path}; it takes ${unknown.fields.join(", ")}`);
+      ok = false;
+      continue;
+    }
     const want = schemaAt(action.inputSchema, r.at);
     const [have, need] = [kindOf(t), want ? kindOf(want) : "any"];
     if (have !== "any" && need !== "any" && have !== need) {
       err(
         `${id} arg ${r.at.join(".")} needs a ${need === "scalar" ? "single value" : need}, but ${r.ref} is ${have === "scalar" ? "a single value" : `a ${have}`}`,
       );
+      ok = false;
+      continue;
+    }
+    // Ids are typed by the record they point at: a contact id can't fill ownerId, which takes a user id.
+    const [hasE, needE] = [entityOf(t), want ? entityOf(want) : null];
+    if (hasE && needE && hasE !== needE) {
+      err(`${id} arg ${r.at.join(".")} takes a ${needE} id, but ${r.ref} is a ${hasE} id`);
       ok = false;
     }
   }
@@ -305,6 +359,23 @@ function schemaAt(s: JsonSchema, at: (string | number)[]): JsonSchema | null {
     cur = typeof k === "number" ? (u.items as JsonSchema | undefined) : ((u.properties ?? {}) as Record<string, JsonSchema>)[k];
   }
   return cur ?? null;
+}
+
+/** The first key on the path that a closed object schema doesn't have, with the fields it does have. */
+function unknownKey(s: JsonSchema, at: (string | number)[]): { path: string; fields: string[] } | null {
+  let cur: JsonSchema | undefined = s;
+  for (let i = 0; i < at.length && cur; i++) {
+    const u = unwrap(cur);
+    const k = at[i]!;
+    if (typeof k === "number") {
+      cur = u.items as JsonSchema | undefined;
+      continue;
+    }
+    const props = (u.properties ?? {}) as Record<string, JsonSchema>;
+    if (u.type === "object" && u.additionalProperties === false && !(k in props)) return { path: at.slice(0, i + 1).join("."), fields: Object.keys(props) };
+    cur = props[k];
+  }
+  return null;
 }
 
 function stripAt(v: unknown, paths: (string | number)[][]): unknown {

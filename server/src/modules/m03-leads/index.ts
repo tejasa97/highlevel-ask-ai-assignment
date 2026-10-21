@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { idOf } from "../../registry/ids.js";
 import { ActionError, defineAction, mustGet } from "../../registry/define.js";
 import { activeUser, atLeastOne, candidates, contains, fullName, inDateRange, Limit, listOf, page, requireState, sameEmail } from "../../registry/helpers.js";
 import type { ModuleExports } from "../../registry/registry.js";
@@ -11,7 +12,7 @@ export { Lead } from "./schema.js";
 
 // Prospects: people who showed interest but aren't customers yet. Qualified leads convert into a contact + opportunity.
 
-const LeadId = z.string().describe("lead id (ld_…)");
+const LeadId = idOf("lead");
 const OPEN = ["new", "contacted", "qualified"] as const;
 
 /** A lead that's still being worked: not disqualified or converted. */
@@ -43,7 +44,7 @@ const createLead = defineAction({
     phone: z.string().min(5).optional(),
     company: z.string().optional(),
     source: z.enum(LEAD_SOURCES).optional().describe("where they came from (default manual); Facebook ads → facebook_ads"),
-    ownerId: z.string().optional().describe("user id"),
+    ownerId: idOf("user").optional(),
     score: z.number().int().min(0).max(100).optional(),
   }),
   output: Lead,
@@ -100,11 +101,11 @@ const searchLeads = defineAction({
     createdTo: z.iso.date().optional(),
     source: z.enum(LEAD_SOURCES).optional().describe("where the lead came from; Facebook ads → facebook_ads"),
     status: z.enum(LEAD_STATUSES).optional(),
-    ownerId: z.string().optional(),
+    ownerId: idOf("user").optional(),
     unassigned: z.boolean().optional().describe("true = only leads with no owner"),
     minScore: z.number().optional(),
     maxScore: z.number().optional(),
-    campaignId: z.string().optional(),
+    campaignId: idOf("campaign").optional(),
     query: z.string().optional().describe("part of a name, email or company"),
     limit: Limit,
   }),
@@ -171,7 +172,7 @@ const assignLeadOwner = defineAction({
   id: "M03.A05",
   description: "Make a staff user the owner of a lead. For contacts, use M01.A07 Assign contact owner.",
   risk: "write",
-  input: z.strictObject({ leadId: LeadId, ownerId: z.string().describe("user id") }),
+  input: z.strictObject({ leadId: LeadId, ownerId: idOf("user") }),
   output: Lead,
   siblings: ["M01.A07"],
   entities: { consumes: ["lead", "user"] },
@@ -187,7 +188,7 @@ const setSource = defineAction({
   id: "M03.A06",
   description: "Correct where a lead came from (facebook_ads, google_ads, website, referral, event, manual), optionally with the campaign that brought them in.",
   risk: "write",
-  input: z.strictObject({ leadId: LeadId, source: z.enum(LEAD_SOURCES), campaignId: z.string().optional().describe("campaign id") }),
+  input: z.strictObject({ leadId: LeadId, source: z.enum(LEAD_SOURCES), campaignId: idOf("campaign").optional() }),
   output: Lead,
   entities: { consumes: ["lead"] },
   example: () => ({ leadId: "ld_1", source: "referral" }),
@@ -274,10 +275,10 @@ const convertLead = defineAction({
     leadId: LeadId,
     opportunityName: z.string().min(1).optional().describe("default: '<company or name> deal'"),
     value: z.number().min(0).optional().describe("deal value in USD (default 0)"),
-    pipelineId: z.string().optional().describe("default: the first active pipeline"),
+    pipelineId: idOf("pipeline").optional().describe("default: the first active pipeline"),
     expectedCloseDate: z.iso.date().optional(),
   }),
-  output: z.object({ lead: Lead, contactId: z.string(), contactCreated: z.boolean(), opportunity: Opportunity }),
+  output: z.object({ lead: Lead, contactId: idOf("contact"), contactCreated: z.boolean(), opportunity: Opportunity }),
   entities: { consumes: ["lead"], produces: "opportunity" },
   example: (f) => ({ leadId: f.lead({ status: "qualified", ownerId: "us_2" }).id, value: 5000 }),
   handler: (a, { store, clock }) => {

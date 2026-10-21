@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { idOf } from "../../registry/ids.js";
 import { ActionError, defineAction, mustGet } from "../../registry/define.js";
 import { activeUser, candidates, contains, Limit, listOf, page, requirePermission, requireState } from "../../registry/helpers.js";
 import type { ModuleExports } from "../../registry/registry.js";
@@ -13,8 +14,8 @@ export { Team } from "./schema.js";
 
 // Groups of staff users that share work. The strategy says how new work is spread across members.
 
-const TeamId = z.string().describe("team id (tm_…)");
-const UserId = z.string().describe("user id (us_…)");
+const TeamId = idOf("team");
+const UserId = idOf("user");
 
 function activeTeam(store: Store, id: string, doing: string): Team {
   const t = mustGet<Team>(store, "teams", id, "team");
@@ -64,7 +65,7 @@ const getTeam = defineAction({
   risk: "read",
   input: z.strictObject({ teamId: TeamId }),
   output: Team.extend({
-    members: z.array(z.object({ userId: z.string(), name: z.string(), roles: z.array(z.string()), available: z.boolean() })),
+    members: z.array(z.object({ userId: idOf("user"), name: z.string(), roles: z.array(z.string()), available: z.boolean() })),
     managerName: z.string().nullable(),
   }),
   entities: { consumes: ["team"] },
@@ -197,11 +198,11 @@ const teamWorkload = defineAction({
   risk: "read",
   input: z.strictObject({ teamId: TeamId }),
   output: z.object({
-    teamId: z.string(),
+    teamId: idOf("team"),
     teamName: z.string(),
     strategy: z.enum(STRATEGIES),
     members: z.array(
-      z.object({ userId: z.string(), name: z.string(), available: z.boolean(), openTasks: z.number(), overdueTasks: z.number(), openLeads: z.number() }),
+      z.object({ userId: idOf("user"), name: z.string(), available: z.boolean(), openTasks: z.number(), overdueTasks: z.number(), openLeads: z.number() }),
     ),
   }),
   entities: { consumes: ["team"] },
