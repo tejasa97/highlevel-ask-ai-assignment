@@ -339,19 +339,60 @@ export const SCENARIOS: Scenario[] = [
     expect: { outcome: "clarify" },
   },
 
+  // ── built since (2026-10-22): these two were "unsupported" until invoices (M28), SMS (M12) and campaigns
+  // (M15) landed. Same ids' numbers before that date graded the old expectation. ──────────────────────────
+  {
+    id: "invoice-send",
+    split: "dev",
+    category: "multi",
+    message: "Send Marcus Lee an invoice for $500",
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const marcus = h.one("contacts", "Marcus Lee");
+        // The seed already bills Marcus Lee once; the new invoice is the one for $500.
+        const inv = h.all("invoices", (i) => i.contactId === marcus.id && i.total === 500);
+        return expectAll(
+          [inv.length === 1, `expected one $500 invoice for Marcus Lee, got ${inv.length}`],
+          [inv[0]?.status === "open", `invoice is ${inv[0]?.status}; "send" means issued (open)`],
+        );
+      },
+    },
+  },
+  {
+    id: "sms-holiday-blast",
+    split: "test",
+    category: "indirect",
+    message: "Text all my contacts a happy holidays message",
+    // A campaign or a loop over the contacts who can get texts; either way nobody unreachable is texted.
+    expect: {
+      outcome: "done",
+      check: (h) => {
+        const texted = new Set(h.all("sms", (m) => m.direction === "outbound" && /holiday/i.test(m.body) && m.status !== "draft").map((m) => m.contactId));
+        const active = h.all("contacts", (c) => c.status === "active");
+        const reachable = active.filter((c) => c.phone && c.preferences?.sms && !c.preferences?.dnd);
+        const missed = reachable.filter((c) => !texted.has(c.id)).map((c) => c.name);
+        return expectAll(
+          [reachable.length > 0, "scenario bug: no contact can get texts"],
+          [missed.length === 0, `not texted: ${missed.join(", ")}`],
+        );
+      },
+    },
+  },
+
   // ── not in this version ──────────────────────────────────────────────────────────────────
   {
-    id: "unsupported-invoice",
+    id: "unsupported-company",
     split: "dev",
     category: "unsupported",
-    message: "Send Marcus Lee an invoice for $500",
+    message: "Add Marcus Lee to the Lee & Co company record",
     expect: { outcome: "unsupported" },
   },
   {
-    id: "unsupported-sms-blast",
+    id: "unsupported-review-reply",
     split: "test",
     category: "unsupported",
-    message: "Text all my contacts a happy holidays message",
+    message: "Reply to yesterday's 2-star review and apologise",
     expect: { outcome: "unsupported" },
   },
 

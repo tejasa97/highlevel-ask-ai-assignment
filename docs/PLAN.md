@@ -535,6 +535,8 @@ Checked and found to be noise, because the old prompt scored the same:
 - Round-robin: qwen3.8-27b keeps `$rr.userId` after the repair hint; qwen3.7-flash includes unavailable owners.
 - qwen3.7-flash replies unsupported for lack of ids on merge-duplicates and ambiguous-name.
 
+**After merging main (2026-10-22).** Main built invoices (M28), SMS (M12) and campaigns (M15), so two "unsupported" scenarios no longer were. `unsupported-invoice` became `invoice-send` (multi: resolve, create, issue; the $500 invoice must be open), and `unsupported-sms-blast` became `sms-holiday-blast` (indirect: every contact who can get texts is texted, by a campaign or a filtered loop; a bare loop ends partial on Marcus Lee's do-not-disturb). Two new unsupported cases keep that category: `unsupported-company` (dev) and `unsupported-review-reply` (test). `--split all` is now 32 scenarios, so its numbers before this date are not directly comparable. The oracle passes 32/32 and holdout 13/13. Retrieval is unchanged by the merge (test R@15 94.9%, all 97.6%, the same as main). For the SMS blast, the first shortlist misses the campaign actions ("text all my contacts" doesn't say campaign), so it needs a search_tools round. That is a retrieval gap to look at with the others. `h-unsupported-email` stays unsupported: email can't carry attachments, so it can't send a pricing sheet. Now that sending email is built, it's a borderline case.
+
 **Next:** retrieval for these misses, then a pass over action descriptions. Rerun max and 27b on the committed prompt once their quotas reset.
 
 kimi-k3 is out of the running and won't be evaluated again: at ~$0.012/turn it is too expensive for the production rollout. Its rows above stay only as a reference ceiling.

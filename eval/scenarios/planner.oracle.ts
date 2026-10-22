@@ -93,8 +93,20 @@ export const ORACLE: Record<string, SubmitPlan> = {
   "missing-what": { ...NULLS, type: "clarify", question: "What should the task be about, and who is it for?" },
   "ambiguous-name-owner": plan(resolve("s1", "user", "Aisha Bello"), resolve("s2", "contact", "Sarah Johnson"), act("s3", "M01.A07", { contactId: "$s2.id", ownerId: "$s1.id" })),
 
-  "unsupported-invoice": { ...NULLS, type: "unsupported", reason: "Invoices aren't in this version." },
-  "unsupported-sms-blast": { ...NULLS, type: "unsupported", reason: "Sending text messages isn't in this version." },
+  "invoice-send": plan(
+    resolve("s1", "contact", "Marcus Lee"),
+    act("s2", "M28.A01", { contactId: "$s1.id", lineItems: [{ description: "Services", unitPrice: 500 }] }),
+    act("s3", "M28.A07", { invoiceId: "$s2.id" }),
+  ),
+  "sms-holiday-blast": plan(
+    act("s1", "M01.A03", {}),
+    act("s2", "M15.A01", { name: "Happy holidays", channel: "sms" }),
+    act("s3", "M15.A04", { campaignId: "$s2.id", contactIds: "$s1.items[*].id" }),
+    act("s4", "M15.A05", { campaignId: "$s2.id", body: "Happy holidays from all of us!" }),
+    act("s5", "M15.A07", { campaignId: "$s2.id" }),
+  ),
+  "unsupported-company": { ...NULLS, type: "unsupported", reason: "Company records aren't in this version." },
+  "unsupported-review-reply": { ...NULLS, type: "unsupported", reason: "Reviews aren't in this version." },
 
   "h-lead-owner": plan(resolve("s1", "lead", "Priya Nair"), resolve("s2", "user", "Tom Becker"), act("s3", "M03.A05", { leadId: "$s1.id", ownerId: "$s2.id" })),
   "h-contact-relationship": plan(
