@@ -1,7 +1,7 @@
 // Planner eval: every scenario in eval/scenarios/planner.ts, end to end on a fresh seeded store
 // (retrieve → plan → compile, one repair → execute, risky steps auto-approved), graded on outcome and state.
 //   npm run eval:planner                                  dev split, 3 runs each, the configured planner
-//   npm run eval:planner -- --model qwen3.8-flash         another Qwen model (sets QWEN_MODEL/QWEN_FAST_MODEL)
+//   npm run eval:planner -- --model qwen3.8-flash         override the selected provider's models
 //   npm run eval:planner -- --split test --runs 1         held-out split ("all" = dev + test; "holdout" runs on its own)
 //   npm run eval:planner -- --only fb-leads-round-robin   some scenarios, comma-separated
 //   npm run eval:planner -- --oracle                      the hand-written reference plans instead of a model (checks the scenarios)
@@ -12,9 +12,10 @@ import { Helpers, SCENARIOS, type Scenario } from "../../../eval/scenarios/plann
 import { ORACLE } from "../../../eval/scenarios/planner.oracle.js";
 import { execute, type RunResult } from "../core/execute.js";
 import { makePlanner } from "../planner/index.js";
+import { formatCost, sumUsd } from "../planner/usage.js";
 import type { SubmitPlan } from "../planner/submit-plan.js";
 import { planTurn, type TurnOutcome } from "../planner/turn.js";
-import type { Planner } from "../planner/types.js";
+import type { Planner, Usage } from "../planner/types.js";
 import type { CallTrace } from "../registry/define.js";
 import { loadRegistry } from "../registry/registry.js";
 import { buildCards } from "../retrieval/cards.js";
@@ -30,12 +31,16 @@ const value = (name: string) => {
 };
 
 const model = value("model");
-if (model) process.env.QWEN_MODEL = process.env.QWEN_FAST_MODEL = model;
+if (model) {
+  const kind = process.env.PLANNER ?? (process.env.QWEN_API_KEY ? "qwen" : "claude-cli");
+  const prefix = kind === "codex-cli" ? "CODEX" : kind === "claude-cli" ? "CLAUDE" : "QWEN";
+  process.env[`${prefix}_MODEL`] = process.env[`${prefix}_FAST_MODEL`] = model;
+}
 const oracle = flag("oracle");
 const runs = Number(value("runs") ?? (oracle ? 1 : 3));
 const split = value("split") ?? "dev";
 const only = value("only")?.split(",");
-const concurrency = Number(value("concurrency") ?? 4);
+const concurrency = Number(value("concurrency") ?? (process.env.PLANNER === "codex-cli" ? 1 : 4));
 
 const registry = await loadRegistry();
 const retriever = new Retriever(buildCards(registry));
@@ -47,7 +52,8 @@ interface Reply {
   label: string;
   model: string;
   ms: number;
-  costUsd: number;
+  costUsd: number | null;
+  billing: Usage["billing"];
   json: unknown;
 }
 interface Result {
@@ -65,7 +71,7 @@ interface Result {
   neverOffered: string[];
   writes: string[];
   plannerMs: number;
-  costUsd: number;
+  costUsd: number | null;
   error?: string;
 }
 
@@ -83,12 +89,12 @@ async function runOne(s: Scenario, run: number): Promise<Result> {
     neverOffered: needed.filter((a) => !shortlists.some((l) => l.includes(a))),
   });
   const base = { id: s.id, category: s.category, run, replies, compileErrors };
-  const totals = () => ({ plannerMs: sum(replies.map((r) => r.ms)), costUsd: sum(replies.map((r) => r.costUsd)) });
+  const totals = () => ({ plannerMs: sum(replies.map((r) => r.ms)), costUsd: live?.name === "codex-cli" ? null : sumUsd(replies.map((r) => r.costUsd)) });
   let out: TurnOutcome;
   let exec: RunResult | undefined;
   try {
     out = await planTurn({ message: s.message, tier: "fast" }, { registry, retriever, planner, clock: w.clock, store: w.store }, (e) => {
-      if (e.type === "planner.reply") replies.push({ label: e.data.label, model: e.data.model, ms: e.data.latencyMs, costUsd: e.data.usage.costUsd, json: e.data.json });
+      if (e.type === "planner.reply") replies.push({ label: e.data.label, model: e.data.model, ms: e.data.latencyMs, costUsd: e.data.usage.costUsd, billing: e.data.usage.billing, json: e.data.json });
       if (e.type === "compile.errors") compileErrors.push(e.data.errors);
       if (e.type === "retrieval") shortlists.push(e.data.picks.filter((p) => p.available).map((p) => p.id));
     });
@@ -149,7 +155,7 @@ function oraclePlanner(id: string): Planner {
       const json: SubmitPlan =
         missing.length && !searched ? { ...ref, type: "search_tools", steps: null, query: missing.map((a) => registry.get(a)!.name.toLowerCase()).join(", ") } : ref;
       searched ||= json.type === "search_tools";
-      return { model: "oracle", json, text: JSON.stringify(json), usage: { input: 0, cachedRead: 0, cacheWrite: 0, output: 0, thinking: 0, costUsd: 0 }, latencyMs: 0 } satisfies Awaited<ReturnType<Planner["plan"]>> & { json: SubmitPlan };
+      return { model: "oracle", json, text: JSON.stringify(json), usage: { input: 0, cachedRead: 0, cacheWrite: 0, output: 0, thinking: 0, costUsd: 0, billing: "none" }, latencyMs: 0 } satisfies Awaited<ReturnType<Planner["plan"]>> & { json: SubmitPlan };
     },
   };
 }
@@ -170,7 +176,7 @@ await Promise.all(
 process.stderr.write("\n");
 results.sort((a, b) => scenarios.findIndex((s) => s.id === a.id) - scenarios.findIndex((s) => s.id === b.id) || a.run - b.run);
 
-const plannerName = oracle ? "oracle" : `${live!.name} ${process.env.QWEN_FAST_MODEL ?? ""}`.trim();
+const plannerName = oracle ? "oracle" : `${live!.name} ${[...new Set(results.flatMap((r) => r.replies.map((p) => p.model)))].join(", ")}`.trim();
 const pct = (n: number, d: number) => (d ? `${((n / d) * 100).toFixed(0)}%` : "–").padStart(5);
 console.log(`planner eval · ${plannerName} · split=${only ? "custom" : split} · ${scenarios.length} scenarios × ${runs} runs · ${((performance.now() - t0) / 1000).toFixed(0)} s`);
 console.log(`\n${"scenario".padEnd(30)} ${"pass".padStart(5)}  outcomes / why`);
@@ -189,6 +195,7 @@ const repaired = results.filter((r) => r.replies.some((x) => x.label === "repair
 const repairOk = repaired.filter((r) => r.outcome.startsWith("plan:")).length;
 const ms = results.map((r) => r.plannerMs).sort((a, b) => a - b);
 const q = (p: number) => ms[Math.min(ms.length - 1, Math.floor(p * ms.length))] ?? 0;
+const totalCost = sumUsd(results.map((r) => r.costUsd));
 console.log(
   [
     `PASS ${pct(results.filter((r) => r.pass).length, results.length).trim()} (${results.filter((r) => r.pass).length}/${results.length})`,
@@ -196,7 +203,7 @@ console.log(
     `repair rounds ${repaired.length}, fixed ${repairOk}`,
     `LLM calls/turn ${(sum(results.map((r) => r.replies.length)) / results.length).toFixed(2)}`,
     `planner p50 ${q(0.5)} ms p95 ${q(0.95)} ms`,
-    `cost/turn $${(sum(results.map((r) => r.costUsd)) / results.length).toFixed(5)}`,
+    `cost/turn ${formatCost(totalCost === null ? null : totalCost / results.length, live?.name === "codex-cli" ? "subscription" : results[0]?.replies[0]?.billing)}`,
   ].join(" · "),
 );
 const gaps = results.filter((r) => r.notOffered.length);

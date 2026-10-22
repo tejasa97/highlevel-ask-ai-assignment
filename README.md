@@ -20,6 +20,54 @@ The planner never sees all 500 actions. Retrieval picks about 19 per question; s
 - **Review status:** the cards of the 5 built modules (M01, M03, M06, M48, M49) were read against their handlers; one fix was needed (search cards listed optional filters as required inputs, which pulled in unrelated cards). The other 45 modules' cards are unreviewed, and regenerating cards overwrites hand edits.
 - Retrieval quality is measured with `npm run eval:retrieval` (recall@k per question group, with a held-out split; `--bm25` for BM25 alone). On the held-out split, recall@15 is 94.9% hybrid vs 86.8% BM25 alone.
 
+## Use a Codex subscription locally
+
+Install the [Codex CLI](https://learn.chatgpt.com/docs/cli), then run `codex login` and sign in
+with ChatGPT. Check `codex login status` before starting. The adapter was verified with CLI
+0.159.0; use that version or newer with the same supported settings.
+
+Set `PLANNER=codex-cli` in your local `.env`, or select it for one command:
+
+```sh
+cd server
+PLANNER=codex-cli npm run probe:planner
+PLANNER=codex-cli npm run serve
+PLANNER=codex-cli npm run ask -- "create a task to call Jo"
+PLANNER=codex-cli npm run eval:planner -- --runs 1 --concurrency 1 --only fb-leads-round-robin
+```
+
+`CODEX_MODEL` / `CODEX_FAST_MODEL` select the strong/fast models (default `gpt-6.1-sol`).
+`CODEX_REASONING` / `CODEX_FAST_REASONING` accept `low`, `medium`, `high` or `xhigh`
+(default `low`; fast inherits the strong setting if not specified). Model/effort availability
+depends on your account. `CODEX_BIN` optionally points to a CLI executable; `CODEX_HOME`
+may select your existing CLI authentication directory. Eval's `--model` also works with Codex.
+To try GPT-6 Luna, set both `CODEX_MODEL=gpt-6-luna` and `CODEX_FAST_MODEL=gpt-6-luna`.
+
+This is a local development provider. It consumes your shared subscription allowance and
+reports token usage with **USD cost unavailable**. It never falls back to API billing.
+Qwen and Claude selection defaults are unchanged. Card generation (`npm run cards`) stays
+on Claude and keeps its existing provenance stamp.
+
+This invokes the Codex runtime, rather than making raw model API calls. The app's planner system
+prompt replaces the built-in agent instructions through `model_instructions_file`; the user block
+goes through stdin. Codex still supplies its own runtime framing and policies. Direct control of
+an OpenAI Responses API request requires a separate API-key provider and API billing.
+
+The adapter uses a private temporary working directory per request, ignores user configuration,
+supplies the app's own system instructions and schema, forces ChatGPT authentication and strips
+inherited API keys. A read-only login check rejects API-key or signed-out sessions before inference,
+without applying the login restriction to those sessions or exposing login-status details.
+Shell, plugins/apps, browser/computer tools, images, hooks, skills discovery
+and multi-agent capabilities are disabled; filesystem access is read-only. Configuration
+warnings and unexpected tool events fail the request. Administrator-managed settings can still
+apply: this is not an isolation boundary for a public or untrusted service. Use a separately
+designed API-backed integration for hosted/shared use.
+
+Each call has a 120-second deadline, bounded process output and cancellation with forced
+termination if needed; request files are removed after completion or failure. Login, quota and
+CLI compatibility failures appear as planner errors. The app still validates every plan and
+owns execution and confirmation. See [official non-interactive documentation](https://learn.chatgpt.com/docs/non-interactive-mode).
+
 ## Layout
 
 ```

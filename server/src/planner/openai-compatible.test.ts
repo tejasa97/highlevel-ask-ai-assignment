@@ -59,7 +59,8 @@ describe("OpenAiCompatiblePlanner", () => {
       { input: 1000, cachedRead: 800, output: 60, thinking: 40 },
     );
     // (200 uncached × 1 + 800 cached × 1 × 0.2 + 100 out × 2) / 1e6
-    assert.ok(Math.abs(usage.costUsd - 560 / 1e6) < 1e-12);
+    assert.equal(usage.billing, "api");
+    assert.ok(Math.abs(usage.costUsd! - 560 / 1e6) < 1e-12);
   });
 
   it("maps 429 to rate_limited and other statuses to provider, keeping the provider's message", async () => {

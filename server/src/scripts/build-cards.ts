@@ -78,6 +78,7 @@ async function one(m: CatalogModule): Promise<void> {
   for (let attempt = 1; ; attempt++) {
     try {
       const r = await planner.plan({ tier: "strong", system: SYSTEM, user: userBlock(m), schema: SCHEMA });
+      if (r.usage.costUsd === null) throw new Error("card generation needs an API-equivalent cost estimate");
       cost += r.usage.costUsd;
       const got = (r.json as { actions: (CardMeta & { id: string })[] }).actions;
       const want = m.actions.map((a) => a.id);

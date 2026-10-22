@@ -117,6 +117,7 @@ export class OpenAiCompatiblePlanner implements Planner {
         output: u.completion_tokens - thinking,
         thinking,
         costUsd,
+        billing: "api",
       },
     };
   }
