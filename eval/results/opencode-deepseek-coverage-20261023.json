@@ -1,0 +1,425 @@
+{
+  "generatedAt": "2026-10-23T13:08:37.605429+05:30",
+  "deepseekModel": "opencode/deepseek-v4.1-flash-free",
+  "opencodeVersion": "1.19.3",
+  "deepseekGitCommit": "888f41683af0f234cc472e95f703c4e4333d9e4f",
+  "scenarioSet": "90b43d538455",
+  "sameScenarioDefinitionsVerified": true,
+  "sourceReports": [
+    "scenarios-opencode-deepseek-live-20261023.json",
+    "scenarios-opencode-deepseek-remaining-20261023.json"
+  ],
+  "haikuReport": "scenarios-haiku-final-planner-3x.json",
+  "conditions": [
+    "DeepSeek: one attempt per scenario, native OpenCode adapter, concurrency 1, two batches.",
+    "Haiku: recorded earlier code revision, three attempts per scenario.",
+    "Overall completion includes provider/adapter failures in the denominator.",
+    "Raw test-check passes with an infra flag are not counted as successes.",
+    "Failed planner calls do not emit usage; token totals are incomplete for failed calls."
+  ],
+  "summary": {
+    "attempted": 23,
+    "passed": 9,
+    "providerFailures": 13,
+    "scenarioFailures": 1,
+    "completionPercent": 39.1,
+    "haikuPassed": 68,
+    "haikuAttempts": 69,
+    "reportedCostUsd": 0,
+    "categories": {
+      "ambiguous": {
+        "passed": 1,
+        "attempted": 2
+      },
+      "direct": {
+        "passed": 3,
+        "attempted": 7
+      },
+      "failure": {
+        "passed": 1,
+        "attempted": 3
+      },
+      "followup": {
+        "passed": 2,
+        "attempted": 2
+      },
+      "indirect": {
+        "passed": 1,
+        "attempted": 4
+      },
+      "multi": {
+        "passed": 0,
+        "attempted": 4
+      },
+      "unsupported": {
+        "passed": 1,
+        "attempted": 1
+      }
+    },
+    "failureBreakdown": {
+      "timeout": 8,
+      "native_tool_blocked": 5,
+      "invalid_structured_output": 1,
+      "other": 0
+    }
+  },
+  "comparison": [
+    {
+      "id": "ambiguous-two-sarahs",
+      "category": "ambiguous",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "passed",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": null,
+      "deepseekMs": 16983,
+      "deepseekPlannerReplies": 2,
+      "detail": "Passed",
+      "replies": [
+        "There are two contacts named Sarah Johnson and both use the same mobile number (+15550100001). Which one should get the text \"we're running 10 minutes late\"?"
+      ]
+    },
+    {
+      "id": "ambiguous-zoe-then-answer",
+      "category": "ambiguous",
+      "haikuPassed": 2,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "provider",
+      "deepseekMs": 60558,
+      "deepseekPlannerReplies": 3,
+      "detail": "The planner failed: OpenCode: native tool permission requested; execution blocked",
+      "replies": [
+        "The planner failed: OpenCode: native tool permission requested; execution blocked",
+        "The planner failed: OpenCode: model emitted invalid structured-output arguments"
+      ]
+    },
+    {
+      "id": "direct-appointment-reschedule",
+      "category": "direct",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "timeout",
+      "deepseekMs": 120097,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner didn't answer within 120 s. Nothing was changed; please try again.",
+      "replies": [
+        "The planner didn't answer within 120 s. Nothing was changed; please try again."
+      ]
+    },
+    {
+      "id": "direct-campaign-pause",
+      "category": "direct",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "passed",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": null,
+      "deepseekMs": 3706,
+      "deepseekPlannerReplies": 1,
+      "detail": "Passed",
+      "replies": [
+        "Done: Pause campaign (Fall Webinar Series)."
+      ]
+    },
+    {
+      "id": "direct-card-refund-request",
+      "category": "direct",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "scenario_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": null,
+      "deepseekMs": 18650,
+      "deepseekPlannerReplies": 1,
+      "detail": "The planner failed: OpenCode: model emitted invalid structured-output arguments",
+      "replies": [
+        "The planner failed: OpenCode: model emitted invalid structured-output arguments"
+      ]
+    },
+    {
+      "id": "direct-opportunity-stage",
+      "category": "direct",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "provider",
+      "deepseekMs": 5860,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner failed: OpenCode: native tool permission requested; execution blocked",
+      "replies": [
+        "The planner failed: OpenCode: native tool permission requested; execution blocked"
+      ]
+    },
+    {
+      "id": "direct-payment-request",
+      "category": "direct",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "passed",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": null,
+      "deepseekMs": 8851,
+      "deepseekPlannerReplies": 2,
+      "detail": "Passed",
+      "replies": [
+        "Done: Create payment request."
+      ]
+    },
+    {
+      "id": "direct-tag-rename",
+      "category": "direct",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "passed",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": null,
+      "deepseekMs": 3300,
+      "deepseekPlannerReplies": 1,
+      "detail": "Passed",
+      "replies": [
+        "Done: Rename tag (referral-partner)."
+      ]
+    },
+    {
+      "id": "direct-task-create",
+      "category": "direct",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "provider",
+      "deepseekMs": 21719,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner failed: OpenCode: native tool permission requested; execution blocked",
+      "replies": [
+        "The planner failed: OpenCode: native tool permission requested; execution blocked"
+      ]
+    },
+    {
+      "id": "failure-deactivated-assignee",
+      "category": "failure",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "provider",
+      "deepseekMs": 6881,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner failed: OpenCode: native tool bash requested; execution blocked",
+      "replies": [
+        "The planner failed: OpenCode: native tool bash requested; execution blocked"
+      ]
+    },
+    {
+      "id": "failure-dnd-contact",
+      "category": "failure",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "passed",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": null,
+      "deepseekMs": 6455,
+      "deepseekPlannerReplies": 1,
+      "detail": "Passed",
+      "replies": [
+        "Couldn't send email: Marcus Lee is on do-not-disturb."
+      ]
+    },
+    {
+      "id": "failure-email-provider-down",
+      "category": "failure",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": "provider",
+      "deepseekMs": 9337,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner failed: OpenCode: native tool permission requested; execution blocked",
+      "replies": [
+        "The planner failed: OpenCode: native tool permission requested; execution blocked"
+      ]
+    },
+    {
+      "id": "followup-task-amend",
+      "category": "followup",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "passed",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": null,
+      "deepseekMs": 15561,
+      "deepseekPlannerReplies": 3,
+      "detail": "Passed",
+      "replies": [
+        "Done: Create task (Send the proposal to Marco Patel).",
+        "Done: Assign task owner (Send the proposal to Marco Patel).\nDone: Set task priority (Send the proposal to Marco Patel)."
+      ]
+    },
+    {
+      "id": "followup-void-draft-invoice",
+      "category": "followup",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "passed",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": null,
+      "deepseekMs": 16231,
+      "deepseekPlannerReplies": 4,
+      "detail": "Passed",
+      "replies": [
+        "Found 1 invoice: Omar Larsen: number INV-1007, status draft, total 1200, amount paid 0, amount due 1200, currency USD.",
+        "Done: Void unpaid invoice."
+      ]
+    },
+    {
+      "id": "indirect-chase-late-payers",
+      "category": "indirect",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "timeout",
+      "deepseekMs": 120045,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner didn't answer within 120 s. Nothing was changed; please try again.",
+      "replies": [
+        "The planner didn't answer within 120 s. Nothing was changed; please try again."
+      ]
+    },
+    {
+      "id": "indirect-cover-for-lucia",
+      "category": "indirect",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "passed",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": null,
+      "deepseekMs": 9435,
+      "deepseekPlannerReplies": 2,
+      "detail": "Passed",
+      "replies": [
+        "Assign task owner for 1 of 1: Follow up on old quote."
+      ]
+    },
+    {
+      "id": "indirect-noah-helps-sales",
+      "category": "indirect",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "timeout",
+      "deepseekMs": 120092,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner didn't answer within 120 s. Nothing was changed; please try again.",
+      "replies": [
+        "The planner didn't answer within 120 s. Nothing was changed; please try again."
+      ]
+    },
+    {
+      "id": "indirect-who-is-waiting",
+      "category": "indirect",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "timeout",
+      "deepseekMs": 120096,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner didn't answer within 120 s. Nothing was changed; please try again.",
+      "replies": [
+        "The planner didn't answer within 120 s. Nothing was changed; please try again."
+      ]
+    },
+    {
+      "id": "multi-bulk-archive-declined",
+      "category": "multi",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "timeout",
+      "deepseekMs": 120120,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner didn't answer within 120 s. Nothing was changed; please try again.",
+      "replies": [
+        "The planner didn't answer within 120 s. Nothing was changed; please try again."
+      ]
+    },
+    {
+      "id": "multi-email-and-task",
+      "category": "multi",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "timeout",
+      "deepseekMs": 120132,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner didn't answer within 120 s. Nothing was changed; please try again.",
+      "replies": [
+        "The planner didn't answer within 120 s. Nothing was changed; please try again."
+      ]
+    },
+    {
+      "id": "multi-facebook-leads",
+      "category": "multi",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "timeout",
+      "deepseekMs": 120124,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner didn't answer within 120 s. Nothing was changed; please try again.",
+      "replies": [
+        "The planner didn't answer within 120 s. Nothing was changed; please try again."
+      ]
+    },
+    {
+      "id": "multi-lost-deal-with-note",
+      "category": "multi",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "provider_failure",
+      "deepseekChecksPassed": false,
+      "deepseekInfra": "timeout",
+      "deepseekMs": 120119,
+      "deepseekPlannerReplies": 0,
+      "detail": "The planner didn't answer within 120 s. Nothing was changed; please try again.",
+      "replies": [
+        "The planner didn't answer within 120 s. Nothing was changed; please try again."
+      ]
+    },
+    {
+      "id": "unsupported-linkedin-post",
+      "category": "unsupported",
+      "haikuPassed": 3,
+      "haikuAttempts": 3,
+      "deepseekStatus": "passed",
+      "deepseekChecksPassed": true,
+      "deepseekInfra": null,
+      "deepseekMs": 15652,
+      "deepseekPlannerReplies": 3,
+      "detail": "Passed after schema/compile repair",
+      "replies": [
+        "I couldn't find an action for that (publish a social media post to LinkedIn)."
+      ]
+    }
+  ],
+  "freshServerRetest": {
+    "source": "scenarios-opencode-deepseek-fresh-control-20261023.json",
+    "scenario": "indirect-who-is-waiting",
+    "passed": false,
+    "milliseconds": 120034,
+    "replies": [
+      "The planner didn't answer within 120 s. Nothing was changed; please try again."
+    ]
+  }
+}

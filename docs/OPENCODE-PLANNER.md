@@ -104,3 +104,21 @@ measurements of provider latency or provider work; read the failures themselves.
 The separate [API POC](OPENCODE-POC.md) remains available for OpenAI-compatible
 client experiments. Its earlier successful free reply and the later live failure
 are diagnostic observations, not reliability guarantees.
+
+### Full baseline scenario coverage (2026-10-23)
+
+All 23 scenarios from the recorded Haiku baseline have now been attempted once
+with the native DeepSeek adapter, across two batches: **9/23 completed (39.1%)**.
+The 14 unsuccessful attempts comprise eight 120-second timeouts, five blocked
+native-tool requests, and one invalid structured-output response. A fresh-server
+retry of `indirect-who-is-waiting` also timed out; the cause is not established.
+
+The scenario definitions exactly match Haiku's recorded set (`90b43d538455`).
+Haiku passed 68/69 runs over three repeats on an earlier code revision, so these
+numbers compare observed integration results with different repetition counts
+and code revisions. Provider/adapter failures count as unsuccessful attempts in
+the 9/23 total, including an email-outage case whose weak status checks matched
+even though the model never reached the simulated email provider.
+
+See the [complete scenario matrix](../eval/results/opencode-deepseek-coverage-20261023.md)
+for every result, raw source reports, and the separate fresh-server retry.

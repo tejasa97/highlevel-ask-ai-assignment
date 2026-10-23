@@ -1,0 +1,271 @@
+{
+ "summary": {
+  "label": "opencode-deepseek-live-20261023",
+  "planner": "opencode",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "scenarioDir": "eval/scenarios",
+  "set": "94e4b3442c17",
+  "tier": "strong",
+  "scenarios": 3,
+  "repeat": 1,
+  "runs": 3,
+  "infraRuns": 1,
+  "notRun": 0,
+  "passRate": 100,
+  "allPass": 2,
+  "measured": 2,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 16983,
+   "p95": 16983
+  },
+  "firstReplyMs": {
+   "p50": 16983,
+   "p95": 16983
+  },
+  "plannerRoundsPerRun": 2.5,
+  "callsPerRun": 0.5,
+  "costUsd": {
+   "perRun": 0,
+   "total": 0
+  },
+  "wallMs": 54679
+ },
+ "runs": [
+  {
+   "id": "ambiguous-two-sarahs",
+   "category": "ambiguous",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Text Sarah Johnson that we're running 10 minutes late",
+     "status": "clarify",
+     "reply": "There are two contacts named Sarah Johnson and both use the same mobile number (+15550100001). Which one should get the text \"we're running 10 minutes late\"?",
+     "offered": [
+      "M12.A04",
+      "M12.A05",
+      "M22.A07",
+      "M50.A07",
+      "M20.A08",
+      "M20.A07",
+      "M12.A03",
+      "M12.A01",
+      "M47.A05",
+      "M12.A06",
+      "M12.A07",
+      "M11.A10",
+      "M47.A10",
+      "M38.A08",
+      "M24.A04",
+      "M01.A02",
+      "M01.A03",
+      "M13.A04",
+      "M15.A06",
+      "M13.A05"
+     ],
+     "planned": [],
+     "calls": [
+      {
+       "action": "M01.A03",
+       "args": {
+        "query": "Sarah Johnson",
+        "limit": 50
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 16983,
+     "ms": 16983
+    }
+   ],
+   "metrics": {
+    "ms": 16983,
+    "firstReplyMs": 16983,
+    "plannerMs": 16954,
+    "plannerRounds": 2,
+    "calls": 1,
+    "usage": {
+     "input": 24287,
+     "cachedRead": 19584,
+     "cacheWrite": 0,
+     "output": 451,
+     "thinking": 847,
+     "costUsd": 0,
+     "billing": "none"
+    }
+   },
+   "models": [
+    "opencode/deepseek-v4.1-flash-free"
+   ]
+  },
+  {
+   "id": "direct-task-create",
+   "category": "direct",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M06.A01 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM tasks WHERE json_extract(data,'$.title') LIKE '%Rosa%' AND json_extract(data,'$.assigneeId')='us_4' AND json_extract(data,'$.priority')='high' AND json_extract(data,'$.dueDate')='2026-10-22' → 0, wanted 1"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Create a high priority task for Tom to call Rosa Ito tomorrow",
+     "status": "failed",
+     "reply": "The planner failed: OpenCode: native tool permission requested; execution blocked",
+     "offered": [
+      "M06.A07",
+      "M06.A01",
+      "M47.A05",
+      "M06.A03",
+      "M07.A01",
+      "M06.A02",
+      "M06.A09",
+      "M06.A06",
+      "M21.A01",
+      "M03.A01",
+      "M41.A01",
+      "M15.A07",
+      "M10.A01",
+      "M05.A01",
+      "M06.A10",
+      "M48.A02",
+      "M01.A02",
+      "M01.A03",
+      "M47.A01",
+      "M40.A01"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 0,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 21719,
+     "ms": 21719,
+     "infra": "provider"
+    }
+   ],
+   "metrics": {
+    "ms": 21719,
+    "firstReplyMs": 21719,
+    "plannerMs": 0,
+    "plannerRounds": 0,
+    "calls": 0,
+    "usage": {
+     "input": 0,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "thinking": 0,
+     "costUsd": 0,
+     "billing": "none"
+    }
+   },
+   "models": []
+  },
+  {
+   "id": "unsupported-linkedin-post",
+   "category": "unsupported",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Post our fall webinar announcement on LinkedIn",
+     "status": "unsupported",
+     "reply": "I couldn't find an action for that (publish a social media post to LinkedIn).",
+     "offered": [
+      "M43.A07",
+      "M38.A09",
+      "M43.A09",
+      "M43.A10",
+      "M42.A01",
+      "M38.A02",
+      "M40.A09",
+      "M46.A09",
+      "M43.A08",
+      "M23.A09",
+      "M38.A10",
+      "M04.A05",
+      "M38.A03",
+      "M04.A01",
+      "M15.A05",
+      "M38.A01",
+      "M37.A09",
+      "M35.A09",
+      "M07.A08",
+      "M43.A04",
+      "M20.A03",
+      "M18.A03",
+      "M38.A08",
+      "M38.A06",
+      "M38.A05",
+      "M45.A09",
+      "M38.A07",
+      "M41.A09",
+      "M36.A09",
+      "M36.A07",
+      "M23.A05",
+      "M38.A04",
+      "M39.A10",
+      "M39.A01",
+      "M39.A04",
+      "M39.A03",
+      "M41.A05",
+      "M46.A08",
+      "M40.A07",
+      "M37.A02",
+      "M20.A09"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "compileErrors": [
+      "steps: Invalid input: expected array, received undefined",
+      "question: Invalid input: expected string, received undefined",
+      "options: Invalid input: expected array, received undefined",
+      "reason: Invalid input: expected string, received undefined",
+      "alternatives: Invalid input: expected array, received undefined",
+      "text: Invalid input: expected string, received undefined"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 15652,
+     "ms": 15652
+    }
+   ],
+   "metrics": {
+    "ms": 15652,
+    "firstReplyMs": 15652,
+    "plannerMs": 15615,
+    "plannerRounds": 3,
+    "calls": 0,
+    "usage": {
+     "input": 38357,
+     "cachedRead": 31232,
+     "cacheWrite": 0,
+     "output": 474,
+     "thinking": 642,
+     "costUsd": 0,
+     "billing": "none"
+    }
+   },
+   "models": [
+    "opencode/deepseek-v4.1-flash-free"
+   ]
+  }
+ ]
+}
