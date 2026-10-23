@@ -20,6 +20,13 @@ The planner never sees all 500 actions. Retrieval picks about 19 per question; s
 - **Review status:** the cards of the 5 built modules (M01, M03, M06, M48, M49) were read against their handlers; one fix was needed (search cards listed optional filters as required inputs, which pulled in unrelated cards). The other 45 modules' cards are unreviewed, and regenerating cards overwrites hand edits.
 - Retrieval quality is measured with `npm run eval:retrieval` (recall@k per question group, with a held-out split; `--bm25` for BM25 alone). On the held-out split, recall@15 is 94.9% hybrid vs 86.8% BM25 alone.
 
+## OpenCode API POC
+
+The [OpenCode POC](docs/OPENCODE-POC.md) tests exact prompt forwarding and provides a
+local HTTP shim using DeepSeek V4.1 Flash Free. The working free-model mode preserves
+our prompt strings and schema but uses OpenCode's native structured-output tool;
+the documented comparisons show where it differs from a direct API call.
+
 ## Use a Codex subscription locally
 
 Install the [Codex CLI](https://learn.chatgpt.com/docs/cli), then run `codex login` and sign in
