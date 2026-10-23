@@ -3,7 +3,9 @@ import { createServer } from "node:http";
 import { OPENCODE_MODEL } from "../../planner/opencode-native.js";
 import { closeServer, listen, UPSTREAM, type Capture } from "./runtime.js";
 
-export async function nativeProvider(options: { live?: boolean; output?: object; tool?: string; delayMs?: number } = {}) {
+export async function nativeProvider(options: { live?: boolean; output?: object; tool?: string; delayMs?: number;
+  httpStatus?: number;
+  onDiagnostic?: (event: Record<string, unknown>) => void } = {}) {
   const captures: Capture[] = [];
   const server = createServer(async (req, res) => {
     const controller = new AbortController();
@@ -15,6 +17,8 @@ export async function nativeProvider(options: { live?: boolean; output?: object;
       const raw = Buffer.concat(chunks);
       capture = { path: req.url ?? "", headers: {}, body: JSON.parse(raw.toString()) };
       captures.push(capture);
+      options.onDiagnostic?.({ stage: "provider.request", time: Date.now(), model: capture.body.model,
+        promptChars: capture.body.messages?.reduce((n: number, m: any) => n + String(m.content).length, 0), toolCount: capture.body.tools?.length });
       if (capture.path !== "/v1/chat/completions" || capture.body.model !== OPENCODE_MODEL) throw new Error("Only the selected free model is allowed");
       if (options.live) {
         const headers = new Headers();
@@ -23,12 +27,25 @@ export async function nativeProvider(options: { live?: boolean; output?: object;
         }
         const upstream = await fetch(`${UPSTREAM}/chat/completions`, { method: "POST", headers, body: raw, signal: controller.signal });
         capture.status = upstream.status;
+        options.onDiagnostic?.({ stage: "provider.headers", time: Date.now(), status: upstream.status });
         capture.response = "";
         const decoder = new TextDecoder();
         res.writeHead(upstream.status, { "content-type": upstream.headers.get("content-type") ?? "application/json" });
-        if (upstream.body) for await (const chunk of upstream.body) { capture.response += decoder.decode(chunk, { stream: true }); res.write(chunk); }
+        let bytes = 0;
+        if (upstream.body) for await (const chunk of upstream.body) {
+          if (!bytes) options.onDiagnostic?.({ stage: "provider.first_byte", time: Date.now() });
+          bytes += chunk.byteLength;
+          capture.response += decoder.decode(chunk, { stream: true }); res.write(chunk);
+        }
         capture.response += decoder.decode();
+        options.onDiagnostic?.({ stage: "provider.complete", time: Date.now(), bytes });
       } else {
+        if (options.httpStatus && options.httpStatus !== 200) {
+          capture.status = options.httpStatus;
+          res.writeHead(options.httpStatus, { "content-type": "application/json" });
+          res.end(JSON.stringify({ type: "error", error: { type: "FreeUsageLimitError", message: "Free usage limit reached" } }));
+          return;
+        }
         if (options.delayMs) await new Promise<void>(resolve => {
           const timer = setTimeout(resolve, options.delayMs);
           controller.signal.addEventListener("abort", () => { clearTimeout(timer); resolve(); }, { once: true });

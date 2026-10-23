@@ -16,6 +16,8 @@ export interface NativeOptions {
   executable?: string;
   /** Loopback provider fixture/recorder for integration tests; never an alternate paid provider. */
   providerBaseURL?: string;
+  /** Opt-in stage tracing for local diagnostics; never includes prompt text or credentials. */
+  onDiagnostic?: (event: { stage: string; ms: number; [key: string]: unknown }) => void;
 }
 
 // Only supported preparation hooks change the prompt; no intercepted provider body is rewritten.
@@ -41,8 +43,12 @@ export const PlannerIsolation = async () => {
 };
 `;
 
+function isRateLimit(message: string): boolean {
+  return /429|rate.?limit|quota|insufficient.?credit|free.?usage.?(?:limit|exceeded)|too many requests/i.test(message);
+}
+
 function failure(message: string, kind: PlannerError["kind"] = "provider") {
-  return new PlannerError(`OpenCode: ${message.slice(0, 1000)}`, /429|rate.?limit|quota|insufficient.?credit/i.test(message) ? "rate_limited" : kind);
+  return new PlannerError(`OpenCode: ${message.slice(0, 1000)}`, isRateLimit(message) ? "rate_limited" : kind);
 }
 
 async function jsonResponse(response: Response): Promise<any> {
@@ -72,6 +78,10 @@ async function jsonResponse(response: Response): Promise<any> {
 
 /** Owns an isolated OpenCode process and uses only its native HTTP API. */
 export async function startNative(options: NativeOptions = {}) {
+  const began = performance.now();
+  const trace = (stage: string, data: Record<string, unknown> = {}) => {
+    try { options.onDiagnostic?.({ stage, ms: Math.round(performance.now() - began), ...data }); } catch { /* diagnostics cannot affect requests */ }
+  };
   if (options.providerBaseURL && !/^http:\/\/127\.0\.0\.1:\d+\/v1$/.test(options.providerBaseURL)) {
     throw failure("provider test override must be a loopback /v1 endpoint");
   }
@@ -128,8 +138,13 @@ export async function startNative(options: NativeOptions = {}) {
   })();
   const api = async (path: string, signal: AbortSignal, body?: unknown, method = body === undefined ? "GET" : "POST") => {
     if (closed) throw failure("native server exited; retry to start a new process");
-    return fetch(base + path, { method, signal, headers: { authorization, "content-type": "application/json" },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }) }).then(jsonResponse);
+    trace("native.request", { path, method });
+    const response = await fetch(base + path, { method, signal, headers: { authorization, "content-type": "application/json" },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+    trace("native.headers", { path, status: response.status });
+    const result = await jsonResponse(response);
+    trace("native.body", { path });
+    return result;
   };
   try {
     for (let i = 0; i < 300; i++) {
@@ -141,6 +156,7 @@ export async function startNative(options: NativeOptions = {}) {
     if (!base) throw failure("native server did not start within 30 seconds");
     const health = await api("/global/health", AbortSignal.timeout(5000));
     if (health?.healthy !== true || typeof health.version !== "string") throw failure("invalid native server health response");
+    trace("native.ready", { version: health.version });
   } catch (error) { await close(); throw error; }
 
   return {
@@ -168,8 +184,10 @@ export async function startNative(options: NativeOptions = {}) {
       const completion = new Promise<void>(resolve => { resolveCompleted = resolve; });
       try {
         await writeFile(manifest, JSON.stringify({ system: req.system }), { mode: 0o600 });
+        trace("events.connect", { sessionID: id });
         const response = await fetch(base + "/event", { headers: { authorization }, signal: AbortSignal.any([signal, events.signal]) });
         if (!response.ok || !response.body) throw failure("native event stream unavailable");
+        trace("events.connected", { sessionID: id });
         pump = (async () => {
           const decoder = new TextDecoder();
           let pending = "";
@@ -184,6 +202,18 @@ export async function startNative(options: NativeOptions = {}) {
               const event = JSON.parse(data);
               const properties = event.properties;
               if ((properties?.sessionID ?? properties?.info?.sessionID ?? properties?.part?.sessionID) !== id) continue;
+              trace("native.event", { type: event.type, sessionID: id, messageID: properties?.info?.id ?? properties?.part?.messageID,
+                role: properties?.info?.role, completed: properties?.info?.time?.completed,
+                partType: properties?.part?.type, tool: properties?.part?.tool, state: properties?.part?.state?.status,
+                field: properties?.field, deltaChars: properties?.delta?.length,
+                error: properties?.error?.name, sessionStatus: properties?.status?.type,
+                retryMessage: properties?.status?.type === "retry" ? properties.status.message : undefined });
+              // OpenCode retries provider 429s internally. Exhausted free usage must reach the
+              // caller now, rather than spending the whole deadline retrying and becoming a timeout.
+              if (event.type === "session.status" && properties?.status?.type === "retry"
+                && typeof properties.status.message === "string" && isRateLimit(properties.status.message)) {
+                throw failure(properties.status.message, "rate_limited");
+              }
               if (event.type === "permission.asked") throw failure("native tool permission requested; execution blocked");
               if (event.type === "message.part.updated") checkPart(event.properties.part);
               if (event.type === "session.error") throw nativeError(event.properties.error);
@@ -201,6 +231,7 @@ export async function startNative(options: NativeOptions = {}) {
           parts: [{ type: "text", text: req.user }], format: { type: "json_schema", schema: req.schema, retryCount: 0 },
         }), eventFailure]);
         signal.throwIfAborted();
+        trace("message.returned", { sessionID: id, hasStructured: result?.info?.structured !== undefined });
         if (result?.info?.error) throw nativeError(result.info.error);
         completedID = result?.info?.id;
         if (typeof completedID !== "string") throw failure("native result has no message ID");

@@ -37,6 +37,8 @@ Evals default to concurrency 1 for this adapter; `--concurrency` can override it
    and set temperature 0. Send `PlanRequest.user` as one text part and the original
    schema as native `format: { type: "json_schema", schema, retryCount: 0 }`.
 4. Watch native SSE events for tool attempts, permission requests and provider errors.
+   Quota/rate-limit retry statuses stop the turn immediately as `rate_limited`,
+   rather than allowing OpenCode's backoff loop to consume the planner deadline.
    Only the `StructuredOutput` helper is permitted. Ordinary tool execution is also
    blocked by a `tool.execute.before` hook; the adapter never grants permissions.
 5. Wait for the final message's completion event, collect assistant messages by ID,
@@ -67,7 +69,7 @@ or missing/invalid usage fail rather than being silently reported as free.
   lifecycle/errors; no token-streaming interface is added to `Planner`.
 - Invalid structured-output arguments and ordinary tool attempts fail closed.
   There is no extra adapter retry or alternate-model fallback. OpenCode/provider
-  SDK transport retries may still occur internally.
+  SDK retries for other transient transport failures may still occur internally.
 - Startup counts in the first call's latency. Later calls reuse the process.
 - OpenCode 1.19.3 can reject the user message's zero-retry output format when
   encoding the full-history response. The adapter reads assistant messages
@@ -122,3 +124,31 @@ even though the model never reached the simulated email provider.
 
 See the [complete scenario matrix](../eval/results/opencode-deepseek-coverage-20261023.md)
 for every result, raw source reports, and the separate fresh-server retry.
+
+### Timeout diagnosis
+
+Tracing a later live replay of `indirect-who-is-waiting` exposed **HTTP 429
+`FreeUsageLimitError`** responses from the free endpoint, with the message
+"Free usage limit reached". OpenCode retried internally; the first two attempts
+were rejected, and a third returned HTTP 200 before requesting a blocked native tool.
+Our adapter previously ignored native `session.status` retry events, so repeated
+quota rejections/backoff could consume the entire 120-second deadline and look
+like slow generation. OpenCode normalizes this error to "Free usage exceeded,
+subscribe to Go" in its retry status.
+
+The adapter now recognizes those statuses, aborts the turn and reports
+`rate_limited`; the existing eval runner stops further scenarios on that result.
+The original eight timeout attempts did not capture upstream HTTP status, so this
+does not prove that every original timeout was quota-related. The historical
+9/23 figure remains an integration-completion result, not a clean model-quality
+comparison. See the [captured diagnosis](../eval/results/opencode-deepseek-timeout-diagnosis-20261023.json).
+
+To diagnose one scenario using unchanged provider requests and native stage tracing:
+
+```sh
+cd server
+npx tsx src/scripts/opencode-poc/diagnose-native.ts indirect-who-is-waiting
+```
+
+This makes live free-model requests and writes bounded native stage events and
+provider captures under the ignored `eval/results/opencode-poc/timeout-diagnostic/`.

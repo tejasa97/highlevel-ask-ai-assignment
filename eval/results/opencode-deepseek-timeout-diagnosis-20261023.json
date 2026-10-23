@@ -1,0 +1,109 @@
+{
+  "scenario": "indirect-who-is-waiting",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "opencodeVersion": "1.19.3",
+  "conditions": {
+    "baseCommit": "aba992b",
+    "instrumentedNativeStages": true,
+    "providerRecorderRewritesRequests": false,
+    "quotaRetryFixAppliedDuringCapture": false
+  },
+  "providerAttempts": [
+    {
+      "attempt": 1,
+      "status": 429,
+      "response": {
+        "type": "error",
+        "error": {
+          "type": "FreeUsageLimitError",
+          "message": "Free usage limit reached. Subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "status": 429,
+      "response": {
+        "type": "error",
+        "error": {
+          "type": "FreeUsageLimitError",
+          "message": "Free usage limit reached. Subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+        }
+      }
+    },
+    {
+      "attempt": 3,
+      "status": 200
+    }
+  ],
+  "providerTimeline": [
+    {
+      "stage": "provider.request",
+      "elapsedMs": 5026
+    },
+    {
+      "stage": "provider.headers",
+      "elapsedMs": 6303,
+      "status": 429
+    },
+    {
+      "stage": "provider.first_byte",
+      "elapsedMs": 6306
+    },
+    {
+      "stage": "provider.complete",
+      "elapsedMs": 6308
+    },
+    {
+      "stage": "provider.request",
+      "elapsedMs": 8536
+    },
+    {
+      "stage": "provider.headers",
+      "elapsedMs": 8981,
+      "status": 429
+    },
+    {
+      "stage": "provider.first_byte",
+      "elapsedMs": 8981
+    },
+    {
+      "stage": "provider.complete",
+      "elapsedMs": 8982
+    },
+    {
+      "stage": "provider.request",
+      "elapsedMs": 13295
+    },
+    {
+      "stage": "provider.headers",
+      "elapsedMs": 16124,
+      "status": 200
+    },
+    {
+      "stage": "provider.first_byte",
+      "elapsedMs": 16124
+    }
+  ],
+  "nativeRetries": [
+    {
+      "elapsedMs": 6315
+    },
+    {
+      "elapsedMs": 8984
+    }
+  ],
+  "finalResult": [
+    {
+      "status": "failed",
+      "reply": "The planner failed: OpenCode: native tool bash requested; execution blocked"
+    }
+  ],
+  "finding": "The live free endpoint rejected two requests with HTTP 429 FreeUsageLimitError; OpenCode retried internally before a third attempt returned HTTP 200. The adapter previously ignored native retry status.",
+  "fix": "Surface quota/rate-limit retry messages as PlannerError(rate_limited), abort the native turn, and let existing eval quota handling stop further jobs.",
+  "limits": [
+    "Original eight timeout attempts did not record provider HTTP statuses; this diagnosis does not retrospectively establish the cause of every timeout.",
+    "This is end-to-end integration/availability evidence, not a clean comparison of model reasoning quality.",
+    "After the third request returned 200, this live replay requested a disallowed bash tool and was blocked."
+  ]
+}

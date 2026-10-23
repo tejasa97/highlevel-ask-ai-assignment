@@ -56,6 +56,8 @@ const server=createServer(async(req,res)=>{
   if(mode==='permission')event({type:'permission.asked',properties:{sessionID:id}});
   if(mode==='tool'||mode==='invalid')event({type:'message.part.updated',properties:{part:{...parts[0],sessionID:id}}});
   if(mode==='event_error'){event({type:'session.error',properties:{sessionID:id,error:{name:'APIError',data:{message:'quota exhausted'}}}});return;}
+  if(mode.startsWith('quota_retry')){event({type:'session.status',properties:{sessionID:id,status:{type:'retry',attempt:1,message:mode==='quota_retry_rewritten'?'Free usage exceeded, subscribe to Go':'Free usage limit reached',next:Date.now()+2000}}});return;}
+  if(mode==='transient_retry')event({type:'session.status',properties:{sessionID:id,status:{type:'retry',attempt:1,message:'Service unavailable',next:Date.now()+2000}}});
   if(mode==='unrelated')event({type:'permission.asked',properties:{sessionID:'another_session'}});
   event({type:'message.updated',properties:{info:{id:info.id,role:'assistant',sessionID:id,time:{completed:Date.now()}}}});
   return json({info,parts});
@@ -128,6 +130,22 @@ describe("OpenCodePlanner native adapter", () => {
       assert.deepEqual(result.usage, { input: 194, cachedRead: 40, cacheWrite: 4, output: 23, thinking: 7, billing: "none", costUsd: 0 });
       await p.plan(req("unrelated"));
     } finally { await p.close(); }
+  });
+
+  it("surfaces exhausted free usage from native retry events before the deadline", async () => {
+    const p = new OpenCodePlanner({ executable, timeoutMs: 1000 });
+    try {
+      for (const mode of ["quota_retry", "quota_retry_rewritten"]) {
+        await assert.rejects(p.plan(req(mode)), e => kind("rate_limited")(e) && /Free usage/.test((e as Error).message));
+      }
+    }
+    finally { await p.close(); }
+  });
+
+  it("leaves transient non-quota retries to OpenCode", async () => {
+    const p = new OpenCodePlanner({ executable });
+    try { assert.equal((await p.plan(req("transient_retry"))).usage.billing, "none"); }
+    finally { await p.close(); }
   });
 
   for (const [mode, expected] of [

@@ -52,3 +52,13 @@ test("native OpenCode planner cancellation reaches the provider request", async 
     assert.equal(provider.captures[0]!.aborted, true);
   } finally { controller.abort(); await planner.close(); await provider.close(); }
 });
+
+test("native OpenCode retry status exposes free-usage exhaustion immediately", async () => {
+  const provider = await nativeProvider({ httpStatus: 429 });
+  const planner = new OpenCodePlanner({ providerBaseURL: provider.baseURL, executable: process.env.OPENCODE_BIN, timeoutMs: 15_000 });
+  try {
+    await assert.rejects(planner.plan({ tier: "fast", system: "Return a JSON answer.", user: "Hello", schema: { type: "object" } }),
+      e => e instanceof PlannerError && e.kind === "rate_limited" && /Free usage (exceeded|limit reached)/i.test(e.message));
+    assert.equal(provider.captures.length, 1, "quota retry is aborted before another provider request");
+  } finally { await planner.close(); await provider.close(); }
+});

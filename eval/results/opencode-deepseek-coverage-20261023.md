@@ -40,6 +40,7 @@ A separate retry of `indirect-who-is-waiting` on a new OpenCode process did not 
 
 ## Interpretation
 
+- Follow-up tracing found HTTP 429 free-usage rejections and internal OpenCode retry/backoff. The adapter now reports those as rate limits. The original eight timeouts did not capture upstream statuses, so their individual causes remain unverified. See the [timeout diagnosis](opencode-deepseek-timeout-diagnosis-20261023.json).
 - DeepSeek: one attempt per scenario, native OpenCode adapter, concurrency 1, two batches.
 - Haiku: recorded earlier code revision, three attempts per scenario.
 - Overall completion includes provider/adapter failures in the denominator.
