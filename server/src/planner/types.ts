@@ -31,6 +31,8 @@ export interface PlanResult {
 export interface Planner {
   readonly name: string;
   plan(req: PlanRequest): Promise<PlanResult>;
+  /** Release a persistent provider process, if this adapter owns one. */
+  close?(): Promise<void>;
 }
 
 export class PlannerError extends Error {

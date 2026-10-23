@@ -27,3 +27,15 @@ const server = createApp({
   },
 });
 server.listen(PORT, () => console.log(`ask-ai dev server on http://localhost:${PORT} (db ${DEV_DB}, planner ${planner.name}, retrieval ${retriever.hybrid ? "hybrid" : "bm25"})`));
+
+if (planner.close) {
+  let stopping = false;
+  const shutdown = async () => {
+    if (stopping) return;
+    stopping = true;
+    server.close();
+    server.closeAllConnections();
+    await planner.close!();
+  };
+  for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => { void shutdown(); });
+}

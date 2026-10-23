@@ -12,6 +12,8 @@ import { Helpers, SCENARIOS, type Scenario } from "../../../eval/scenarios/plann
 import { ORACLE } from "../../../eval/scenarios/planner.oracle.js";
 import { execute, type RunResult } from "../core/execute.js";
 import { makePlanner } from "../planner/index.js";
+import { closePlannerOnSignals } from "../planner/lifecycle.js";
+import { OPENCODE_MODEL } from "../planner/opencode-native.js";
 import { formatCost, sumUsd } from "../planner/usage.js";
 import type { SubmitPlan } from "../planner/submit-plan.js";
 import { planTurn, type TurnOutcome } from "../planner/turn.js";
@@ -33,20 +35,24 @@ const value = (name: string) => {
 const model = value("model");
 if (model) {
   const kind = process.env.PLANNER ?? (process.env.QWEN_API_KEY ? "qwen" : "claude-cli");
+  if (kind === "opencode" && model !== OPENCODE_MODEL && model !== `opencode/${OPENCODE_MODEL}`) {
+    throw new Error(`PLANNER=opencode is limited to the free model ${OPENCODE_MODEL}`);
+  }
   const prefix = kind === "codex-cli" ? "CODEX" : kind === "claude-cli" ? "CLAUDE" : "QWEN";
-  process.env[`${prefix}_MODEL`] = process.env[`${prefix}_FAST_MODEL`] = model;
+  if (kind !== "opencode") process.env[`${prefix}_MODEL`] = process.env[`${prefix}_FAST_MODEL`] = model;
 }
 const oracle = flag("oracle");
 const runs = Number(value("runs") ?? (oracle ? 1 : 3));
 const split = value("split") ?? "dev";
 const only = value("only")?.split(",");
-const concurrency = Number(value("concurrency") ?? (process.env.PLANNER === "codex-cli" ? 1 : 4));
+const concurrency = Number(value("concurrency") ?? (["codex-cli", "opencode"].includes(process.env.PLANNER ?? "") ? 1 : 4));
 
 const registry = await loadRegistry();
 const retriever = new Retriever(buildCards(registry));
 const scenarios = SCENARIOS.filter((s) => (only ? only.includes(s.id) : (split === "all" ? s.split !== "holdout" : s.split === split)));
 if (!scenarios.length) throw new Error("no scenarios match");
 const live = oracle ? undefined : makePlanner();
+if (live) closePlannerOnSignals(live);
 
 interface Reply {
   label: string;
@@ -164,15 +170,17 @@ const jobs = scenarios.flatMap((s) => Array.from({ length: runs }, (_, run) => (
 const results: Result[] = [];
 let next = 0;
 const t0 = performance.now();
-await Promise.all(
-  Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
-    while (next < jobs.length) {
-      const r = await jobs[next++]!();
-      results.push(r);
-      process.stderr.write(r.pass ? "." : "F");
-    }
-  }),
-);
+try {
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
+      while (next < jobs.length) {
+        const r = await jobs[next++]!();
+        results.push(r);
+        process.stderr.write(r.pass ? "." : "F");
+      }
+    }),
+  );
+} finally { await live?.close?.(); }
 process.stderr.write("\n");
 results.sort((a, b) => scenarios.findIndex((s) => s.id === a.id) - scenarios.findIndex((s) => s.id === b.id) || a.run - b.run);
 

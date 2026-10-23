@@ -1,6 +1,7 @@
 import { ClaudeCliPlanner } from "./claude-cli.js";
 import { CodexCliPlanner, type Reasoning } from "./codex-cli.js";
 import { OpenAiCompatiblePlanner, type Price } from "./openai-compatible.js";
+import { OpenCodePlanner } from "./opencode.js";
 import type { Planner } from "./types.js";
 
 // Model Studio international list prices, USD per 1M tokens, input ≤32K tokens per request (checked 2026-10-21).
@@ -25,6 +26,7 @@ const QWEN_PRICES: Record<string, Price> = {
  * PLANNER=qwen: Qwen on Alibaba Model Studio through its OpenAI-compatible endpoint. The default when QWEN_API_KEY is set.
  * PLANNER=claude-cli: dev only, plans through `claude -p` on the Claude subscription. The default otherwise.
  * PLANNER=codex-cli: opt-in local development, through `codex exec` on a ChatGPT subscription.
+ * PLANNER=opencode: experimental free DeepSeek through an isolated, persistent native OpenCode server.
  */
 export function makePlanner(kind = process.env.PLANNER ?? (process.env.QWEN_API_KEY ? "qwen" : "claude-cli")): Planner {
   if (kind === "qwen") {
@@ -64,5 +66,6 @@ export function makePlanner(kind = process.env.PLANNER ?? (process.env.QWEN_API_
       },
     });
   }
-  throw new Error(`unknown PLANNER "${kind}"; supported: qwen, claude-cli, codex-cli`);
+  if (kind === "opencode") return new OpenCodePlanner({ executable: process.env.OPENCODE_BIN });
+  throw new Error(`unknown PLANNER "${kind}"; supported: qwen, claude-cli, codex-cli, opencode`);
 }

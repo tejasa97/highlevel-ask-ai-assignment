@@ -101,12 +101,17 @@ results and benchmark reports, with no automatic API fallback. The app still val
 and owns CRM execution and confirmation. See the
 [official non-interactive documentation](https://learn.chatgpt.com/docs/non-interactive-mode).
 
-## OpenCode API POC
+## Experimental OpenCode planner
 
-The [OpenCode POC](docs/OPENCODE-POC.md) tests exact prompt forwarding and provides a
-local HTTP shim using DeepSeek V4.1 Flash Free. The working free-model mode preserves
-our prompt strings and schema but uses OpenCode's native structured-output tool;
-the documented comparisons show where it differs from a direct API call.
+Select `PLANNER=opencode` to use DeepSeek V4.1 Flash Free through a warm, isolated
+OpenCode server. The adapter uses its native HTTP API directly; no compatibility
+shim is required. From `server/`, run `PLANNER=opencode npm run serve` or
+`PLANNER=opencode npm run ask -- "create a task"`. The existing default is unchanged.
+
+Prompt-fidelity and transport checks pass, but the live free model still sometimes
+requests native tools or emits invalid structured output; those turns are blocked.
+See [setup, verification and limits](docs/OPENCODE-PLANNER.md). The separate
+[API POC shim](docs/OPENCODE-POC.md) remains available for compatibility experiments.
 
 ## Use a Codex subscription locally
 

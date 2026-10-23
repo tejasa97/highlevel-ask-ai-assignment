@@ -7,6 +7,7 @@ import type { CompiledPlan } from "../core/compile.js";
 import { execute, type RunResult } from "../core/execute.js";
 import { summarize } from "../core/summarize.js";
 import { makePlanner } from "../planner/index.js";
+import { closePlannerOnSignals } from "../planner/lifecycle.js";
 import { formatCost } from "../planner/usage.js";
 import { planTurn } from "../planner/turn.js";
 import { loadRegistry } from "../registry/registry.js";
@@ -27,6 +28,7 @@ const debug = flags.has("--debug");
 const registry = await loadRegistry();
 const { store, clock } = flags.has("--dev") ? devStore() : world();
 const planner = makePlanner();
+closePlannerOnSignals(planner);
 const tier = flags.has("--fast") ? "fast" : "strong";
 const timings: string[] = [];
 
@@ -46,6 +48,7 @@ const outcome = await planTurn({ message, tier }, { registry, retriever, planner
 if (outcome.kind === "reply") {
   console.log(`\n[${outcome.status}] ${outcome.text}`);
   if (outcome.options?.length) console.log(`options: ${outcome.options.join(" | ")}`);
+  await planner.close?.();
   done(outcome.status === "failed" ? 1 : 0);
 }
 const plan: CompiledPlan = outcome.plan;
@@ -62,6 +65,7 @@ while (run.status === "awaiting_confirmation") {
   if (run.pending!.count * 2 > run.pending!.preview.length && run.pending!.preview.length >= 10) console.log("  …");
   if (!(await confirm())) {
     console.log("Cancelled. Nothing was changed by that step.");
+    await planner.close?.();
     done();
   }
   t = performance.now();
@@ -71,6 +75,7 @@ while (run.status === "awaiting_confirmation") {
 
 console.log(`\n[${run.status}]\n${summarize(plan, run, registry)}`);
 if (debug) console.log(JSON.stringify(run.steps, null, 1));
+await planner.close?.();
 done();
 
 async function confirm(): Promise<boolean> {

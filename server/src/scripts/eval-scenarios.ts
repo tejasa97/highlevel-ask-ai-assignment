@@ -11,6 +11,8 @@ import { appendHistory, fingerprint, gitState } from "../eval/history.js";
 import { runScenario, type ScenarioRun } from "../eval/scenario.js";
 import { selectScenarios } from "../eval/selection.js";
 import { makePlanner } from "../planner/index.js";
+import { closePlannerOnSignals } from "../planner/lifecycle.js";
+import { OPENCODE_MODEL } from "../planner/opencode-native.js";
 import { formatCost, sumUsd } from "../planner/usage.js";
 import { loadRegistry } from "../registry/registry.js";
 import { buildCards } from "../retrieval/cards.js";
@@ -25,7 +27,7 @@ const opt = (name: string) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const repeat = Number(opt("repeat") ?? 1);
-const concurrency = Number(opt("concurrency") ?? (process.env.PLANNER === "codex-cli" ? 1 : 4));
+const concurrency = Number(opt("concurrency") ?? (["codex-cli", "opencode"].includes(process.env.PLANNER ?? "") ? 1 : 4));
 const only = opt("only")?.split(",");
 const label = opt("label") ?? "latest";
 const tier = args.includes("--fast") ? "fast" : "strong";
@@ -39,6 +41,7 @@ const registry = await loadRegistry();
 const cards = buildCards(registry);
 const retriever = new Retriever(cards, {}, await loadDense(cards, () => {}));
 const planner = makePlanner();
+closePlannerOnSignals(planner);
 
 const jobs = scenarios.flatMap((s) => Array.from({ length: repeat }, () => s));
 const runs: ScenarioRun[] = [];
@@ -46,21 +49,23 @@ let next = 0;
 let quotaHit = false;
 const started = performance.now();
 console.log(`${scenarioDir}: ${scenarios.length} scenarios × ${repeat} on ${planner.name} (${tier}${agent === "baseline" ? ", baseline agent" : ""}), ${concurrency} at a time\n`);
-await Promise.all(
-  Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
-    while (next < jobs.length) {
-      const s = jobs[next++]!;
-      const r = await runScenario(s, { registry, planner, retriever, tier, agent });
-      runs.push(r);
-      if (r.infra === "rate_limited" && !quotaHit) {
-        quotaHit = true;
-        next = jobs.length;
-        console.log(`\nquota hit: stopping; ${jobs.length - runs.length} runs not started\n`);
+try {
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
+      while (next < jobs.length) {
+        const s = jobs[next++]!;
+        const r = await runScenario(s, { registry, planner, retriever, tier, agent });
+        runs.push(r);
+        if (r.infra === "rate_limited" && !quotaHit) {
+          quotaHit = true;
+          next = jobs.length;
+          console.log(`\nquota hit: stopping; ${jobs.length - runs.length} runs not started\n`);
+        }
+        console.log(`${r.infra ? "INFRA" : r.pass ? "pass" : "FAIL"}  ${r.id.padEnd(34)} ${String(r.metrics.ms).padStart(6)} ms${r.pass ? "" : `  ${r.failures.map((f) => `${f.kind}: ${f.detail}`).join(" · ")}`}`);
       }
-      console.log(`${r.infra ? "INFRA" : r.pass ? "pass" : "FAIL"}  ${r.id.padEnd(34)} ${String(r.metrics.ms).padStart(6)} ms${r.pass ? "" : `  ${r.failures.map((f) => `${f.kind}: ${f.detail}`).join(" · ")}`}`);
-    }
-  }),
-);
+    }),
+  );
+} finally { await planner.close?.(); }
 
 // --- report ---------------------------------------------------------------------------------
 const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}%` : "-");
@@ -103,7 +108,7 @@ const totalCleanCost = planner.name === "codex-cli" ? null : sumUsd(cleanCost);
 const summary = {
   label,
   planner: planner.name,
-  model: planner.name === "codex-cli" ? (tier === "fast" ? process.env.CODEX_FAST_MODEL ?? process.env.CODEX_MODEL ?? "gpt-6.1-sol" : process.env.CODEX_MODEL ?? "gpt-6.1-sol") : undefined,
+  model: planner.name === "opencode" ? `opencode/${OPENCODE_MODEL}` : planner.name === "codex-cli" ? (tier === "fast" ? process.env.CODEX_FAST_MODEL ?? process.env.CODEX_MODEL ?? "gpt-6.1-sol" : process.env.CODEX_MODEL ?? "gpt-6.1-sol") : undefined,
   scenarioDir,
   set: fingerprint(JSON.stringify(scenarios)),
   tier,
@@ -137,7 +142,7 @@ const summary = {
 console.log(`\npass ${summary.passRate}% of clean runs · ${summary.allPass}/${summary.measured} scenarios pass every run · ${summary.flaky} flaky`);
 if (summary.infraRuns || summary.notRun) console.log(`NOT A CLEAN RUN: ${summary.infraRuns} runs failed outside the app, ${summary.notRun} not started; ${scenarios.length - summary.measured} scenarios unmeasured`);
 console.log(`e2e p50 ${summary.e2eMs.p50} ms, p95 ${summary.e2eMs.p95} ms · first reply p50 ${summary.firstReplyMs.p50} ms, p95 ${summary.firstReplyMs.p95} ms`);
-console.log(`planner rounds/run ${summary.plannerRoundsPerRun} · calls/run ${summary.callsPerRun} · cost/run ${formatCost(summary.costUsd.perRun, planner.name === "codex-cli" ? "subscription" : "api_estimate")} (total ${formatCost(summary.costUsd.total)}) · wall ${Math.round(summary.wallMs / 1000)} s`);
+console.log(`planner rounds/run ${summary.plannerRoundsPerRun} · calls/run ${summary.callsPerRun} · cost/run ${formatCost(summary.costUsd.perRun, planner.name === "codex-cli" ? "subscription" : planner.name === "opencode" ? "none" : "api_estimate")} (total ${formatCost(summary.costUsd.total)}) · wall ${Math.round(summary.wallMs / 1000)} s`);
 
 mkdirSync(`${EVAL}results`, { recursive: true });
 const file = `${EVAL}results/scenarios-${label}.json`;
@@ -153,7 +158,7 @@ else {
     label,
     git: gitState(ROOT),
     set: fingerprint(JSON.stringify(scenarios)),
-    config: { planner: planner.name, tier, repeat, scenarioDir, ...(agent === "baseline" ? { agent } : {}), ...(planner.name === "codex-cli" ? { model: summary.model, reasoning: process.env.CODEX_REASONING ?? "low" } : {}) },
+    config: { planner: planner.name, tier, repeat, scenarioDir, ...(agent === "baseline" ? { agent } : {}), ...(planner.name === "opencode" ? { model: summary.model, billing: "none" } : {}), ...(planner.name === "codex-cli" ? { model: summary.model, reasoning: process.env.CODEX_REASONING ?? "low" } : {}) },
     metrics: {
       scenarios: scenarios.length,
       runs: summary.runs,

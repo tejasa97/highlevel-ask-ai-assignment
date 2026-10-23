@@ -1,5 +1,11 @@
 # OpenCode API POC
 
+**App integration:** `PLANNER=opencode` now uses the native server directly, without
+this shim. See [OpenCode planner](OPENCODE-PLANNER.md) for setup and current status.
+The successful live observations below are historical POC results: a later
+post-merge full-catalog test emitted empty helper arguments, and live app smoke
+tests have requested blocked native tools. The free route remains experimental.
+
 Tested on 2026-10-23 with the installed **OpenCode 1.19.3** and
 **`opencode/deepseek-v4.1-flash-free`**. No paid model fallback or API key is used.
 
