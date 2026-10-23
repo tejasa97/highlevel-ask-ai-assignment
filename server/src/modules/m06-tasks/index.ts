@@ -218,12 +218,6 @@ const cancelTask = defineAction({
 export default {
   actions: [createTask, getTask, searchTasks, updateDescription, assignTask, setDueDate, setPriority, completeTask, reopenTask, cancelTask],
   resolvers: {
-    // Open tasks first, so a finished task with the same title doesn't make "complete X" ambiguous;
-    // a name only a closed task has still resolves ("reopen X").
-    task: (store, name) => {
-      const match = (tasks: Task[]) => candidates(tasks, name, (t) => t.title, (t) => (t.status === "open" ? (t.dueDate ?? "no due date") : t.status));
-      const open = match(store.find<Task>("tasks", (t) => t.status === "open"));
-      return open.length ? open : match(store.find<Task>("tasks", () => true));
-    },
+    task: (store, name) => candidates(store.all<Task>("tasks"), name, (t) => t.title, (t) => t.status === "open" ? (t.dueDate ?? "no due date") : t.status, (t) => (t.status === "open" ? undefined : t.status)),
   },
 } satisfies ModuleExports;

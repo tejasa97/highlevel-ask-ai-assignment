@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { idOf } from "../../registry/ids.js";
 import { ActionError, defineAction, mustGet } from "../../registry/define.js";
-import { activeUser, candidates, inDateRange, Limit, listOf, page, person, PersonArgs, personName, personRef, requireState } from "../../registry/helpers.js";
+import { activeUser, candidates, inDateRange, Limit, listOf, norm, page, person, PersonArgs, personName, personRef, requireState } from "../../registry/helpers.js";
 import type { ModuleExports } from "../../registry/registry.js";
+import { atLocal, localTime } from "../../store/clock.js";
 import type { Store } from "../../store/db.js";
 import type { User } from "../m48-users/schema.js";
 import { Appointment, APPOINTMENT_STATUSES, Attendee } from "./schema.js";
@@ -71,6 +72,7 @@ const createAppointment = defineAction({
       title: a.title ?? `Meeting with ${p.name}`,
       ...personRef(p),
       hostId: host.id,
+      calendarId: null,
       attendees: [{ kind: p.type, id: p.id, name: p.name, noShow: false }] as Attendee[],
       ...t,
       location: a.location ?? null,
@@ -129,16 +131,24 @@ const searchAppointments = defineAction({
 
 const reschedule = defineAction({
   id: "M21.A04",
-  description: "Move a booked appointment to a new future time, keeping its length unless durationMinutes or endAt is given.",
+  description:
+    "Move a booked appointment to a new future time, keeping its length unless durationMinutes or endAt is given. Give startAt, or date alone to move it to that day at the same time of day.",
   risk: "write",
-  input: z.strictObject({ appointmentId: AppointmentId, startAt: When, durationMinutes: z.number().int().min(5).max(480).optional(), endAt: When.optional() }),
+  input: z.strictObject({
+    appointmentId: AppointmentId,
+    startAt: When.optional().describe("new start; give this or date"),
+    date: z.iso.date().optional().describe("new day, keeping the time of day; give this or startAt"),
+    durationMinutes: z.number().int().min(5).max(480).optional(), endAt: When.optional(),
+  }),
   output: Appointment,
   entities: { consumes: ["appointment"] },
   example: (f) => ({ appointmentId: "ap_1", startAt: f.at(9, 16) }),
   handler: (a, { store, clock }) => {
     const ap = booked(store, a.appointmentId, "be rescheduled");
+    if (!a.startAt === !a.date) throw new ActionError("INVALID", "Give exactly one of startAt or date");
     const length = (Date.parse(ap.endAt) - Date.parse(ap.startAt)) / 60_000;
-    const t = slot(a.startAt, a.durationMinutes ?? length, a.endAt, clock.now());
+    const startAt = a.startAt ?? atLocal(a.date!, localTime(new Date(ap.startAt))).toISOString();
+    const t = slot(startAt, a.durationMinutes ?? length, a.endAt, clock.now());
     if (t.startAt === ap.startAt && t.endAt === ap.endAt) throw new ActionError("CONFLICT", `"${ap.title}" is already at that time`);
     requireHost(store, ap.hostId, t.startAt, t.endAt, ap.id);
     return store.update<Appointment>("appointments", ap.id, t);
@@ -172,7 +182,7 @@ const assignHost = defineAction({
     const ap = booked(store, appointmentId, "change host");
     if (ap.hostId === hostId) throw new ActionError("CONFLICT", `${hostId} is already the host`);
     requireHost(store, hostId, ap.startAt, ap.endAt, ap.id);
-    return store.update<Appointment>("appointments", ap.id, { hostId });
+    return store.update<Appointment>("appointments", ap.id, { hostId, attendees: ap.attendees.filter((t) => t.id !== hostId) });
   },
 });
 
@@ -256,6 +266,14 @@ export default {
   actions: [createAppointment, getAppointment, searchAppointments, reschedule, cancel, assignHost, addAttendee, removeAttendee, markNoShow, markCompleted],
   resolvers: {
     appointment: (store, name) =>
-      candidates(store.find<Appointment>("appointments", (a) => a.status === "booked"), name, (a) => a.title, (a) => `${a.startAt}, ${personName(store, a) ?? ""}`),
+      // People name a meeting by who it's with ("Sarah Johnson's walkthrough"), so the person is part of its name.
+      // A person's name alone names the person, though, not their meeting: some word must be of the title.
+      candidates(
+        store.all<Appointment>("appointments").filter((a) => norm(name).split(" ").some((w) => !norm(personName(store, a) ?? "").split(" ").includes(w))),
+        name,
+        (a) => [a.title, personName(store, a)].filter(Boolean).join(" with "),
+        (a) => a.startAt,
+        (a) => (a.status === "booked" ? undefined : a.status),
+      ),
   },
 } satisfies ModuleExports;

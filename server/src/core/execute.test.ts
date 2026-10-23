@@ -5,6 +5,7 @@ import { loadRegistry, type Registry } from "../registry/registry.js";
 import { world } from "../store/world.js";
 import { compile, type CompiledPlan } from "./compile.js";
 import { execute } from "./execute.js";
+import { valueAt } from "./refs.js";
 
 let registry: Registry;
 before(async () => {
@@ -59,6 +60,72 @@ const facebookWorkflow = plan([
     ],
   }),
 ]);
+
+describe("preflight subset approval", () => {
+  const tickets = () => compiled(plan([
+    action("s1", "M47.A03", {}),
+    op("s2", "filter", { in: "$s1.items", where: { id: { in: ["tic_1", "tic_4"] } } }),
+    op("s3", "forEach", { in: "$s2.items", do: [{ action: "M47.A08", args: { ticketId: "$item.id", body: "Update" } }] }),
+  ]));
+  test("forEach previews eligible/blocked items, rechecks a changed subset, then sends exactly once", async () => {
+    const ctx = fresh(), p = tickets(), baseline = ctx.store.all("emails").length;
+    const first = await execute(p, registry, ctx, { executionId: "subset" });
+    assert.equal(first.status, "awaiting_confirmation");
+    assert.equal(first.pending?.count, 1);
+    assert.equal(first.pending?.blockedCount, 1);
+    assert.equal(ctx.store.all("emails").length, baseline);
+    ctx.store.update("contacts", "ct_38", { email: "owen@example.com" });
+    const changed = await execute(p, registry, ctx, { executionId: "subset", approvals: [first.pending!] });
+    assert.equal(changed.status, "awaiting_confirmation");
+    assert.equal(changed.pending?.changed, true);
+    assert.equal(changed.pending?.count, 2);
+    assert.equal(changed.pending?.blockedCount, undefined);
+    assert.equal(ctx.store.all("emails").length, baseline);
+    const done = await execute(p, registry, ctx, { executionId: "subset", approvals: [changed.pending!] });
+    assert.equal(done.status, "done");
+    assert.equal(ctx.store.all("emails").length, baseline + 2);
+    const again = await execute(p, registry, ctx, { executionId: "subset", approvals: [changed.pending!] });
+    assert.equal(again.status, "done");
+    assert.equal(ctx.store.all("emails").length, baseline + 2);
+  });
+  test("recipient changes invalidate an approval even if ticket ids/body are unchanged", async () => {
+    const ctx = fresh(), p = tickets();
+    const first = await execute(p, registry, ctx, { executionId: "recipient" });
+    ctx.store.update("contacts", "ct_35", { email: "new@example.com" });
+    ctx.store.update("tickets", "tic_1", { requesterEmail: "new@example.com" });
+    const next = await execute(p, registry, ctx, { executionId: "recipient", approvals: [first.pending!] });
+    assert.equal(next.status, "awaiting_confirmation");
+    assert.equal(next.pending?.changed, true);
+    assert.equal(next.pending?.preview[0]?.target?.to, "new@example.com");
+  });
+  test("all-blocked plans fail without an empty approval or effects", async () => {
+    const ctx = fresh();
+    const p = compiled(plan([action("s1", "M47.A08", { ticketId: "tic_4", body: "Update" })]));
+    const baseline = ctx.store.all("emails").length;
+    const r = await execute(p, registry, ctx, { executionId: "blocked" });
+    assert.equal(r.status, "failed");
+    assert.equal(r.pending, undefined);
+    assert.match(r.steps[0]!.error!.message, /email address/);
+    assert.equal(ctx.store.all("emails").length, baseline);
+  });
+  test("a revoked permission after preview blocks delivery despite the old approval", async () => {
+    const ctx = { ...fresh(), actorId: "us_1" }, p = tickets(), baseline = ctx.store.all("emails").length;
+    const first = await execute(p, registry, ctx, { executionId: "revoked" });
+    ctx.store.update("users", "us_1", { status: "deactivated" });
+    const result = await execute(p, registry, ctx, { executionId: "revoked", approvals: [first.pending!] });
+    assert.equal(result.status, "failed");
+    assert.equal(ctx.store.all("emails").length, baseline);
+  });
+  test("preflight does not consume injected delivery faults", async () => {
+    const ctx = fresh(), p = tickets(), baseline = ctx.store.all("emails").length;
+    ctx.f.fault("M47.A08", { code: "UNAVAILABLE", match: { ticketId: "tic_1" }, times: 1 });
+    const first = await execute(p, registry, ctx, { executionId: "fault" });
+    assert.equal(first.pending?.count, 1);
+    const result = await execute(p, registry, ctx, { executionId: "fault", approvals: [first.pending!] });
+    assert.equal(result.status, "failed");
+    assert.equal(ctx.store.all("emails").length, baseline);
+  });
+});
 
 describe("facebook leads workflow", () => {
   test("pauses at the bulk gate, then resumes without doing anything twice", async () => {
@@ -128,6 +195,19 @@ describe("compile errors the planner can act on", () => {
   test("field on a list", () => {
     const e = errs(plan([action("s1", "M03.A03", {}), action("s2", "M03.A05", { leadId: "$s1.items.id", ownerId: "us_2" })]));
     assert.match(e, /\$s1\.items is a list; use \$s1\.items\[\*\]\.id/);
+  });
+
+  test("a filter returns items and total; unknown fields are refused", () => {
+    const withRef = (leadId: string) => plan([action("s1", "M03.A03", {}), op("f", "filter", { in: "$s1.items", where: { score: { gte: 0 } } }), op("e", "forEach", { in: "$f.items", do: [{ action: "M03.A05", args: { leadId, ownerId: "us_2" } }] })]);
+    assert.equal(compile(withRef("$item.id"), registry).ok, true);
+    const e = errs(plan([action("s1", "M03.A03", {}), op("f", "filter", { in: "$s1.items", where: { score: { gte: 0 } } }), action("s2", "M03.A05", { leadId: "$f.leads[*].id", ownerId: "us_2" })]));
+    assert.match(e, /has no field "leads"; fields: items, total/);
+  });
+
+  test("at run time too, .items on a list is the list unless its records have an items field", () => {
+    assert.deepEqual(valueAt([{ id: 1 }, { id: 2 }], [{ field: "items" }, { all: true }, { field: "id" }], "$f"), [1, 2]);
+    assert.throws(() => valueAt([{ id: 1 }], [{ field: "id" }], "$f"), /has no field "id"/);
+    assert.deepEqual(valueAt([{ items: [1] }], [{ index: 0 }, { field: "items" }], "$f"), [1]);
   });
 
   test("forward ref", () => {
@@ -213,6 +293,22 @@ describe("runtime outcomes", () => {
     const p = compiled(plan([{ id: "s1", kind: "resolve", entity: "contact", name: "Quinn Leadonly" }]));
     const r = await execute(p, registry, ctx, { executionId: "wrong-type" });
     assert.equal(r.steps[0]!.error?.message, 'no contact matches "Quinn Leadonly" (but a lead does)');
+  });
+
+  test("a name that only matches an unusable record says why, and nothing runs on it", async () => {
+    const ctx = fresh();
+    const p = compiled(plan([{ id: "s1", kind: "resolve", entity: "user", name: "Dan Ortiz" }, action("s2", "M06.A01", { title: "Forecast", assigneeId: "$s1.id" })]));
+    const r = await execute(p, registry, ctx, { executionId: "inactive" });
+    assert.deepEqual(r.steps[0]!.error, { code: "CONFLICT", message: "Dan Ortiz is deactivated" });
+    assert.equal(r.steps[1]!.status, "skipped");
+  });
+
+  test("an active record wins over an inactive one that matches as well", async () => {
+    const ctx = fresh();
+    ctx.f.user({ name: "Jo", status: "deactivated" });
+    ctx.f.user({ name: "Jo Quarry" });
+    const found = registry.resolver("user")!(ctx.store, "Jo");
+    assert.deepEqual(found.map((c) => [c.name, c.inactive]), [["Jo Quarry", undefined]]);
   });
 
   test("unknown name fails, dependents are skipped", async () => {

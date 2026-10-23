@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { failure, testWorld } from "../../testkit.js";
+import { failure, registry, testWorld } from "../../testkit.js";
 
 test("book: 30 minutes by default; past time INVALID; host unavailable, deactivated or busy CONFLICT", async () => {
   const w = await testWorld();
@@ -16,6 +16,16 @@ test("book: 30 minutes by default; past time INVALID; host unavailable, deactiva
   const clash = failure(() => w.call("M21.A01", { contactId: c.id, hostId: "us_2", startAt: w.f.at(2, 15).replace(":00:00", ":15:00") }));
   assert.deepEqual([clash.code, (clash.details as { appointmentId: string }).appointmentId], ["CONFLICT", "ap_1"]);
   w.call("M21.A01", { contactId: c.id, hostId: "us_2", startAt: w.f.at(2, 15).replace(":00:00", ":30:00") });
+});
+
+test("reschedule to a date: keeps the time of day across daylight saving; exactly one of startAt or date", async () => {
+  const w = await testWorld();
+  // ap_1 is Fri 23 Oct 11:00 New York (15:00Z, daylight time); 2 Nov is after the clocks go back.
+  assert.equal(w.call("M21.A04", { appointmentId: "ap_1", date: "2026-10-26" }).startAt, "2026-10-26T15:00:00.000Z");
+  assert.equal(w.call("M21.A04", { appointmentId: "ap_1", date: "2026-11-02" }).startAt, "2026-11-02T16:00:00.000Z");
+  assert.equal(failure(() => w.call("M21.A04", { appointmentId: "ap_1", date: "2026-10-20" })).code, "INVALID");
+  assert.equal(failure(() => w.call("M21.A04", { appointmentId: "ap_1" })).code, "INVALID");
+  assert.equal(failure(() => w.call("M21.A04", { appointmentId: "ap_1", date: "2026-11-03", startAt: w.f.at(7, 10) })).code, "INVALID");
 });
 
 test("reschedule: keeps the length; same time CONFLICT; can move within its own slot", async () => {
@@ -54,6 +64,14 @@ test("attendees: no duplicates or host; the main contact can't be removed", asyn
   assert.equal(failure(() => w.call("M21.A08", { appointmentId: "ap_1", attendeeId: "us_4" })).code, "NOT_FOUND");
 });
 
+test("handing the appointment to an attendee makes them the host, not both", async () => {
+  const w = await testWorld();
+  w.call("M21.A07", { appointmentId: "ap_1", userId: "us_4" });
+  const moved = w.call("M21.A06", { appointmentId: "ap_1", hostId: "us_4" });
+  assert.equal(moved.hostId, "us_4");
+  assert.equal(moved.attendees.some((t: { id: string }) => t.id === "us_4"), false);
+});
+
 test("no-show and completed only once it has started; no-show flags the main person", async () => {
   const w = await testWorld();
   assert.match(failure(() => w.call("M21.A09", { appointmentId: "ap_1" })).message, /hasn't started/);
@@ -73,4 +91,12 @@ test("search: booked by default, soonest first; Sarah's booked meeting is with R
   assert.ok((w.call("M21.A03", { status: "any" }).items as unknown[]).length > items.length);
   const ap1 = w.call("M21.A02", { appointmentId: "ap_1" });
   assert.deepEqual([ap1.hostName, ap1.personName], ["Raj Iyer", "Sarah Johnson"]);
+});
+
+test("resolve: a meeting by its title, narrowed by who it's with; the person's name alone isn't the meeting", async () => {
+  const w = await testWorld();
+  const resolve = (await registry()).resolver("appointment")!;
+  assert.deepEqual(resolve(w.store, "Sarah Johnson Agency").map((c) => c.id), ["ap_1"]);
+  assert.deepEqual(resolve(w.store, "Agency plan walkthrough").map((c) => c.id), ["ap_1"]);
+  assert.deepEqual(resolve(w.store, "Sarah Johnson"), []);
 });

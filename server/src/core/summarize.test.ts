@@ -39,12 +39,35 @@ describe("summarize: writes", () => {
 });
 
 describe("summarize: a plan that only reads still answers", () => {
+  test("ticket SLA keeps the actual verdict in the bounded user summary", async () => {
+    const { text } = await reply([action("s1", "M47.A10", { ticketId: "tic_1" })]);
+    assert.match(text, /Portal export fails/);
+    assert.match(text, /status breached/);
+    assert.match(text, /policy first_response/);
+  });
+
   test("a search reports the total and names what it found", async () => {
     const { text, ctx } = await reply([action("s1", "M03.A03", {})]);
     const total = ctx.store.all("leads").length;
     assert.ok(total > NAMES_SHOWN, "seed has more leads than are named");
     assert.match(text, new RegExp(`^Found ${total} leads: .+ and ${total - NAMES_SHOWN} more\\.$`));
     assert.match(text, /\((new|contacted|qualified|disqualified|converted)\)/, "each name carries its status");
+  });
+
+  test("a loop of reads nothing else uses is the answer, not silence", async () => {
+    const ctx = world();
+    const course = ctx.f.course({ title: "Sales 101", status: "published" });
+    ctx.f.lesson({ courseId: course.id, title: "Intro", status: "published" });
+    ctx.f.enrollment({ courseId: course.id, contactId: "ct_12" });
+    const loop = { id: "s2", kind: "forEach" as const, in: "$s1.items", roundRobin: null, do: [{ action: "M42.A09", argsJson: JSON.stringify({ enrollmentId: "$item.id" }) }] };
+    const { text } = await reply([action("s1", "M42.A03", { courseId: course.id, contactId: "ct_12" }), loop], ctx);
+    assert.match(text, /completed 0, total 1/);
+  });
+
+  test("a loop of reads over nothing says so instead of going quiet", async () => {
+    const loop = { id: "s2", kind: "forEach" as const, in: "$s1.items", roundRobin: null, do: [{ action: "M47.A10", argsJson: JSON.stringify({ ticketId: "$item.id" }) }] };
+    const { text } = await reply([action("s1", "M47.A03", { query: "no ticket is called this" }), loop]);
+    assert.match(text, /nothing/i);
   });
 
   test("a search capped by its limit still counts everything, not just what came back", async () => {
@@ -89,6 +112,12 @@ describe("summarize: a plan that only reads still answers", () => {
     ctx.f.contact({ firstName: "Zed", lastName: "Twin", email: "zed2@example.com" });
     const { text } = await reply([action("s1", "M01.A03", { query: "Zed Twin" })], ctx);
     assert.match(text, /Zed Twin, zed1@example\.com \(active\), Zed Twin, zed2@example\.com \(active\)/);
+  });
+
+  test("rows named by a …Name field (conversations' personName) are listed by it", async () => {
+    const { text } = await reply([action("s1", "M11.A10", { waitingOn: "team" })]);
+    assert.match(text, /^Found \d+ conversations matching waiting on team: [A-Z][a-z]+ [A-Z]/, text);
+    assert.doesNotMatch(text, /\?|, ,/, text);
   });
 
   test("a read that feeds a later step stays quiet; the last one answers", async () => {

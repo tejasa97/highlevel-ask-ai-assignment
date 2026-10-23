@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { idOf } from "../../registry/ids.js";
 import { ActionError, defineAction, mustGet } from "../../registry/define.js";
-import { activeUser, candidates, contains, Limit, listOf, notPast, page, requireState } from "../../registry/helpers.js";
+import { activeUser, candidates, cents, contains, Limit, listOf, Name, notPast, page, requireState } from "../../registry/helpers.js";
 import type { ModuleExports } from "../../registry/registry.js";
 import { localDate } from "../../store/clock.js";
 import type { Store } from "../../store/db.js";
@@ -55,7 +55,7 @@ const createOpportunity = defineAction({
     "Open a new deal for a contact in a pipeline, with its value in USD. Starts at the pipeline's first stage unless a stage is given. To turn a qualified lead into a deal, use M03.A10 Convert lead.",
   risk: "write",
   input: z.strictObject({
-    name: z.string().min(1),
+    name: Name,
     contactId: idOf("contact"),
     value: z.number().min(0).optional().describe("USD, default 0"),
     pipelineId: idOf("pipeline").optional().describe("default: the first active pipeline"),
@@ -87,7 +87,7 @@ const createOpportunity = defineAction({
       leadId: null,
       pipelineId: pipeline.id,
       stageId: stage.id,
-      value: a.value ?? 0,
+      value: cents(a.value ?? 0),
       currency: "USD" as const,
       ownerId: a.ownerId ?? null,
       status: "open" as const,
@@ -168,8 +168,8 @@ const updateValue = defineAction({
   example: () => ({ opportunityId: "op_1", value: 15000 }),
   handler: ({ opportunityId, value }, { store }) => {
     const o = openDeal(store, opportunityId, "change its value");
-    if (o.value === value) throw new ActionError("CONFLICT", `Deal "${o.name}" is already worth $${value}`);
-    return store.update<Opportunity>("opportunities", o.id, { value });
+    if (o.value === cents(value)) throw new ActionError("CONFLICT", `Deal "${o.name}" is already worth $${value}`);
+    return store.update<Opportunity>("opportunities", o.id, { value: cents(value) });
   },
 });
 
@@ -233,7 +233,7 @@ const markWon = defineAction({
   example: () => ({ opportunityId: "op_1" }),
   handler: ({ opportunityId, value }, { store, clock }) => {
     const o = openDeal(store, opportunityId, "mark it won");
-    return store.update<Opportunity>("opportunities", o.id, { status: "won", closedAt: clock.now().toISOString(), ...(value !== undefined ? { value } : {}) });
+    return store.update<Opportunity>("opportunities", o.id, { status: "won", closedAt: clock.now().toISOString(), ...(value !== undefined ? { value: cents(value) } : {}) });
   },
 });
 
@@ -241,7 +241,7 @@ const markLost = defineAction({
   id: "M04.A09",
   description: "Close an open deal as lost, with the reason (e.g. went with a competitor, no budget). It can be reopened later with M04.A10.",
   risk: "write",
-  input: z.strictObject({ opportunityId: OpportunityId, reason: z.string().min(1) }),
+  input: z.strictObject({ opportunityId: OpportunityId, reason: Name }),
   output: Opportunity,
   entities: { consumes: ["opportunity"] },
   example: () => ({ opportunityId: "op_1", reason: "Chose a competitor" }),
@@ -270,6 +270,12 @@ export default {
   actions: [createOpportunity, getOpportunity, searchOpportunities, updateValue, moveStage, assignOwner, setCloseDate, markWon, markLost, reopen],
   resolvers: {
     opportunity: (store, name) =>
-      candidates(store.find<Opportunity>("opportunities", (o) => o.status === "open"), name, (o) => o.name, (o) => `$${o.value}, ${store.get<Contact>("contacts", o.contactId)?.name ?? o.contactId}`),
+      candidates(
+        store.all<Opportunity>("opportunities"),
+        name,
+        (o) => o.name,
+        (o) => `$${o.value}, ${store.get<Contact>("contacts", o.contactId)?.name ?? o.contactId}`,
+        (o) => (o.status === "open" ? undefined : o.status),
+      ),
   },
 } satisfies ModuleExports;

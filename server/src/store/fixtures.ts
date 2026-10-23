@@ -13,6 +13,9 @@ import { Invoice } from "../modules/m28-invoices/schema.js";
 import { Payment, PaymentRequest } from "../modules/m29-payments/schema.js";
 import { User } from "../modules/m48-users/schema.js";
 import { Team } from "../modules/m49-teams/schema.js";
+import { Review, ReviewRequest } from "../modules/m45-reviews/schema.js";
+import { defaultHours, Listing } from "../modules/m46-business-listings/schema.js";
+import { Ticket } from "../modules/m47-support-tickets/schema.js";
 import { addDays, type Clock, localDate } from "./clock.js";
 import type { Store } from "./db.js";
 
@@ -20,7 +23,7 @@ import type { Store } from "./db.js";
 // so a test asks for exactly the records it needs ("an overdue task for an unavailable rep") and nothing
 // else. Every record is checked against its module's schema, so fixtures can't drift from the handlers.
 
-type Input<T> = Partial<Omit<T, "id">>;
+export type Input<T> = Partial<Omit<T, "id">>;
 
 export class Fixtures {
   constructor(
@@ -42,12 +45,13 @@ export class Fixtures {
     return `${this.day(days)}T${String(hour).padStart(2, "0")}:00:00.000Z`;
   }
 
-  private now(): string {
+  /** The clock's current time as an ISO timestamp. */
+  now(): string {
     return this.clock.now().toISOString();
   }
 
   /** A per-store counter, so default names and emails never collide. */
-  private seq(): number {
+  seq(): number {
     return Number(this.store.nextId("_fixture", "fx").slice(3));
   }
 
@@ -95,6 +99,7 @@ export class Fixtures {
       email: `${firstName}.${lastName ?? ""}${n}@example.com`.toLowerCase(),
       phone: null,
       company: null,
+      companyId: null,
       ownerId: null,
       tags: [],
       preferences: { email: true, sms: true, call: true, dnd: false },
@@ -298,6 +303,7 @@ export class Fixtures {
       contactId: contact?.id ?? null,
       leadId: null,
       hostId: o.hostId ?? this.user().id,
+      calendarId: null,
       attendees: contact ? [{ kind: "contact", id: contact.id, name: contact.name, noShow: false }] : [],
       startAt,
       endAt: new Date(Date.parse(startAt) + 30 * 60_000).toISOString(),
@@ -376,12 +382,30 @@ export class Fixtures {
     });
   }
 
+  reviewRequest(o: Input<ReviewRequest> = {}): ReviewRequest {
+    return this.make("review_requests", "rrq", ReviewRequest, { contactId: o.contactId ?? this.contact().id, status: "draft", subject: "Your feedback", body: "How did we do?", emailId: null, createdAt: this.now(), sentAt: null, cancelledAt: null, fulfilledAt: null, reviewId: null, ...o });
+  }
+
+  review(o: Input<Review> = {}): Review {
+    return this.make("reviews", "rv", Review, { contactId: o.contactId ?? this.contact().id, requestId: null, rating: 5, body: "Excellent service", responseDraft: null, publishedResponse: null, publishedAt: null, createdAt: this.now(), ...o });
+  }
+
+  listing(o: Input<Listing> = {}): Listing {
+    return this.make("listings", "bl", Listing, { name: `Listing ${this.seq()}`, directory: "google", address: "1 Test Road", phone: "+15550123456", categories: ["business"], hours: defaultHours(), timezone: "America/New_York", version: 1, publishedVersion: null, publishedAt: null, lastSyncAt: null, failureReason: null, createdAt: this.now(), updatedAt: this.now(), ...o });
+  }
+
+  ticket(o: Input<Ticket> = {}): Ticket {
+    const c = o.contactId ? this.store.get<Contact>("contacts", o.contactId) : o.contactId === null || o.requesterEmail ? undefined : this.contact();
+    return this.make("tickets", "tic", Ticket, { title: `Support issue ${this.seq()}`, body: "Please investigate", contactId: c?.id ?? null, requesterEmail: c?.email ?? null, ownerId: null, priority: "normal", status: "open", notes: [], replies: [], createdAt: this.now(), updatedAt: this.now(), resolvedAt: null, closedAt: null, firstResponseAt: null, firstResponseDueAt: null, history: [], ...o });
+  }
+
   /** Make calls to `action` fail with `code`. `match` narrows it to calls whose args contain those values. */
   fault(action: string, o: { code: string; message?: string; match?: Record<string, unknown>; times?: number }): void {
     this.store.addFault({ action, match: o.match ?? {}, code: o.code, message: o.message ?? `Simulated ${o.code.toLowerCase()} failure`, remaining: o.times ?? null });
   }
 
-  private make<T extends { id: string }>(entity: string, prefix: string, schema: { parse(v: unknown): T }, doc: Omit<T, "id">): T {
+  /** Validates `doc` against `schema` and inserts it. A module's own fixtures.ts builds on this. */
+  make<T extends { id: string }>(entity: string, prefix: string, schema: { parse(v: unknown): T }, doc: Omit<T, "id">): T {
     const full = schema.parse({ ...doc, id: this.store.nextId(entity, prefix) });
     return this.store.put(entity, full);
   }

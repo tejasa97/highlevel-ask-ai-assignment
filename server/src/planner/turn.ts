@@ -11,8 +11,10 @@ import { type PlanResult, type Planner, PlannerError, type Tier } from "./types.
 
 // The planning half of a turn, shared by the dev server and the CLI:
 //   retrieve a shortlist → prompt → plan, with at most one search_tools round (a second retrieval for what the
-//   planner says is missing, also run unasked before an unsupported reply) and at most one repair round (compile errors fed back), in either order
-//   → a compiled plan or a reply. At most three planner calls. The plan may only use actions the planner was shown.
+//   planner says is missing), at most one look round (read-only steps run now, their results fed back, so a
+//   value can be worked out from a record: "same time, on Monday") and at most one repair round (compile errors
+//   fed back), in any order → a compiled plan or a reply. At most four planner calls. The plan may only use
+//   actions the planner was shown.
 
 /** How long one planner call may take before the turn gives up on it. */
 export const PLANNER_TIMEOUT_MS = 120_000;
@@ -26,6 +28,8 @@ export interface TurnDeps {
   store?: Store;
   /** Per planner call; defaults to PLANNER_TIMEOUT_MS. */
   plannerTimeoutMs?: number;
+  /** Runs a read-only plan and gives back each step's output, for a look round. Without it, look isn't offered. */
+  look?: (plan: CompiledPlan) => Promise<{ id: string; output?: unknown; error?: string }[]>;
 }
 
 export interface TurnInput {
@@ -52,9 +56,19 @@ export type TurnEvent =
 
 export type TurnOutcome =
   | { kind: "plan"; plan: CompiledPlan; carry: Carry }
-  | { kind: "reply"; status: "clarify" | "unsupported" | "answer" | "failed"; text: string; options?: string[] };
+  | {
+      kind: "reply";
+      status: "clarify" | "unsupported" | "answer" | "failed";
+      text: string;
+      options?: string[];
+      /** Set when the planner couldn't be reached or didn't answer: the turn failed for a reason outside the app. */
+      infra?: InfraKind;
+    };
+
+export type InfraKind = Exclude<PlannerError["kind"], "bad_json">;
 
 export interface RetrievalTrace {
+  mode: Retrieval["mode"];
   label: string;
   query: string;
   clauses: string[];
@@ -76,7 +90,8 @@ export async function planTurn(input: TurnInput, deps: TurnDeps, emit: (e: TurnE
   } catch (err) {
     // A provider failure or a call that never returned ends the turn with a reply; anything else is a bug and surfaces.
     if (!(err instanceof PlannerError)) throw err;
-    return failed(err.kind === "timeout" ? `${err.message}. Nothing was changed; please try again.` : `The planner failed: ${err.message}`);
+    const text = err.kind === "timeout" ? `${err.message}. Nothing was changed; please try again.` : `The planner failed: ${err.message}`;
+    return failed(text, err.kind === "bad_json" ? undefined : err.kind);
   }
 }
 
@@ -111,6 +126,7 @@ async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: Tur
         noMatch: r.noMatch,
         mentions: linked,
         topScore: r.topScore,
+        mode: r.mode,
         ms: r.ms,
         embedMs,
         picks: r.picks.map((p) => {
@@ -122,7 +138,9 @@ async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: Tur
     });
     return asked;
   };
-  const prompt = () => userBlock({ clock, actions: offered, notAvailable, resolvable, mentions: named, message: input.message, context: input.context });
+  let looked: string | undefined;
+  const prompt = () =>
+    userBlock({ clock, actions: offered, notAvailable, resolvable, mentions: named, message: input.message, context: input.context, looked });
   const call = async (user: string, label: string) => {
     emit({ type: "planner.request", data: { label, tier: input.tier, system: SYSTEM, user, actions: offered.map((a) => a.id) } });
     const r = await withDeadline(deps.plannerTimeoutMs ?? PLANNER_TIMEOUT_MS, (signal) => planner.plan({ tier: input.tier, system: SYSTEM, user, schema, signal }));
@@ -135,6 +153,8 @@ async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: Tur
   let reply = await call(user, "plan");
   let searched = false;
   let repaired = false;
+  let lookPlan: CompiledPlan | undefined;
+  let lookSteps: Step[] = [];
   // Each reply is one of: search_tools (retrieve once more, re-plan), a plan (compile; repair once if invalid),
   // or a reply for the user (an unsupported one first gets the same one extra retrieval). The repair prompt may itself say "reply search_tools" or "reply unsupported".
   for (;;) {
@@ -160,6 +180,36 @@ async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: Tur
       continue;
     }
 
+    if (d.type === "look") {
+      // Reads only, run now; a write waits for the real plan (and its approval). A bad look is repaired like a plan.
+      const compiled = compile({ ...d, type: "plan" }, registry, new Set(offered.map((a) => a.id)));
+      const errors = !deps.look
+        ? ["look isn't available here; reply with a plan or a question"]
+        : looked !== undefined
+          ? ["you already looked; plan with the results in <looked>"]
+          : !compiled.ok
+            ? compiled.errors
+            : compiled.plan.steps.flatMap((s) => callsOf(s).filter((a) => a.risk !== "read").map((a) => `${s.id}: ${a.id} is a ${a.risk} action; a look may only read`));
+      if (errors.length || !compiled.ok) {
+        emit({ type: "compile.errors", data: { errors } });
+        if (repaired) return failed(`The plan was still invalid after one repair:\n${errors.join("\n")}`);
+        repaired = true;
+        reply = await call(repairBlock(user, reply.json, errors), "repair");
+        continue;
+      }
+      lookPlan = compiled.plan;
+      lookSteps = d.steps ?? [];
+      looked = JSON.stringify(await deps.look!(compiled.plan));
+      if (looked.length > LOOKED_MAX) looked = `${looked.slice(0, LOOKED_MAX)}…(cut)`;
+      user = prompt();
+      reply = await call(user, "plan after look");
+      continue;
+    }
+
+    // Answering from <looked> would put the planner's prose (and raw ids) where the summary of the reads belongs:
+    // the reads were the plan.
+    if (d.type === "answer" && lookPlan) return { kind: "plan", plan: lookPlan, carry: carryOf(lookPlan, registry) };
+
     if (d.type === "unsupported" && !searched) {
       // Before saying no, retrieve once on the planner's own account of what's missing (the reason, not the
       // alternatives, which are what it can already do): the first shortlist can miss an action the message
@@ -182,26 +232,54 @@ async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: Tur
       return { kind: "reply", status: d.type, text, options: d.options ?? undefined };
     }
 
-    const compiled = compile(d, registry, new Set(offered.map((a) => a.id)));
-    if (compiled.ok) return { kind: "plan", plan: compiled.plan, carry: carryOf(compiled.plan, registry) };
-    emit({ type: "compile.errors", data: { errors: compiled.errors } });
-    if (repaired) return failed(`The plan was still invalid after one repair:\n${compiled.errors.join("\n")}`);
+    const compiled = compile(withLookSteps(d, lookSteps), registry, new Set(offered.map((a) => a.id)));
+    // A plan that only finds records does nothing the user can see: run, it would end "done" with no reply.
+    const errors = !compiled.ok
+      ? compiled.errors
+      : compiled.plan.steps.some((s) => callsOf(s).length)
+        ? []
+        : ["the plan only finds records and calls no action; add the actions that do what was asked, or look to read what you need first"];
+    if (compiled.ok && !errors.length) return { kind: "plan", plan: compiled.plan, carry: carryOf(compiled.plan, registry) };
+    emit({ type: "compile.errors", data: { errors } });
+    if (repaired) return failed(`The plan was still invalid after one repair:\n${errors.join("\n")}`);
     repaired = true;
-    reply = await call(repairBlock(user, reply.json, compiled.errors), "repair");
+    reply = await call(repairBlock(user, reply.json, errors), "repair");
   }
 }
 
+type Step = NonNullable<SubmitPlan["steps"]>[number];
+
+/**
+ * A plan after a look round may write `$s1.items` for a step it only saw in <looked>. A look is read-only, so
+ * the read can simply run again as part of the plan: look steps the plan refers to, and doesn't define itself,
+ * are put in front of it (with the look steps they in turn refer to).
+ */
+export function withLookSteps(plan: SubmitPlan, looks: Step[]): SubmitPlan {
+  const defined = new Set((plan.steps ?? []).map((s) => s.id));
+  const wanted = new Set<string>();
+  const queue = [...(plan.steps ?? [])];
+  for (let s = queue.shift(); s; s = queue.shift())
+    for (const [, root] of JSON.stringify(s).matchAll(/\$([A-Za-z_]\w*)/g)) {
+      const look = looks.find((l) => l.id === root);
+      if (look && !defined.has(root!)) (defined.add(root!), wanted.add(root!), queue.push(look));
+    }
+  return wanted.size ? { ...plan, steps: [...looks.filter((l) => wanted.has(l.id)), ...(plan.steps ?? [])] } : plan;
+}
+
+/** Characters of look results shown to the planner. */
+const LOOKED_MAX = 6000;
+
+const callsOf = (s: CompiledPlan["steps"][number]) => (s.kind === "action" ? [s.call.action] : s.kind === "forEach" ? s.calls.map((c) => c.action) : []);
+
 /** What a follow-up turn inherits: the actions this plan used and the record types they return. */
 export function carryOf(plan: CompiledPlan, registry: Registry): Carry {
-  const prev = [
-    ...new Set(plan.steps.flatMap((s) => (s.kind === "action" ? [s.call.action.id] : s.kind === "forEach" ? s.calls.map((c) => c.action.id) : []))),
-  ];
+  const prev = [...new Set(plan.steps.flatMap((s) => callsOf(s).map((a) => a.id)))];
   const entities = [...new Set(prev.map((id) => registry.get(id)?.entities?.produces).filter((e): e is string => !!e))];
   return { prev, entities };
 }
 
 /** Runs `fn`, aborting its signal and rejecting if it hasn't settled after `ms`. */
-async function withDeadline<T>(ms: number, fn: (signal: AbortSignal) => Promise<T>): Promise<T> {
+export async function withDeadline<T>(ms: number, fn: (signal: AbortSignal) => Promise<T>): Promise<T> {
   const ctl = new AbortController();
   let timer: NodeJS.Timeout | undefined;
   const expired = new Promise<never>((_, reject) => {
@@ -217,4 +295,4 @@ async function withDeadline<T>(ms: number, fn: (signal: AbortSignal) => Promise<
   }
 }
 
-const failed = (text: string): TurnOutcome => ({ kind: "reply", status: "failed", text });
+const failed = (text: string, infra?: InfraKind): TurnOutcome => ({ kind: "reply", status: "failed", text, ...(infra ? { infra } : {}) });

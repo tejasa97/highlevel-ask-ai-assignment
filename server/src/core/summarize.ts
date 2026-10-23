@@ -21,7 +21,7 @@ export function summarize(plan: CompiledPlan, run: RunResult, registry: Registry
 
   for (const r of run.steps) {
     const step = byId.get(r.id)!;
-    const line = describe(step, r, registry) ?? (used.has(r.id) || r.status !== "done" ? null : found(step, r.output, nounOf(step, byId, registry)));
+    const line = describe(step, r, registry, used) ?? (used.has(r.id) || r.status !== "done" ? null : found(step, r.output, nounOf(step, byId, registry)));
     if (line) lines.push(line);
   }
 
@@ -29,6 +29,10 @@ export function summarize(plan: CompiledPlan, run: RunResult, registry: Registry
     const p = run.pending;
     const names = [...new Set(p.preview.map((x) => x.label).filter(Boolean))] as string[];
     const actions = [...new Set(p.preview.map((x) => x.name))].join(" + ");
+    if (p.blockedCount) {
+      lines.push(`Cannot proceed for ${p.blockedCount}: ${p.blocked!.map((b) => `${b.label} (${b.error.message})`).join("; ")}${p.blockedCount > p.blocked!.length ? "; …" : ""}.`);
+      lines.push(`Can proceed for ${p.count}: ${actions}${names.length ? ` (${list(names, p.count)})` : ""}. Proceed with only these?`);
+    }
     lines.push(
       `${p.changed ? "The records changed since you looked. " : ""}Waiting for your OK: ${actions}, ${p.reason}` +
         (names.length ? ` (${list(names, p.count)})` : "") +
@@ -42,7 +46,7 @@ export function summarize(plan: CompiledPlan, run: RunResult, registry: Registry
   return lines.join("\n");
 }
 
-function describe(step: CStep, r: StepResult, registry: Registry): string | null {
+function describe(step: CStep, r: StepResult, registry: Registry, used: Set<string>): string | null {
   if (r.status === "awaiting_confirmation" || r.status === "needs_clarification") return null;
   if (r.status === "skipped") return `Skipped ${what(step, registry)}: an earlier step didn't complete.`;
   if (r.status === "failed" && !r.items) return `Couldn't ${what(step, registry)}: ${r.error!.message}.`;
@@ -55,7 +59,7 @@ function describe(step: CStep, r: StepResult, registry: Registry): string | null
   }
   if (step.kind === "forEach" && r.items) {
     const writes = step.calls.filter((c) => c.action.risk !== "read");
-    if (writes.length === 0) return null;
+    if (writes.length === 0) return used.has(r.id) ? null : eachRead(r.items);
     const actions = writes.map((c) => c.action.name).join(" + ");
     const ok = r.items.filter((i) => i.status === "done");
     const bad = r.items.filter((i) => i.status === "failed");
@@ -67,6 +71,19 @@ function describe(step: CStep, r: StepResult, registry: Registry): string | null
     return out.join(" ");
   }
   return null;
+}
+
+/** A loop of reads nothing else consumed: what each item looked up is the answer. */
+function eachRead(items: NonNullable<StepResult["items"]>): string {
+  if (items.length === 0) return "Nothing matched, so there was nothing to look up.";
+  const lines = items.slice(0, NAMES_MAX).map((i) => {
+    const who = i.label ?? (ID.test(i.key) ? null : i.key);
+    const prefix = who ? `${who}: ` : "";
+    if (i.status === "failed") return `${prefix}couldn't look up (${i.error!.message}).`;
+    return `${prefix}${(i.results ?? []).map((x) => record(x)).filter(Boolean).join("; ") || "nothing found"}.`;
+  });
+  if (items.length > NAMES_MAX) lines.push(`…and ${items.length - NAMES_MAX} more.`);
+  return lines.join("\n");
 }
 
 /** What a read returned, for a step nothing else consumed. */
@@ -81,7 +98,8 @@ function found(step: CStep, output: unknown, noun: string): string | null {
     // Two records with the same name read as one; tell them apart by their first plain detail.
     const twice = new Set(names.filter((n, i) => names.indexOf(n) !== i));
     names.forEach((n, i) => {
-      if (twice.has(n)) names[i] = n.replace(/( \(|$)/, (m) => `, ${detail(items[i])}${m}`);
+      const d = detail(items[i]);
+      if (twice.has(n) && d) names[i] = n.replace(/( \(|$)/, (m) => `, ${d}${m}`);
     });
     return `Found ${total} ${plural(noun, total)}${criteria(step)}: ${list(names, total)}.`;
   }
@@ -94,7 +112,7 @@ function record(x: unknown, noun?: string): string {
   if (!x || typeof x !== "object") return String(x);
   const o = x as Record<string, unknown>;
   const fields = Object.entries(o)
-    .filter(([k, v]) => k !== "name" && k !== "title" && k !== "id" && !k.endsWith("Id") && !QUIET.has(k) && shown(v) && !(typeof v === "string" && ID.test(v)))
+    .filter(([k, v]) => k !== titleKey(o) && k !== "id" && !k.endsWith("Id") && !QUIET.has(k) && shown(v) && !(typeof v === "string" && ID.test(v)))
     .slice(0, FIELDS_MAX)
     .map(([k, v]) => `${words(k)} ${Array.isArray(v) ? v.join(", ") : String(v)}`);
   const title = titleOf(o);
@@ -134,9 +152,17 @@ function nounOf(step: CStep, byId: Map<string, CStep>, registry: Registry): stri
   return "result";
 }
 
-const titleOf = (x: unknown): string | undefined => {
+/** The field a record is called by: `name`, `title`, else a `…Name` field such as a conversation's `personName`. */
+const titleKey = (x: unknown): string | undefined => {
   const o = x && typeof x === "object" ? (x as Record<string, unknown>) : {};
-  return typeof o.name === "string" ? o.name : typeof o.title === "string" ? o.title : undefined;
+  const named = (k: string) => typeof o[k] === "string" && o[k] !== "";
+  if (named("name")) return "name";
+  if (named("title")) return "title";
+  return Object.keys(o).find((k) => k.endsWith("Name") && !QUIET.has(k) && named(k));
+};
+const titleOf = (x: unknown): string | undefined => {
+  const k = titleKey(x);
+  return k ? ((x as Record<string, string>)[k]) : undefined;
 };
 const detail = (x: unknown): string => {
   const o = x && typeof x === "object" ? (x as Record<string, unknown>) : {};

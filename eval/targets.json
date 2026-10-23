@@ -1,0 +1,14 @@
+{
+  "committed": "2026-10-23",
+  "note": "Targets from docs/PLAN.md, committed before the final benchmark run and not changed after it. The planner measured is the claude CLI (claude -p, Haiku 5.5): it is the only planner this build has, because there is no API provider and no key. Each call spawns a process, so the latency targets were written for a direct API call and are expected to be missed; they are reported as missed, not relaxed.",
+  "targets": [
+    { "name": "Direct: first reply p50", "group": "direct", "metric": "firstReplyP50Ms", "max": 1500 },
+    { "name": "Direct: first reply p95", "group": "direct", "metric": "firstReplyP95Ms", "max": 3000 },
+    { "name": "Complex: end-to-end p50", "group": "complex", "metric": "e2eP50Ms", "max": 6000 },
+    { "name": "Complex: end-to-end p95", "group": "complex", "metric": "e2eP95Ms", "max": 12000 },
+    { "name": "Action selection, direct", "group": "direct", "metric": "actionSelectionPct", "min": 95 },
+    { "name": "Action selection, complex", "group": "complex", "metric": "actionSelectionPct", "min": 85 },
+    { "name": "Task success, all", "group": "all", "metric": "taskSuccessPct", "min": 85 },
+    { "name": "Model calls per complex task, median", "group": "complex", "metric": "modelCallsP50", "max": 2 }
+  ]
+}
