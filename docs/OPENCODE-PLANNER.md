@@ -6,7 +6,7 @@ the OpenAI-compatible POC shim is optional and is not started by this adapter.
 The default planner selection is unchanged.
 
 This option is experimental. Transport and prompt-fidelity checks pass, but the
-selected free model is not a reliable planner yet: the live two-scenario app smoke
+default DeepSeek free model has not proved reliable yet: the live two-scenario app smoke
 test failed when it requested native tools, which the adapter blocked. A separate
 `ask -- "create a task"` check also failed on invalid structured-output arguments.
 Do not use the integration checks as a model-quality score.
@@ -24,8 +24,28 @@ PLANNER=opencode npm run eval:planner -- --runs 1 --only contact-create,task-for
 ```
 
 Set `OPENCODE_BIN=/absolute/path/to/opencode` if needed. Both planner tiers use
-**`opencode/deepseek-v4.1-flash-free`**. Other models and paid fallback are deliberately
-unsupported. Free-model availability and limits are controlled by OpenCode.
+**`opencode/deepseek-v4.1-flash-free`** by default. Select a different supported free
+model using `OPENCODE_MODEL` (with or without the `opencode/` prefix):
+
+```sh
+PLANNER=opencode OPENCODE_MODEL=glm-5.3-flash-free npm run eval:scenarios -- --only direct-campaign-pause --label glm-pause
+PLANNER=opencode npm run eval:planner -- --model beam-free --runs 1 --only contact-create
+npm run eval:opencode-free
+```
+
+The explicit allowlist is Beam, Big Pickle, DeepSeek V4.1 Flash, Flint 40B,
+GLM 5.3 Flash, MiMo V2.6 Flash, Nemotron 3 Ultra, Nemotron 3.5 Lightning,
+and Nemotron 3.5 Super VL (all free routes). Before inference, the native catalog
+must confirm tool support and zero input/output/cache prices. Unexpected usage
+model IDs or nonzero costs also fail. There is no alternate-model or paid fallback.
+Free-model availability and limits are controlled by OpenCode.
+
+`eval:opencode-free` runs the same three existing CRM scenarios sequentially per
+model, with a warm process and unchanged prompts/schema. It checkpoints full
+traces after each case and stops that model on a quota rejection. `--models` accepts
+comma-separated free route IDs; `--out` selects the output JSON. Its default output
+uses a timestamped filename under `eval/results/`. Three cases with one attempt
+are a pilot, not a universal model-strength ranking.
 Evals default to concurrency 1 for this adapter; `--concurrency` can override it.
 
 ## What happens per call
@@ -93,7 +113,7 @@ provider errors, process startup failures, explicit shutdown and CLI signal clea
 
 `test:opencode` requires the installed CLI but uses a deterministic local provider,
 so it makes no paid or live-model requests. It verifies the real OpenCode process,
-exact outgoing prompts/schema, usage, warm reuse, native-tool rejection and
+exact outgoing prompts/schema for DeepSeek and GLM, usage, warm reuse, native-tool rejection and
 upstream cancellation. The loopback provider is a diagnostic fixture, not the API
 compatibility shim, and does not rewrite requests.
 
@@ -152,3 +172,10 @@ npx tsx src/scripts/opencode-poc/diagnose-native.ts indirect-who-is-waiting
 
 This makes live free-model requests and writes bounded native stage events and
 provider captures under the ignored `eval/results/opencode-poc/timeout-diagnostic/`.
+
+### Other free models (2026-10-23)
+
+A fresh pilot tried all nine available free chat models on the campaign-pause
+control. All nine returned `Free usage exceeded, subscribe to Go`; two remaining
+cases per model were not started. No model-quality ranking or clean pass rate
+is available from this run. See [the results and rerun instructions](../eval/results/opencode-free-pilot-20261023.md).

@@ -1,12 +1,14 @@
 // Diagnostic provider recorder, downstream of OpenCode. It never changes the request body.
 import { createServer } from "node:http";
-import { OPENCODE_MODEL } from "../../planner/opencode-native.js";
+import { freeModel } from "../../planner/opencode-native.js";
 import { closeServer, listen, UPSTREAM, type Capture } from "./runtime.js";
 
 export async function nativeProvider(options: { live?: boolean; output?: object; tool?: string; delayMs?: number;
+  model?: string;
   httpStatus?: number;
   onDiagnostic?: (event: Record<string, unknown>) => void } = {}) {
   const captures: Capture[] = [];
+  const model = freeModel(options.model);
   const server = createServer(async (req, res) => {
     const controller = new AbortController();
     res.on("close", () => { if (!res.writableEnded) controller.abort(); });
@@ -19,7 +21,7 @@ export async function nativeProvider(options: { live?: boolean; output?: object;
       captures.push(capture);
       options.onDiagnostic?.({ stage: "provider.request", time: Date.now(), model: capture.body.model,
         promptChars: capture.body.messages?.reduce((n: number, m: any) => n + String(m.content).length, 0), toolCount: capture.body.tools?.length });
-      if (capture.path !== "/v1/chat/completions" || capture.body.model !== OPENCODE_MODEL) throw new Error("Only the selected free model is allowed");
+      if (capture.path !== "/v1/chat/completions" || capture.body.model !== model) throw new Error("Only the selected free model is allowed");
       if (options.live) {
         const headers = new Headers();
         for (const [name, value] of Object.entries(req.headers)) {
@@ -53,7 +55,7 @@ export async function nativeProvider(options: { live?: boolean; output?: object;
         if (controller.signal.aborted) { capture.aborted = true; return; }
         capture.status = 200;
         res.writeHead(200, { "content-type": "text/event-stream" });
-        const base = { id: "chatcmpl-native-test", object: "chat.completion.chunk", created: 1, model: OPENCODE_MODEL };
+        const base = { id: "chatcmpl-native-test", object: "chat.completion.chunk", created: 1, model };
         const tool = options.tool ?? "StructuredOutput";
         const args = JSON.stringify(options.output ?? { answer: "yes" });
         res.write(`data: ${JSON.stringify({ ...base, choices: [{ index: 0, delta: { tool_calls: [{ index: 0, id: "call_native_test", type: "function", function: { name: tool, arguments: args } }] }, finish_reason: null }] })}\n\n`);

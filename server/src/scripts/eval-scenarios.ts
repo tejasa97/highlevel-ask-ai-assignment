@@ -12,7 +12,7 @@ import { runScenario, type ScenarioRun } from "../eval/scenario.js";
 import { selectScenarios } from "../eval/selection.js";
 import { makePlanner } from "../planner/index.js";
 import { closePlannerOnSignals } from "../planner/lifecycle.js";
-import { OPENCODE_MODEL } from "../planner/opencode-native.js";
+import { freeModel } from "../planner/opencode-native.js";
 import { formatCost, sumUsd } from "../planner/usage.js";
 import { loadRegistry } from "../registry/registry.js";
 import { buildCards } from "../retrieval/cards.js";
@@ -108,7 +108,7 @@ const totalCleanCost = planner.name === "codex-cli" ? null : sumUsd(cleanCost);
 const summary = {
   label,
   planner: planner.name,
-  model: planner.name === "opencode" ? `opencode/${OPENCODE_MODEL}` : planner.name === "codex-cli" ? (tier === "fast" ? process.env.CODEX_FAST_MODEL ?? process.env.CODEX_MODEL ?? "gpt-6.1-sol" : process.env.CODEX_MODEL ?? "gpt-6.1-sol") : undefined,
+  model: planner.name === "opencode" ? `opencode/${freeModel(process.env.OPENCODE_MODEL)}` : planner.name === "codex-cli" ? (tier === "fast" ? process.env.CODEX_FAST_MODEL ?? process.env.CODEX_MODEL ?? "gpt-6.1-sol" : process.env.CODEX_MODEL ?? "gpt-6.1-sol") : undefined,
   scenarioDir,
   set: fingerprint(JSON.stringify(scenarios)),
   tier,

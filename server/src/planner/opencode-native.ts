@@ -7,13 +7,27 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { PlannerError, type PlanRequest, type Usage } from "./types.js";
 
-// Deliberately one known free route: no credentials, paid models, or fallback.
+// Explicit free chat routes, checked against OpenCode's catalog before inference.
+// No credentials, paid models, or fallback.
 export const OPENCODE_MODEL = "deepseek-v4.1-flash-free";
+export const OPENCODE_FREE_MODELS = [
+  "beam-free", "big-pickle", OPENCODE_MODEL, "flint-40b-free", "glm-5.3-flash-free",
+  "mimo-v2.6-flash-free", "nemotron-3-ultra-free", "nemotron-3.5-lightning-free", "nemotron-3.5-super-vl-free",
+] as const;
+
+export function freeModel(value = OPENCODE_MODEL): string {
+  const model = value.replace(/^opencode\//, "");
+  if (!(OPENCODE_FREE_MODELS as readonly string[]).includes(model)) {
+    throw new Error(`Unsupported free OpenCode model "${value}"; supported: ${OPENCODE_FREE_MODELS.join(", ")}`);
+  }
+  return model;
+}
 const MAX_BYTES = 4 * 1024 * 1024;
 type Json = Record<string, any>;
 
 export interface NativeOptions {
   executable?: string;
+  model?: string;
   /** Loopback provider fixture/recorder for integration tests; never an alternate paid provider. */
   providerBaseURL?: string;
   /** Opt-in stage tracing for local diagnostics; never includes prompt text or credentials. */
@@ -78,6 +92,7 @@ async function jsonResponse(response: Response): Promise<any> {
 
 /** Owns an isolated OpenCode process and uses only its native HTTP API. */
 export async function startNative(options: NativeOptions = {}) {
+  const model = freeModel(options.model);
   const began = performance.now();
   const trace = (stage: string, data: Record<string, unknown> = {}) => {
     try { options.onDiagnostic?.({ stage, ms: Math.round(performance.now() - began), ...data }); } catch { /* diagnostics cannot affect requests */ }
@@ -93,7 +108,7 @@ export async function startNative(options: NativeOptions = {}) {
   const password = randomBytes(24).toString("hex");
   const authorization = `Basic ${Buffer.from(`opencode:${password}`).toString("base64")}`;
   const config = {
-    enabled_providers: ["opencode"], model: `opencode/${OPENCODE_MODEL}`, default_agent: "build",
+    enabled_providers: ["opencode"], model: `opencode/${model}`, default_agent: "build",
     ...(options.providerBaseURL ? { provider: { opencode: { options: { baseURL: options.providerBaseURL } } } } : {}),
     plugin: [pathToFileURL(pluginPath).href], compaction: { auto: false, prune: false },
     // Keep the free endpoint's native framing, but never grant ordinary tool permissions.
@@ -156,11 +171,20 @@ export async function startNative(options: NativeOptions = {}) {
     if (!base) throw failure("native server did not start within 30 seconds");
     const health = await api("/global/health", AbortSignal.timeout(5000));
     if (health?.healthy !== true || typeof health.version !== "string") throw failure("invalid native server health response");
+    const providers = await api("/provider", AbortSignal.timeout(15000));
+    const entry = providers?.all?.find((p: Json) => p.id === "opencode")?.models?.[model];
+    if (!entry || entry.status === "deprecated" || entry.capabilities?.toolcall !== true) {
+      throw failure(`model ${model} is unavailable or lacks tool calling in this OpenCode catalog`);
+    }
+    if (entry.cost?.input !== 0 || entry.cost?.output !== 0 || entry.cost?.cache?.read !== 0 || entry.cost?.cache?.write !== 0) {
+      throw failure(`model ${model} is not currently zero-priced; inference was not started`);
+    }
     trace("native.ready", { version: health.version });
   } catch (error) { await close(); throw error; }
 
   return {
     close,
+    model,
     get closed() { return closed; },
     async plan(req: PlanRequest, signal: AbortSignal) {
       signal.throwIfAborted();
@@ -227,7 +251,7 @@ export async function startNative(options: NativeOptions = {}) {
           if (!events.signal.aborted) throw failure("native event stream disconnected during request");
         })().catch(error => { if (!events.signal.aborted) { rejectEvents(error); void abort(); } });
         const result = await Promise.race([api(`/session/${id}/message`, signal, {
-          model: { providerID: "opencode", modelID: OPENCODE_MODEL }, agent: "build", system: req.system,
+          model: { providerID: "opencode", modelID: model }, agent: "build", system: req.system,
           parts: [{ type: "text", text: req.user }], format: { type: "json_schema", schema: req.schema, retryCount: 0 },
         }), eventFailure]);
         signal.throwIfAborted();
@@ -251,7 +275,7 @@ export async function startNative(options: NativeOptions = {}) {
         const messages = await Promise.race([Promise.all([...assistantIDs].map(messageID =>
           api(`/session/${id}/message/${encodeURIComponent(messageID)}`, signal))), eventFailure]);
         for (const message of messages) for (const part of message.parts ?? []) checkPart(part);
-        const usage = nativeUsage(messages);
+        const usage = nativeUsage(messages, model);
         if (result?.info?.structured === undefined) throw failure("no native StructuredOutput result", "bad_json");
         return { json: result.info.structured as unknown, usage };
       } catch (error) { await abort(); throw error; }
@@ -278,7 +302,7 @@ function nativeError(error: Json): PlannerError {
     /StructuredOutput|JSON|schema/i.test(error?.name ?? "") ? "bad_json" : "provider");
 }
 
-function nativeUsage(messages: Json[]): Usage {
+function nativeUsage(messages: Json[], model: string): Usage {
   const usage: Usage = { input: 0, cachedRead: 0, cacheWrite: 0, output: 0, thinking: 0, billing: "none", costUsd: 0 };
   const replies = messages.filter(m => m.info?.role === "assistant");
   if (!replies.length) throw failure("native response has no assistant usage");
@@ -287,7 +311,7 @@ function nativeUsage(messages: Json[]): Usage {
     return n;
   };
   for (const { info } of replies) {
-    if (info.modelID !== OPENCODE_MODEL || info.providerID !== "opencode") throw failure("unexpected provider/model; no paid fallback is allowed");
+    if (info.modelID !== model || info.providerID !== "opencode") throw failure("unexpected provider/model; no paid fallback is allowed");
     if (info.cost !== 0) throw failure("free model did not report zero cost");
     const t = info.tokens;
     const read = count(t?.cache?.read), write = count(t?.cache?.write);

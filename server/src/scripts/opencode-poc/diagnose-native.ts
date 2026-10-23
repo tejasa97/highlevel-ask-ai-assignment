@@ -26,8 +26,8 @@ const trace = (event: Record<string, unknown>) => {
 const registry = await loadRegistry();
 const cards = buildCards(registry);
 const retriever = new Retriever(cards, {}, await loadDense(cards, () => {}));
-const provider = await nativeProvider({ live: true, onDiagnostic: trace });
-const planner = new OpenCodePlanner({ executable: process.env.OPENCODE_BIN, providerBaseURL: provider.baseURL, onDiagnostic: trace });
+const provider = await nativeProvider({ live: true, model: process.env.OPENCODE_MODEL, onDiagnostic: trace });
+const planner = new OpenCodePlanner({ executable: process.env.OPENCODE_BIN, model: process.env.OPENCODE_MODEL, providerBaseURL: provider.baseURL, onDiagnostic: trace });
 try {
   const result = await runScenario(scenario, { registry, retriever, planner, tier: "strong" });
   await writeFile(resolve(out, "result.json"), JSON.stringify(result, null, 2));

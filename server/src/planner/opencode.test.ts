@@ -7,6 +7,7 @@ import { spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { makePlanner } from "./index.js";
 import { OpenCodePlanner } from "./opencode.js";
+import { OPENCODE_FREE_MODELS } from "./opencode-native.js";
 import { PlannerError, type PlanRequest } from "./types.js";
 
 let dir: string, executable: string;
@@ -28,6 +29,11 @@ const server=createServer(async(req,res)=>{
  let body='';for await(const part of req)body+=part;const parsed=body?JSON.parse(body):undefined;
  const json=(value,status=200)=>{res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(value));};
  if(req.url==='/global/health')return json({healthy:true,version:'test'});
+ if(req.url==='/provider'){
+  const model=config.model.split('/')[1];
+  const paid=(()=>{try{return readFileSync(new URL('catalog-mode',import.meta.url),'utf8')==='paid';}catch{return false;}})();
+  return json({all:[{id:'opencode',models:{[model]:{status:'active',capabilities:{toolcall:true},cost:{input:paid?1:0,output:0,cache:{read:0,write:0}}}}}]});
+ }
  if(req.url==='/session'&&req.method==='POST'){const id='ses_'+(++counter);sessions.set(id,{});return json({id});}
  if(req.url==='/event'){res.writeHead(200,{'content-type':'text/event-stream'});res.write(': connected\\n\\n');streams.add(res);res.on('close',()=>streams.delete(res));return;}
  const id=req.url.split('/')[2],s=sessions.get(id);
@@ -41,7 +47,7 @@ const server=createServer(async(req,res)=>{
   if(mode==='hang')return;
   if(mode==='rate')return json({error:{message:'rate limit reached'}},429);
   if(mode==='disconnect'){for(const stream of streams)stream.end();return;}
-  const info={role:'assistant',providerID:'opencode',modelID:'deepseek-v4.1-flash-free',cost:0,tokens:{input:100,output:20,reasoning:5,cache:{read:30,write:4}},structured:{answer:parsed.system},id:'msg_'+id};
+  const info={role:'assistant',providerID:'opencode',modelID:config.model.split('/')[1],cost:0,tokens:{input:100,output:20,reasoning:5,cache:{read:30,write:4}},structured:{answer:parsed.system},id:'msg_'+id};
   if(mode==='bad_usage')info.tokens.input=-1;
   if(mode==='paid')info.cost=0.1;
   if(mode==='wrong_model')info.modelID='paid-model';
@@ -85,6 +91,30 @@ describe("OpenCodePlanner native adapter", () => {
     const p = makePlanner("opencode");
     assert.equal(p.name, "opencode");
     await p.close?.();
+  });
+
+  it("selects each allowlisted free model without a paid fallback", async () => {
+    for (const model of OPENCODE_FREE_MODELS) {
+      const p = new OpenCodePlanner({ executable, model: `opencode/${model}` });
+      try {
+        const reply = await p.plan(req());
+        assert.equal(reply.model, `opencode/${model}`);
+        assert.equal(reply.usage.costUsd, 0);
+        const s = await state();
+        assert.equal(s.requests[0].body.model.modelID, model);
+      } finally { await p.close(); }
+    }
+    assert.throws(() => new OpenCodePlanner({ model: "gpt-6-astra" }), /Unsupported free/);
+  });
+
+  it("refuses inference if the catalog no longer prices the model at zero", async () => {
+    const mode = join(dir, "catalog-mode");
+    await writeFile(mode, "paid");
+    const p = new OpenCodePlanner({ executable, model: "glm-5.3-flash-free" });
+    try {
+      await assert.rejects(p.plan(req()), /not currently zero-priced/);
+      assert.equal((await state()).requests.length, 0);
+    } finally { await p.close(); await rm(mode, { force: true }); }
   });
 
   it("preserves prompt/schema, isolates credentials, reuses a server and cleans separate sessions", async () => {

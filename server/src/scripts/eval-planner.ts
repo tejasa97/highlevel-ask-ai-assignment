@@ -13,7 +13,7 @@ import { ORACLE } from "../../../eval/scenarios/planner.oracle.js";
 import { execute, type RunResult } from "../core/execute.js";
 import { makePlanner } from "../planner/index.js";
 import { closePlannerOnSignals } from "../planner/lifecycle.js";
-import { OPENCODE_MODEL } from "../planner/opencode-native.js";
+import { freeModel } from "../planner/opencode-native.js";
 import { formatCost, sumUsd } from "../planner/usage.js";
 import type { SubmitPlan } from "../planner/submit-plan.js";
 import { planTurn, type TurnOutcome } from "../planner/turn.js";
@@ -35,9 +35,7 @@ const value = (name: string) => {
 const model = value("model");
 if (model) {
   const kind = process.env.PLANNER ?? (process.env.QWEN_API_KEY ? "qwen" : "claude-cli");
-  if (kind === "opencode" && model !== OPENCODE_MODEL && model !== `opencode/${OPENCODE_MODEL}`) {
-    throw new Error(`PLANNER=opencode is limited to the free model ${OPENCODE_MODEL}`);
-  }
+  if (kind === "opencode") process.env.OPENCODE_MODEL = freeModel(model);
   const prefix = kind === "codex-cli" ? "CODEX" : kind === "claude-cli" ? "CLAUDE" : "QWEN";
   if (kind !== "opencode") process.env[`${prefix}_MODEL`] = process.env[`${prefix}_FAST_MODEL`] = model;
 }

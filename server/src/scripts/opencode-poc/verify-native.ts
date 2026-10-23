@@ -6,15 +6,16 @@ import { PlannerError } from "../../planner/types.js";
 import { fixture } from "./fixture.js";
 import { nativeProvider } from "./native-provider.js";
 
-test("native OpenCode planner preserves the real prompt/schema and reports helper usage", async () => {
+for (const model of ["deepseek-v4.1-flash-free", "glm-5.3-flash-free"]) test(`native OpenCode ${model} preserves the real prompt/schema and reports helper usage`, async () => {
   const request = await fixture();
   const output = { type: "clarify", steps: null, question: "What should the task be called?", options: null, reason: null, alternatives: null, query: null, text: null };
-  const provider = await nativeProvider({ output });
-  const planner = new OpenCodePlanner({ providerBaseURL: provider.baseURL, executable: process.env.OPENCODE_BIN });
+  const provider = await nativeProvider({ output, model });
+  const planner = new OpenCodePlanner({ providerBaseURL: provider.baseURL, executable: process.env.OPENCODE_BIN, model });
   try {
     for (let i = 0; i < 2; i++) {
       const reply = await planner.plan({ tier: "fast", system: request.messages[0]!.content, user: request.messages[1]!.content, schema: request.response_format!.json_schema.schema });
       assert.deepEqual(reply.json, output);
+      assert.equal(reply.model, `opencode/${model}`);
       assert.deepEqual(reply.usage, { input: 123, cachedRead: 10, cacheWrite: 0, output: 40, thinking: 5, billing: "none", costUsd: 0 });
       const capture = provider.captures[i]!;
       assert.deepEqual(capture.body.messages, request.messages);

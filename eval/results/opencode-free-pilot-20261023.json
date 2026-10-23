@@ -1,0 +1,1428 @@
+{
+  "started": "2026-10-23T10:00:29.026Z",
+  "finished": "2026-10-23T10:01:24.051Z",
+  "git": {
+    "sha": "b3407d5",
+    "dirty": true
+  },
+  "set": "1bb8a67095d9",
+  "scenarioIds": [
+    "direct-campaign-pause",
+    "ambiguous-two-sarahs",
+    "multi-email-and-task"
+  ],
+  "models": [
+    "beam-free",
+    "big-pickle",
+    "deepseek-v4.1-flash-free",
+    "flint-40b-free",
+    "glm-5.3-flash-free",
+    "mimo-v2.6-flash-free",
+    "nemotron-3-ultra-free",
+    "nemotron-3.5-lightning-free",
+    "nemotron-3.5-super-vl-free"
+  ],
+  "cliVersion": "1.19.3",
+  "repeat": 1,
+  "tier": "strong",
+  "timeoutMs": 120000,
+  "method": "Sequential, same existing prompts/schema/guards and seeded scenarios; one warm isolated CLI per model. Stop that model on quota. No paid fallback. A successful attempt requires pass=true AND no infra. Three cases are exploratory, not a universal strength benchmark.",
+  "catalogSource": "https://dev.opencode.ai/v2/docs/console/models/",
+  "results": [
+    {
+      "model": "beam-free",
+      "started": "2026-10-23T10:00:29.091Z",
+      "finished": "2026-10-23T10:00:37.352Z",
+      "runs": [
+        {
+          "id": "direct-campaign-pause",
+          "category": "direct",
+          "pass": false,
+          "infra": "rate_limited",
+          "failures": [
+            {
+              "kind": "status",
+              "detail": "failed, wanted done"
+            },
+            {
+              "kind": "action-missing",
+              "detail": "M15.A08 not planned (was offered; planned: nothing)"
+            },
+            {
+              "kind": "state",
+              "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+            }
+          ],
+          "turns": [
+            {
+              "user": "Pause the fall webinar campaign",
+              "status": "failed",
+              "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+              "offered": [
+                "M15.A08",
+                "M15.A09",
+                "M30.A07",
+                "M15.A07",
+                "M16.A09",
+                "M15.A01",
+                "M30.A08",
+                "M42.A05",
+                "M15.A05",
+                "M30.A06",
+                "M30.A09",
+                "M15.A03",
+                "M41.A07",
+                "M15.A02",
+                "M15.A10"
+              ],
+              "planned": [],
+              "calls": [],
+              "plannerRounds": 0,
+              "compileErrors": [],
+              "errors": [],
+              "approvals": 0,
+              "firstReplyMs": 7855,
+              "ms": 7855,
+              "infra": "rate_limited"
+            }
+          ],
+          "metrics": {
+            "ms": 7855,
+            "firstReplyMs": 7855,
+            "plannerMs": 0,
+            "plannerRounds": 0,
+            "calls": 0,
+            "usage": {
+              "input": 0,
+              "cachedRead": 0,
+              "cacheWrite": 0,
+              "output": 0,
+              "thinking": 0,
+              "costUsd": 0,
+              "billing": "none"
+            }
+          },
+          "models": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "native.request",
+          "ms": 914,
+          "path": "/global/health",
+          "method": "GET"
+        },
+        {
+          "stage": "native.headers",
+          "ms": 926,
+          "path": "/global/health",
+          "status": 200
+        },
+        {
+          "stage": "native.body",
+          "ms": 930,
+          "path": "/global/health"
+        },
+        {
+          "stage": "native.ready",
+          "ms": 4175,
+          "version": "1.19.3"
+        },
+        {
+          "stage": "events.connect",
+          "ms": 4202,
+          "sessionID": "ses_e97cb809cffeBxhYV6EN6oiIdH"
+        },
+        {
+          "stage": "events.connected",
+          "ms": 4211,
+          "sessionID": "ses_e97cb809cffeBxhYV6EN6oiIdH"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4251,
+          "type": "session.updated",
+          "sessionID": "ses_e97cb809cffeBxhYV6EN6oiIdH",
+          "messageID": "ses_e97cb809cffeBxhYV6EN6oiIdH"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4252,
+          "type": "message.updated",
+          "sessionID": "ses_e97cb809cffeBxhYV6EN6oiIdH",
+          "messageID": "msg_168347f8b001WGv1eEAyuxaHTS",
+          "role": "user"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4252,
+          "type": "message.part.updated",
+          "sessionID": "ses_e97cb809cffeBxhYV6EN6oiIdH",
+          "messageID": "msg_168347f8b001WGv1eEAyuxaHTS",
+          "partType": "text"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4288,
+          "type": "session.status",
+          "sessionID": "ses_e97cb809cffeBxhYV6EN6oiIdH",
+          "sessionStatus": "busy"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4288,
+          "type": "session.diff",
+          "sessionID": "ses_e97cb809cffeBxhYV6EN6oiIdH"
+        },
+        {
+          "stage": "native.event",
+          "ms": 7807,
+          "type": "session.status",
+          "sessionID": "ses_e97cb809cffeBxhYV6EN6oiIdH",
+          "sessionStatus": "retry",
+          "retryMessage": "Free usage exceeded, subscribe to Go"
+        }
+      ]
+    },
+    {
+      "model": "big-pickle",
+      "started": "2026-10-23T10:00:37.352Z",
+      "finished": "2026-10-23T10:00:42.720Z",
+      "runs": [
+        {
+          "id": "direct-campaign-pause",
+          "category": "direct",
+          "pass": false,
+          "infra": "rate_limited",
+          "failures": [
+            {
+              "kind": "status",
+              "detail": "failed, wanted done"
+            },
+            {
+              "kind": "action-missing",
+              "detail": "M15.A08 not planned (was offered; planned: nothing)"
+            },
+            {
+              "kind": "state",
+              "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+            }
+          ],
+          "turns": [
+            {
+              "user": "Pause the fall webinar campaign",
+              "status": "failed",
+              "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+              "offered": [
+                "M15.A08",
+                "M15.A09",
+                "M30.A07",
+                "M15.A07",
+                "M16.A09",
+                "M15.A01",
+                "M30.A08",
+                "M42.A05",
+                "M15.A05",
+                "M30.A06",
+                "M30.A09",
+                "M15.A03",
+                "M41.A07",
+                "M15.A02",
+                "M15.A10"
+              ],
+              "planned": [],
+              "calls": [],
+              "plannerRounds": 0,
+              "compileErrors": [],
+              "errors": [],
+              "approvals": 0,
+              "firstReplyMs": 5115,
+              "ms": 5115,
+              "infra": "rate_limited"
+            }
+          ],
+          "metrics": {
+            "ms": 5115,
+            "firstReplyMs": 5115,
+            "plannerMs": 0,
+            "plannerRounds": 0,
+            "calls": 0,
+            "usage": {
+              "input": 0,
+              "cachedRead": 0,
+              "cacheWrite": 0,
+              "output": 0,
+              "thinking": 0,
+              "costUsd": 0,
+              "billing": "none"
+            }
+          },
+          "models": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "native.request",
+          "ms": 814,
+          "path": "/global/health",
+          "method": "GET"
+        },
+        {
+          "stage": "native.headers",
+          "ms": 819,
+          "path": "/global/health",
+          "status": 200
+        },
+        {
+          "stage": "native.body",
+          "ms": 819,
+          "path": "/global/health"
+        },
+        {
+          "stage": "native.ready",
+          "ms": 3250,
+          "version": "1.19.3"
+        },
+        {
+          "stage": "events.connect",
+          "ms": 3261,
+          "sessionID": "ses_e97cb6425ffeHCjVLZlwnt6sq6"
+        },
+        {
+          "stage": "events.connected",
+          "ms": 3266,
+          "sessionID": "ses_e97cb6425ffeHCjVLZlwnt6sq6"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3309,
+          "type": "session.updated",
+          "sessionID": "ses_e97cb6425ffeHCjVLZlwnt6sq6",
+          "messageID": "ses_e97cb6425ffeHCjVLZlwnt6sq6"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3309,
+          "type": "message.updated",
+          "sessionID": "ses_e97cb6425ffeHCjVLZlwnt6sq6",
+          "messageID": "msg_168349bef001teIiYjl43bSSiM",
+          "role": "user"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3309,
+          "type": "message.part.updated",
+          "sessionID": "ses_e97cb6425ffeHCjVLZlwnt6sq6",
+          "messageID": "msg_168349bef001teIiYjl43bSSiM",
+          "partType": "text"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3349,
+          "type": "session.status",
+          "sessionID": "ses_e97cb6425ffeHCjVLZlwnt6sq6",
+          "sessionStatus": "busy"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3349,
+          "type": "session.diff",
+          "sessionID": "ses_e97cb6425ffeHCjVLZlwnt6sq6"
+        },
+        {
+          "stage": "native.event",
+          "ms": 5040,
+          "type": "session.status",
+          "sessionID": "ses_e97cb6425ffeHCjVLZlwnt6sq6",
+          "sessionStatus": "retry",
+          "retryMessage": "Free usage exceeded, subscribe to Go"
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4.1-flash-free",
+      "started": "2026-10-23T10:00:42.720Z",
+      "finished": "2026-10-23T10:00:47.938Z",
+      "runs": [
+        {
+          "id": "direct-campaign-pause",
+          "category": "direct",
+          "pass": false,
+          "infra": "rate_limited",
+          "failures": [
+            {
+              "kind": "status",
+              "detail": "failed, wanted done"
+            },
+            {
+              "kind": "action-missing",
+              "detail": "M15.A08 not planned (was offered; planned: nothing)"
+            },
+            {
+              "kind": "state",
+              "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+            }
+          ],
+          "turns": [
+            {
+              "user": "Pause the fall webinar campaign",
+              "status": "failed",
+              "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+              "offered": [
+                "M15.A08",
+                "M15.A09",
+                "M30.A07",
+                "M15.A07",
+                "M16.A09",
+                "M15.A01",
+                "M30.A08",
+                "M42.A05",
+                "M15.A05",
+                "M30.A06",
+                "M30.A09",
+                "M15.A03",
+                "M41.A07",
+                "M15.A02",
+                "M15.A10"
+              ],
+              "planned": [],
+              "calls": [],
+              "plannerRounds": 0,
+              "compileErrors": [],
+              "errors": [],
+              "approvals": 0,
+              "firstReplyMs": 4956,
+              "ms": 4956,
+              "infra": "rate_limited"
+            }
+          ],
+          "metrics": {
+            "ms": 4956,
+            "firstReplyMs": 4956,
+            "plannerMs": 0,
+            "plannerRounds": 0,
+            "calls": 0,
+            "usage": {
+              "input": 0,
+              "cachedRead": 0,
+              "cacheWrite": 0,
+              "output": 0,
+              "thinking": 0,
+              "costUsd": 0,
+              "billing": "none"
+            }
+          },
+          "models": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "native.request",
+          "ms": 818,
+          "path": "/global/health",
+          "method": "GET"
+        },
+        {
+          "stage": "native.headers",
+          "ms": 825,
+          "path": "/global/health",
+          "status": 200
+        },
+        {
+          "stage": "native.body",
+          "ms": 825,
+          "path": "/global/health"
+        },
+        {
+          "stage": "native.ready",
+          "ms": 3221,
+          "version": "1.19.3"
+        },
+        {
+          "stage": "events.connect",
+          "ms": 3231,
+          "sessionID": "ses_e97cb4f55ffehrXtR1eEo6BZE4"
+        },
+        {
+          "stage": "events.connected",
+          "ms": 3235,
+          "sessionID": "ses_e97cb4f55ffehrXtR1eEo6BZE4"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3283,
+          "type": "session.updated",
+          "sessionID": "ses_e97cb4f55ffehrXtR1eEo6BZE4",
+          "messageID": "ses_e97cb4f55ffehrXtR1eEo6BZE4"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3283,
+          "type": "message.updated",
+          "sessionID": "ses_e97cb4f55ffehrXtR1eEo6BZE4",
+          "messageID": "msg_16834b0d70014mHYBfYdAgUyQy",
+          "role": "user"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3283,
+          "type": "message.part.updated",
+          "sessionID": "ses_e97cb4f55ffehrXtR1eEo6BZE4",
+          "messageID": "msg_16834b0d70014mHYBfYdAgUyQy",
+          "partType": "text"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3314,
+          "type": "session.status",
+          "sessionID": "ses_e97cb4f55ffehrXtR1eEo6BZE4",
+          "sessionStatus": "busy"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3314,
+          "type": "session.diff",
+          "sessionID": "ses_e97cb4f55ffehrXtR1eEo6BZE4"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4891,
+          "type": "session.status",
+          "sessionID": "ses_e97cb4f55ffehrXtR1eEo6BZE4",
+          "sessionStatus": "retry",
+          "retryMessage": "Free usage exceeded, subscribe to Go"
+        }
+      ]
+    },
+    {
+      "model": "flint-40b-free",
+      "started": "2026-10-23T10:00:47.939Z",
+      "finished": "2026-10-23T10:00:53.340Z",
+      "runs": [
+        {
+          "id": "direct-campaign-pause",
+          "category": "direct",
+          "pass": false,
+          "infra": "rate_limited",
+          "failures": [
+            {
+              "kind": "status",
+              "detail": "failed, wanted done"
+            },
+            {
+              "kind": "action-missing",
+              "detail": "M15.A08 not planned (was offered; planned: nothing)"
+            },
+            {
+              "kind": "state",
+              "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+            }
+          ],
+          "turns": [
+            {
+              "user": "Pause the fall webinar campaign",
+              "status": "failed",
+              "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+              "offered": [
+                "M15.A08",
+                "M15.A09",
+                "M30.A07",
+                "M15.A07",
+                "M16.A09",
+                "M15.A01",
+                "M30.A08",
+                "M42.A05",
+                "M15.A05",
+                "M30.A06",
+                "M30.A09",
+                "M15.A03",
+                "M41.A07",
+                "M15.A02",
+                "M15.A10"
+              ],
+              "planned": [],
+              "calls": [],
+              "plannerRounds": 0,
+              "compileErrors": [],
+              "errors": [],
+              "approvals": 0,
+              "firstReplyMs": 5000,
+              "ms": 5000,
+              "infra": "rate_limited"
+            }
+          ],
+          "metrics": {
+            "ms": 5000,
+            "firstReplyMs": 5000,
+            "plannerMs": 0,
+            "plannerRounds": 0,
+            "calls": 0,
+            "usage": {
+              "input": 0,
+              "cachedRead": 0,
+              "cacheWrite": 0,
+              "output": 0,
+              "thinking": 0,
+              "costUsd": 0,
+              "billing": "none"
+            }
+          },
+          "models": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "native.request",
+          "ms": 816,
+          "path": "/global/health",
+          "method": "GET"
+        },
+        {
+          "stage": "native.headers",
+          "ms": 821,
+          "path": "/global/health",
+          "status": 200
+        },
+        {
+          "stage": "native.body",
+          "ms": 821,
+          "path": "/global/health"
+        },
+        {
+          "stage": "native.ready",
+          "ms": 3219,
+          "version": "1.19.3"
+        },
+        {
+          "stage": "events.connect",
+          "ms": 3230,
+          "sessionID": "ses_e97cb3aefffeKLfdB067gVcxMx"
+        },
+        {
+          "stage": "events.connected",
+          "ms": 3234,
+          "sessionID": "ses_e97cb3aefffeKLfdB067gVcxMx"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3287,
+          "type": "session.updated",
+          "sessionID": "ses_e97cb3aefffeKLfdB067gVcxMx",
+          "messageID": "ses_e97cb3aefffeKLfdB067gVcxMx"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3287,
+          "type": "message.updated",
+          "sessionID": "ses_e97cb3aefffeKLfdB067gVcxMx",
+          "messageID": "msg_16834c543001c7B0u2NhUIv36c",
+          "role": "user"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3287,
+          "type": "message.part.updated",
+          "sessionID": "ses_e97cb3aefffeKLfdB067gVcxMx",
+          "messageID": "msg_16834c543001c7B0u2NhUIv36c",
+          "partType": "text"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3319,
+          "type": "session.status",
+          "sessionID": "ses_e97cb3aefffeKLfdB067gVcxMx",
+          "sessionStatus": "busy"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3319,
+          "type": "session.diff",
+          "sessionID": "ses_e97cb3aefffeKLfdB067gVcxMx"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4930,
+          "type": "session.status",
+          "sessionID": "ses_e97cb3aefffeKLfdB067gVcxMx",
+          "sessionStatus": "retry",
+          "retryMessage": "Free usage exceeded, subscribe to Go"
+        }
+      ]
+    },
+    {
+      "model": "glm-5.3-flash-free",
+      "started": "2026-10-23T10:00:53.340Z",
+      "finished": "2026-10-23T10:00:58.049Z",
+      "runs": [
+        {
+          "id": "direct-campaign-pause",
+          "category": "direct",
+          "pass": false,
+          "infra": "rate_limited",
+          "failures": [
+            {
+              "kind": "status",
+              "detail": "failed, wanted done"
+            },
+            {
+              "kind": "action-missing",
+              "detail": "M15.A08 not planned (was offered; planned: nothing)"
+            },
+            {
+              "kind": "state",
+              "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+            }
+          ],
+          "turns": [
+            {
+              "user": "Pause the fall webinar campaign",
+              "status": "failed",
+              "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+              "offered": [
+                "M15.A08",
+                "M15.A09",
+                "M30.A07",
+                "M15.A07",
+                "M16.A09",
+                "M15.A01",
+                "M30.A08",
+                "M42.A05",
+                "M15.A05",
+                "M30.A06",
+                "M30.A09",
+                "M15.A03",
+                "M41.A07",
+                "M15.A02",
+                "M15.A10"
+              ],
+              "planned": [],
+              "calls": [],
+              "plannerRounds": 0,
+              "compileErrors": [],
+              "errors": [],
+              "approvals": 0,
+              "firstReplyMs": 4497,
+              "ms": 4497,
+              "infra": "rate_limited"
+            }
+          ],
+          "metrics": {
+            "ms": 4497,
+            "firstReplyMs": 4497,
+            "plannerMs": 0,
+            "plannerRounds": 0,
+            "calls": 0,
+            "usage": {
+              "input": 0,
+              "cachedRead": 0,
+              "cacheWrite": 0,
+              "output": 0,
+              "thinking": 0,
+              "costUsd": 0,
+              "billing": "none"
+            }
+          },
+          "models": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "native.request",
+          "ms": 714,
+          "path": "/global/health",
+          "method": "GET"
+        },
+        {
+          "stage": "native.headers",
+          "ms": 718,
+          "path": "/global/health",
+          "status": 200
+        },
+        {
+          "stage": "native.body",
+          "ms": 718,
+          "path": "/global/health"
+        },
+        {
+          "stage": "native.ready",
+          "ms": 2821,
+          "version": "1.19.3"
+        },
+        {
+          "stage": "events.connect",
+          "ms": 2828,
+          "sessionID": "ses_e97cb2763ffehgpocbFhxuWFN4"
+        },
+        {
+          "stage": "events.connected",
+          "ms": 2836,
+          "sessionID": "ses_e97cb2763ffehgpocbFhxuWFN4"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2854,
+          "type": "session.updated",
+          "sessionID": "ses_e97cb2763ffehgpocbFhxuWFN4",
+          "messageID": "ses_e97cb2763ffehgpocbFhxuWFN4"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2854,
+          "type": "message.updated",
+          "sessionID": "ses_e97cb2763ffehgpocbFhxuWFN4",
+          "messageID": "msg_16834d8b1001qAHcARt1V5xHTx",
+          "role": "user"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2854,
+          "type": "message.part.updated",
+          "sessionID": "ses_e97cb2763ffehgpocbFhxuWFN4",
+          "messageID": "msg_16834d8b1001qAHcARt1V5xHTx",
+          "partType": "text"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2884,
+          "type": "session.status",
+          "sessionID": "ses_e97cb2763ffehgpocbFhxuWFN4",
+          "sessionStatus": "busy"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2884,
+          "type": "session.diff",
+          "sessionID": "ses_e97cb2763ffehgpocbFhxuWFN4"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4417,
+          "type": "session.status",
+          "sessionID": "ses_e97cb2763ffehgpocbFhxuWFN4",
+          "sessionStatus": "retry",
+          "retryMessage": "Free usage exceeded, subscribe to Go"
+        }
+      ]
+    },
+    {
+      "model": "mimo-v2.6-flash-free",
+      "started": "2026-10-23T10:00:58.049Z",
+      "finished": "2026-10-23T10:01:02.804Z",
+      "runs": [
+        {
+          "id": "direct-campaign-pause",
+          "category": "direct",
+          "pass": false,
+          "infra": "rate_limited",
+          "failures": [
+            {
+              "kind": "status",
+              "detail": "failed, wanted done"
+            },
+            {
+              "kind": "action-missing",
+              "detail": "M15.A08 not planned (was offered; planned: nothing)"
+            },
+            {
+              "kind": "state",
+              "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+            }
+          ],
+          "turns": [
+            {
+              "user": "Pause the fall webinar campaign",
+              "status": "failed",
+              "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+              "offered": [
+                "M15.A08",
+                "M15.A09",
+                "M30.A07",
+                "M15.A07",
+                "M16.A09",
+                "M15.A01",
+                "M30.A08",
+                "M42.A05",
+                "M15.A05",
+                "M30.A06",
+                "M30.A09",
+                "M15.A03",
+                "M41.A07",
+                "M15.A02",
+                "M15.A10"
+              ],
+              "planned": [],
+              "calls": [],
+              "plannerRounds": 0,
+              "compileErrors": [],
+              "errors": [],
+              "approvals": 0,
+              "firstReplyMs": 4560,
+              "ms": 4560,
+              "infra": "rate_limited"
+            }
+          ],
+          "metrics": {
+            "ms": 4560,
+            "firstReplyMs": 4560,
+            "plannerMs": 0,
+            "plannerRounds": 0,
+            "calls": 0,
+            "usage": {
+              "input": 0,
+              "cachedRead": 0,
+              "cacheWrite": 0,
+              "output": 0,
+              "thinking": 0,
+              "costUsd": 0,
+              "billing": "none"
+            }
+          },
+          "models": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "native.request",
+          "ms": 816,
+          "path": "/global/health",
+          "method": "GET"
+        },
+        {
+          "stage": "native.headers",
+          "ms": 822,
+          "path": "/global/health",
+          "status": 200
+        },
+        {
+          "stage": "native.body",
+          "ms": 822,
+          "path": "/global/health"
+        },
+        {
+          "stage": "native.ready",
+          "ms": 2973,
+          "version": "1.19.3"
+        },
+        {
+          "stage": "events.connect",
+          "ms": 2983,
+          "sessionID": "ses_e97cb1490ffeMefUJj6htGFLh3"
+        },
+        {
+          "stage": "events.connected",
+          "ms": 2987,
+          "sessionID": "ses_e97cb1490ffeMefUJj6htGFLh3"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3028,
+          "type": "session.updated",
+          "sessionID": "ses_e97cb1490ffeMefUJj6htGFLh3",
+          "messageID": "ses_e97cb1490ffeMefUJj6htGFLh3"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3028,
+          "type": "message.updated",
+          "sessionID": "ses_e97cb1490ffeMefUJj6htGFLh3",
+          "messageID": "msg_16834eb83001th0FJgt3fhWH26",
+          "role": "user"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3028,
+          "type": "message.part.updated",
+          "sessionID": "ses_e97cb1490ffeMefUJj6htGFLh3",
+          "messageID": "msg_16834eb83001th0FJgt3fhWH26",
+          "partType": "text"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3058,
+          "type": "session.status",
+          "sessionID": "ses_e97cb1490ffeMefUJj6htGFLh3",
+          "sessionStatus": "busy"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3058,
+          "type": "session.diff",
+          "sessionID": "ses_e97cb1490ffeMefUJj6htGFLh3"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4532,
+          "type": "session.status",
+          "sessionID": "ses_e97cb1490ffeMefUJj6htGFLh3",
+          "sessionStatus": "retry",
+          "retryMessage": "Free usage exceeded, subscribe to Go"
+        }
+      ]
+    },
+    {
+      "model": "nemotron-3-ultra-free",
+      "started": "2026-10-23T10:01:02.805Z",
+      "finished": "2026-10-23T10:01:07.545Z",
+      "runs": [
+        {
+          "id": "direct-campaign-pause",
+          "category": "direct",
+          "pass": false,
+          "infra": "rate_limited",
+          "failures": [
+            {
+              "kind": "status",
+              "detail": "failed, wanted done"
+            },
+            {
+              "kind": "action-missing",
+              "detail": "M15.A08 not planned (was offered; planned: nothing)"
+            },
+            {
+              "kind": "state",
+              "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+            }
+          ],
+          "turns": [
+            {
+              "user": "Pause the fall webinar campaign",
+              "status": "failed",
+              "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+              "offered": [
+                "M15.A08",
+                "M15.A09",
+                "M30.A07",
+                "M15.A07",
+                "M16.A09",
+                "M15.A01",
+                "M30.A08",
+                "M42.A05",
+                "M15.A05",
+                "M30.A06",
+                "M30.A09",
+                "M15.A03",
+                "M41.A07",
+                "M15.A02",
+                "M15.A10"
+              ],
+              "planned": [],
+              "calls": [],
+              "plannerRounds": 0,
+              "compileErrors": [],
+              "errors": [],
+              "approvals": 0,
+              "firstReplyMs": 4538,
+              "ms": 4538,
+              "infra": "rate_limited"
+            }
+          ],
+          "metrics": {
+            "ms": 4538,
+            "firstReplyMs": 4538,
+            "plannerMs": 0,
+            "plannerRounds": 0,
+            "calls": 0,
+            "usage": {
+              "input": 0,
+              "cachedRead": 0,
+              "cacheWrite": 0,
+              "output": 0,
+              "thinking": 0,
+              "costUsd": 0,
+              "billing": "none"
+            }
+          },
+          "models": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "native.request",
+          "ms": 718,
+          "path": "/global/health",
+          "method": "GET"
+        },
+        {
+          "stage": "native.headers",
+          "ms": 723,
+          "path": "/global/health",
+          "status": 200
+        },
+        {
+          "stage": "native.body",
+          "ms": 723,
+          "path": "/global/health"
+        },
+        {
+          "stage": "native.ready",
+          "ms": 2875,
+          "version": "1.19.3"
+        },
+        {
+          "stage": "events.connect",
+          "ms": 2883,
+          "sessionID": "ses_e97cb025dfferYZO4sgS1vF5DV"
+        },
+        {
+          "stage": "events.connected",
+          "ms": 2886,
+          "sessionID": "ses_e97cb025dfferYZO4sgS1vF5DV"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2914,
+          "type": "session.updated",
+          "sessionID": "ses_e97cb025dfferYZO4sgS1vF5DV",
+          "messageID": "ses_e97cb025dfferYZO4sgS1vF5DV"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2914,
+          "type": "message.updated",
+          "sessionID": "ses_e97cb025dfferYZO4sgS1vF5DV",
+          "messageID": "msg_16834fdb9001T7SEF1k3Ugj4Hd",
+          "role": "user"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2914,
+          "type": "message.part.updated",
+          "sessionID": "ses_e97cb025dfferYZO4sgS1vF5DV",
+          "messageID": "msg_16834fdb9001T7SEF1k3Ugj4Hd",
+          "partType": "text"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2945,
+          "type": "session.status",
+          "sessionID": "ses_e97cb025dfferYZO4sgS1vF5DV",
+          "sessionStatus": "busy"
+        },
+        {
+          "stage": "native.event",
+          "ms": 2945,
+          "type": "session.diff",
+          "sessionID": "ses_e97cb025dfferYZO4sgS1vF5DV"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4508,
+          "type": "session.status",
+          "sessionID": "ses_e97cb025dfferYZO4sgS1vF5DV",
+          "sessionStatus": "retry",
+          "retryMessage": "Free usage exceeded, subscribe to Go"
+        }
+      ]
+    },
+    {
+      "model": "nemotron-3.5-lightning-free",
+      "started": "2026-10-23T10:01:07.545Z",
+      "finished": "2026-10-23T10:01:12.535Z",
+      "runs": [
+        {
+          "id": "direct-campaign-pause",
+          "category": "direct",
+          "pass": false,
+          "infra": "rate_limited",
+          "failures": [
+            {
+              "kind": "status",
+              "detail": "failed, wanted done"
+            },
+            {
+              "kind": "action-missing",
+              "detail": "M15.A08 not planned (was offered; planned: nothing)"
+            },
+            {
+              "kind": "state",
+              "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+            }
+          ],
+          "turns": [
+            {
+              "user": "Pause the fall webinar campaign",
+              "status": "failed",
+              "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+              "offered": [
+                "M15.A08",
+                "M15.A09",
+                "M30.A07",
+                "M15.A07",
+                "M16.A09",
+                "M15.A01",
+                "M30.A08",
+                "M42.A05",
+                "M15.A05",
+                "M30.A06",
+                "M30.A09",
+                "M15.A03",
+                "M41.A07",
+                "M15.A02",
+                "M15.A10"
+              ],
+              "planned": [],
+              "calls": [],
+              "plannerRounds": 0,
+              "compileErrors": [],
+              "errors": [],
+              "approvals": 0,
+              "firstReplyMs": 4774,
+              "ms": 4774,
+              "infra": "rate_limited"
+            }
+          ],
+          "metrics": {
+            "ms": 4774,
+            "firstReplyMs": 4774,
+            "plannerMs": 0,
+            "plannerRounds": 0,
+            "calls": 0,
+            "usage": {
+              "input": 0,
+              "cachedRead": 0,
+              "cacheWrite": 0,
+              "output": 0,
+              "thinking": 0,
+              "costUsd": 0,
+              "billing": "none"
+            }
+          },
+          "models": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "native.request",
+          "ms": 817,
+          "path": "/global/health",
+          "method": "GET"
+        },
+        {
+          "stage": "native.headers",
+          "ms": 822,
+          "path": "/global/health",
+          "status": 200
+        },
+        {
+          "stage": "native.body",
+          "ms": 822,
+          "path": "/global/health"
+        },
+        {
+          "stage": "native.ready",
+          "ms": 3115,
+          "version": "1.19.3"
+        },
+        {
+          "stage": "events.connect",
+          "ms": 3124,
+          "sessionID": "ses_e97caeee5ffeXD5UAdHSWqLXPG"
+        },
+        {
+          "stage": "events.connected",
+          "ms": 3135,
+          "sessionID": "ses_e97caeee5ffeXD5UAdHSWqLXPG"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3157,
+          "type": "session.updated",
+          "sessionID": "ses_e97caeee5ffeXD5UAdHSWqLXPG",
+          "messageID": "ses_e97caeee5ffeXD5UAdHSWqLXPG"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3157,
+          "type": "message.updated",
+          "sessionID": "ses_e97caeee5ffeXD5UAdHSWqLXPG",
+          "messageID": "msg_168351133001Xoqx0SEUBwnPtB",
+          "role": "user"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3157,
+          "type": "message.part.updated",
+          "sessionID": "ses_e97caeee5ffeXD5UAdHSWqLXPG",
+          "messageID": "msg_168351133001Xoqx0SEUBwnPtB",
+          "partType": "text"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3188,
+          "type": "session.status",
+          "sessionID": "ses_e97caeee5ffeXD5UAdHSWqLXPG",
+          "sessionStatus": "busy"
+        },
+        {
+          "stage": "native.event",
+          "ms": 3188,
+          "type": "session.diff",
+          "sessionID": "ses_e97caeee5ffeXD5UAdHSWqLXPG"
+        },
+        {
+          "stage": "native.event",
+          "ms": 4731,
+          "type": "session.status",
+          "sessionID": "ses_e97caeee5ffeXD5UAdHSWqLXPG",
+          "sessionStatus": "retry",
+          "retryMessage": "Free usage exceeded, subscribe to Go"
+        }
+      ]
+    },
+    {
+      "model": "nemotron-3.5-super-vl-free",
+      "started": "2026-10-23T10:01:12.535Z",
+      "finished": "2026-10-23T10:01:24.051Z",
+      "runs": [
+        {
+          "id": "direct-campaign-pause",
+          "category": "direct",
+          "pass": false,
+          "infra": "rate_limited",
+          "failures": [
+            {
+              "kind": "status",
+              "detail": "failed, wanted done"
+            },
+            {
+              "kind": "action-missing",
+              "detail": "M15.A08 not planned (was offered; planned: nothing)"
+            },
+            {
+              "kind": "state",
+              "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+            }
+          ],
+          "turns": [
+            {
+              "user": "Pause the fall webinar campaign",
+              "status": "failed",
+              "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+              "offered": [
+                "M15.A08",
+                "M15.A09",
+                "M30.A07",
+                "M15.A07",
+                "M16.A09",
+                "M15.A01",
+                "M30.A08",
+                "M42.A05",
+                "M15.A05",
+                "M30.A06",
+                "M30.A09",
+                "M15.A03",
+                "M41.A07",
+                "M15.A02",
+                "M15.A10"
+              ],
+              "planned": [],
+              "calls": [],
+              "plannerRounds": 0,
+              "compileErrors": [],
+              "errors": [],
+              "approvals": 0,
+              "firstReplyMs": 11262,
+              "ms": 11262,
+              "infra": "rate_limited"
+            }
+          ],
+          "metrics": {
+            "ms": 11262,
+            "firstReplyMs": 11262,
+            "plannerMs": 0,
+            "plannerRounds": 0,
+            "calls": 0,
+            "usage": {
+              "input": 0,
+              "cachedRead": 0,
+              "cacheWrite": 0,
+              "output": 0,
+              "thinking": 0,
+              "costUsd": 0,
+              "billing": "none"
+            }
+          },
+          "models": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "native.request",
+          "ms": 713,
+          "path": "/global/health",
+          "method": "GET"
+        },
+        {
+          "stage": "native.headers",
+          "ms": 718,
+          "path": "/global/health",
+          "status": 200
+        },
+        {
+          "stage": "native.body",
+          "ms": 718,
+          "path": "/global/health"
+        },
+        {
+          "stage": "native.ready",
+          "ms": 8870,
+          "version": "1.19.3"
+        },
+        {
+          "stage": "events.connect",
+          "ms": 8905,
+          "sessionID": "ses_e97cac4e4ffe835daebj7hvVxZ"
+        },
+        {
+          "stage": "events.connected",
+          "ms": 8934,
+          "sessionID": "ses_e97cac4e4ffe835daebj7hvVxZ"
+        },
+        {
+          "stage": "native.event",
+          "ms": 9068,
+          "type": "session.updated",
+          "sessionID": "ses_e97cac4e4ffe835daebj7hvVxZ",
+          "messageID": "ses_e97cac4e4ffe835daebj7hvVxZ"
+        },
+        {
+          "stage": "native.event",
+          "ms": 9068,
+          "type": "message.updated",
+          "sessionID": "ses_e97cac4e4ffe835daebj7hvVxZ",
+          "messageID": "msg_168353bad001VjewilCjvqr9Bk",
+          "role": "user"
+        },
+        {
+          "stage": "native.event",
+          "ms": 9068,
+          "type": "message.part.updated",
+          "sessionID": "ses_e97cac4e4ffe835daebj7hvVxZ",
+          "messageID": "msg_168353bad001VjewilCjvqr9Bk",
+          "partType": "text"
+        },
+        {
+          "stage": "native.event",
+          "ms": 9130,
+          "type": "session.status",
+          "sessionID": "ses_e97cac4e4ffe835daebj7hvVxZ",
+          "sessionStatus": "busy"
+        },
+        {
+          "stage": "native.event",
+          "ms": 9130,
+          "type": "session.diff",
+          "sessionID": "ses_e97cac4e4ffe835daebj7hvVxZ"
+        },
+        {
+          "stage": "native.event",
+          "ms": 11222,
+          "type": "session.status",
+          "sessionID": "ses_e97cac4e4ffe835daebj7hvVxZ",
+          "sessionStatus": "retry",
+          "retryMessage": "Free usage exceeded, subscribe to Go"
+        }
+      ]
+    }
+  ]
+}

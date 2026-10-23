@@ -109,10 +109,10 @@ and owns CRM execution and confirmation. See the
 
 ## Experimental OpenCode planner
 
-Select `PLANNER=opencode` to use DeepSeek V4.1 Flash Free through a warm, isolated
+Select `PLANNER=opencode` to use a verified free model (default: DeepSeek V4.1 Flash Free) through a warm, isolated
 OpenCode server. The adapter uses its native HTTP API directly; no compatibility
 shim is required. From `server/`, run `PLANNER=opencode npm run serve` or
-`PLANNER=opencode npm run ask -- "create a task"`. The existing default is unchanged.
+`PLANNER=opencode npm run ask -- "create a task"`. Set `OPENCODE_MODEL=glm-5.3-flash-free` to select another supported free model. The existing default is unchanged.
 
 Prompt-fidelity and transport checks pass, but the live free model still sometimes
 requests native tools or emits invalid structured output; those turns are blocked.

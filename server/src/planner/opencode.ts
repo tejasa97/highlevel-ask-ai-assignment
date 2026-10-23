@@ -1,4 +1,4 @@
-import { startNative, OPENCODE_MODEL, type NativeOptions } from "./opencode-native.js";
+import { startNative, freeModel, type NativeOptions } from "./opencode-native.js";
 import { PlannerError, type Planner, type PlanRequest, type PlanResult } from "./types.js";
 
 /** Experimental free-model planner. Uses OpenCode's native API directly, without a compatibility shim. */
@@ -7,7 +7,9 @@ export class OpenCodePlanner implements Planner {
   private runtime?: ReturnType<typeof startNative>;
   private readonly stopping = new AbortController();
 
-  constructor(private readonly options: NativeOptions & { timeoutMs?: number } = {}) {}
+  constructor(private readonly options: NativeOptions & { timeoutMs?: number } = {}) {
+    freeModel(options.model);
+  }
 
   async plan(req: PlanRequest): Promise<PlanResult> {
     const started = performance.now();
@@ -18,7 +20,7 @@ export class OpenCodePlanner implements Planner {
       const runtime = await untilAborted(this.runtime, signal);
       if (runtime.closed) { await runtime.close(); this.runtime = undefined; throw new PlannerError("OpenCode server exited; retry to restart it", "provider"); }
       const { json, usage } = await runtime.plan(req, signal);
-      return { model: `opencode/${OPENCODE_MODEL}`, json, text: JSON.stringify(json), usage, latencyMs: performance.now() - started };
+      return { model: `opencode/${runtime.model}`, json, text: JSON.stringify(json), usage, latencyMs: performance.now() - started };
     } catch (error) {
       if (signal.aborted) throw new PlannerError("OpenCode request cancelled or timed out", "timeout");
       if (error instanceof PlannerError) throw error;

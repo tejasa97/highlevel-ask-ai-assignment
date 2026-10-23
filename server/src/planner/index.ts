@@ -26,7 +26,7 @@ const QWEN_PRICES: Record<string, Price> = {
  * PLANNER=qwen: Qwen on Alibaba Model Studio through its OpenAI-compatible endpoint. The default when QWEN_API_KEY is set.
  * PLANNER=claude-cli: dev only, plans through `claude -p` on the Claude subscription. The default otherwise.
  * PLANNER=codex-cli: opt-in local development, through `codex exec` on a ChatGPT subscription.
- * PLANNER=opencode: experimental free DeepSeek through an isolated, persistent native OpenCode server.
+ * PLANNER=opencode: experimental selected free model through an isolated, persistent native OpenCode server.
  */
 export function makePlanner(kind = process.env.PLANNER ?? (process.env.QWEN_API_KEY ? "qwen" : "claude-cli")): Planner {
   if (kind === "qwen") {
@@ -66,6 +66,6 @@ export function makePlanner(kind = process.env.PLANNER ?? (process.env.QWEN_API_
       },
     });
   }
-  if (kind === "opencode") return new OpenCodePlanner({ executable: process.env.OPENCODE_BIN });
+  if (kind === "opencode") return new OpenCodePlanner({ executable: process.env.OPENCODE_BIN, model: process.env.OPENCODE_MODEL });
   throw new Error(`unknown PLANNER "${kind}"; supported: qwen, claude-cli, codex-cli, opencode`);
 }
