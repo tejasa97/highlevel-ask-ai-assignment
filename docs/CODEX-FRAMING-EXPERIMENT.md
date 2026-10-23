@@ -33,3 +33,7 @@ npx tsx src/scripts/codex-framing/experiment.ts --mode scenarios --repeat 3 --ou
 ```
 
 Official protocol reference: https://learn.chatgpt.com/docs/app-server
+
+## Completed evidence
+
+The cohort finished all 207 runs with zero infrastructure failures. See [the final verification report](../eval/results/codex-framing-verification-20261023.md), including uncertainty, native-tool continuations, total input work and every scenario. Use a fresh `--out` directory when rerunning; the original raw evidence is preserved in the named archive.

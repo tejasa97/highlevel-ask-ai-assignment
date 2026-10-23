@@ -41,3 +41,7 @@ Local evidence (not tracked in this repository):
 
 Key files: `actual-request.json`, `desired-request.json`, `comparison.json`,
 `model-response.json`, and the reproducible capture script `capture.mts`.
+
+## Repeated framing verification (2026-10-23)
+
+A later 207-run Luna experiment verifies partial input cleanup through native app-server controls, but does not establish a general quality gain or lower total token work. Native framing and ten outer tool definitions remain. See [the measured comparison and full evidence](../eval/results/codex-framing-verification-20261023.md).
