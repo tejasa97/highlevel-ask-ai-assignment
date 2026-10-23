@@ -1,0 +1,106 @@
+{
+ "summary": {
+  "label": "opencode-deepseek-post-quota-fix-20261023",
+  "planner": "opencode",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "scenarioDir": "eval/scenarios",
+  "set": "fe9da9cf59eb",
+  "tier": "strong",
+  "scenarios": 4,
+  "repeat": 1,
+  "runs": 1,
+  "infraRuns": 1,
+  "notRun": 3,
+  "passRate": 0,
+  "allPass": 0,
+  "measured": 0,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 0,
+   "p95": 0
+  },
+  "firstReplyMs": {
+   "p50": 0,
+   "p95": 0
+  },
+  "plannerRoundsPerRun": 0,
+  "callsPerRun": 0,
+  "costUsd": {
+   "perRun": 0,
+   "total": 0
+  },
+  "wallMs": 15848
+ },
+ "runs": [
+  {
+   "id": "direct-campaign-pause",
+   "category": "direct",
+   "pass": false,
+   "infra": "rate_limited",
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M15.A08 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM campaigns WHERE id='cp_1' → \"active\", wanted \"paused\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Pause the fall webinar campaign",
+     "status": "failed",
+     "reply": "The planner failed: OpenCode: Free usage exceeded, subscribe to Go",
+     "offered": [
+      "M15.A08",
+      "M15.A09",
+      "M30.A07",
+      "M15.A07",
+      "M16.A09",
+      "M15.A01",
+      "M30.A08",
+      "M42.A05",
+      "M15.A05",
+      "M30.A06",
+      "M30.A09",
+      "M15.A03",
+      "M41.A07",
+      "M15.A02",
+      "M15.A10"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 0,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 15533,
+     "ms": 15533,
+     "infra": "rate_limited"
+    }
+   ],
+   "metrics": {
+    "ms": 15533,
+    "firstReplyMs": 15533,
+    "plannerMs": 0,
+    "plannerRounds": 0,
+    "calls": 0,
+    "usage": {
+     "input": 0,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "thinking": 0,
+     "costUsd": 0,
+     "billing": "none"
+    }
+   },
+   "models": []
+  }
+ ]
+}

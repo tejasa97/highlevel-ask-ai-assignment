@@ -47,6 +47,12 @@ Try “Show Elodie Mercer's reviews”, “Show Maple Dental's listing” (asks 
 
 Run `npm run typecheck` and `npm test` in `server/`; run `npm run build` in `web/`. The baseline regression has 23 scenarios; new module sets are kept separate:
 
+These are selected workflow regressions, not full AI coverage of the 500 actions.
+The [action coverage audit](eval/results/scenario-action-coverage-20261023.md) finds
+107 active JSON scenarios with required-action assertions for 78 distinct actions;
+the separate planner-oracle cases bring the reference union to 110 actions.
+Every registered action has deterministic smoke checks, which test a different layer.
+
 ```sh
 # From server/; scenario directories are relative to the repository root.
 npm run eval:scenarios -- --repeat 3 --label m45-m47-regression-after
