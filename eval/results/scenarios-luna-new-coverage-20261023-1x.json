@@ -1,0 +1,6564 @@
+{
+ "summary": {
+  "label": "luna-new-coverage-20261023-1x",
+  "planner": "codex-cli",
+  "model": "gpt-6-luna",
+  "scenarioDir": "eval/module-scenarios/coverage",
+  "set": "78173cca5a2c",
+  "tier": "strong",
+  "scenarios": 75,
+  "repeat": 1,
+  "runs": 75,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 49.3,
+  "allPass": 37,
+  "measured": 75,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 7988,
+   "p95": 25573
+  },
+  "firstReplyMs": {
+   "p50": 7825,
+   "p95": 23754
+  },
+  "plannerRoundsPerRun": 1.52,
+  "callsPerRun": 1.3,
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 236207
+ },
+ "runs": [
+  {
+   "id": "cov-availability-block-lunch",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Block off the Sales Calls calendar on 2026-10-30 from 12:00 to 13:00, it's the team lunch",
+     "status": "done",
+     "reply": "Done: Block time range.",
+     "offered": [
+      "M22.A06",
+      "M49.A10",
+      "M22.A05",
+      "M49.A03",
+      "M22.A01",
+      "M21.A05",
+      "M20.A10",
+      "M49.A04",
+      "M49.A01",
+      "M22.A04",
+      "M22.A07",
+      "M22.A08",
+      "M49.A02",
+      "M49.A05",
+      "M04.A07",
+      "M05.A05",
+      "M22.A09",
+      "M05.A01",
+      "M20.A03",
+      "M20.A02",
+      "M20.A01",
+      "M21.A03",
+      "M22.A10",
+      "M20.A05",
+      "M46.A07",
+      "M20.A04",
+      "M20.A09",
+      "M23.A05",
+      "M04.A03",
+      "M01.A03",
+      "M22.A02",
+      "M21.A01",
+      "M04.A01",
+      "M36.A01",
+      "M23.A03",
+      "M05.A06"
+     ],
+     "planned": [
+      "M20.A03",
+      "M22.A05"
+     ],
+     "calls": [
+      {
+       "action": "M20.A03",
+       "args": {
+        "query": "Sales Calls"
+       }
+      },
+      {
+       "action": "M22.A05",
+       "args": {
+        "calendarId": "cal_1",
+        "date": "2026-10-30",
+        "start": "12:00",
+        "end": "13:00",
+        "reason": "team lunch"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "compileErrors": [
+      "step s1: M20.A05 was not in <actions>; use a listed action, or reply search_tools with a query for what's missing"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 22022,
+     "ms": 22022
+    }
+   ],
+   "metrics": {
+    "ms": 22022,
+    "firstReplyMs": 22022,
+    "plannerMs": 21953,
+    "plannerRounds": 3,
+    "calls": 2,
+    "usage": {
+     "input": 26928,
+     "cachedRead": 9216,
+     "cacheWrite": 0,
+     "output": 263,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-availability-notice-and-horizon",
+   "category": "multi",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M22.A07 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M22.A08 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.minNoticeMinutes') FROM availability WHERE json_extract(data,'$.calendarId')='cal_1' → 0, wanted 240"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.maxHorizonDays') FROM availability WHERE json_extract(data,'$.calendarId')='cal_1' → 60, wanted 30"
+    }
+   ],
+   "turns": [
+    {
+     "user": "People should book the Sales Calls at least 4 hours ahead and no more than 30 days out",
+     "status": "clarify",
+     "reply": "Which calendar should I update for “Sales Calls”?",
+     "offered": [
+      "M22.A07",
+      "M12.A10",
+      "M22.A08",
+      "M28.A10",
+      "M22.A03",
+      "M46.A07",
+      "M22.A01",
+      "M21.A04",
+      "M21.A01",
+      "M28.A07",
+      "M28.A06",
+      "M20.A07",
+      "M22.A10",
+      "M22.A04",
+      "M24.A06",
+      "M13.A10",
+      "M01.A08"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7701,
+     "ms": 7701
+    }
+   ],
+   "metrics": {
+    "ms": 7701,
+    "firstReplyMs": 7701,
+    "plannerMs": 7662,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8607,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 54,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-availability-open-slots",
+   "category": "indirect",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M22.A09 not planned (was offered; planned: nothing)"
+    }
+   ],
+   "turns": [
+    {
+     "user": "When could someone book a Sales Calls slot tomorrow?",
+     "status": "clarify",
+     "reply": "Which calendar should I check for Sales Calls availability tomorrow?",
+     "offered": [
+      "M22.A07",
+      "M22.A08",
+      "M22.A09",
+      "M21.A01",
+      "M21.A03",
+      "M21.A04",
+      "M21.A07",
+      "M23.A01",
+      "M22.A10",
+      "M23.A05",
+      "M24.A06",
+      "M04.A07",
+      "M23.A07",
+      "M21.A05",
+      "M20.A08",
+      "M20.A01"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6161,
+     "ms": 6161
+    }
+   ],
+   "metrics": {
+    "ms": 6161,
+    "firstReplyMs": 6161,
+    "plannerMs": 6142,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8353,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 55,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-availability-weekly-hours",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M22.A01 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.weekly.mon[0].start') FROM availability WHERE json_extract(data,'$.calendarId')='cal_1' → \"09:00\", wanted \"10:00\""
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.weekly.thu[0].end') FROM availability WHERE json_extract(data,'$.calendarId')='cal_1' → \"17:00\", wanted \"14:00\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Set the Sales Calls working hours to Monday through Thursday, 10:00 to 14:00",
+     "status": "clarify",
+     "reply": "What is the calendar ID for “Sales Calls”?",
+     "offered": [
+      "M22.A01",
+      "M46.A07",
+      "M22.A02",
+      "M22.A07",
+      "M20.A05",
+      "M22.A03",
+      "M22.A05",
+      "M04.A07",
+      "M01.A08",
+      "M22.A08",
+      "M28.A06",
+      "M05.A01",
+      "M04.A09",
+      "M49.A01",
+      "M49.A08"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6526,
+     "ms": 6526
+    }
+   ],
+   "metrics": {
+    "ms": 6526,
+    "firstReplyMs": 6526,
+    "plannerMs": 6504,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8091,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 54,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-booking-page-confirmation-message",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M23.A07 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM booking_pages WHERE json_extract(data,'$.slug')='book-a-demo' AND json_extract(data,'$.confirmationMessage') LIKE '%see you soon%' → 0, wanted 1"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Set the confirmation message on the Book a Demo page to: Thanks, we'll see you soon!",
+     "status": "clarify",
+     "reply": "What is the booking page ID for “Book a Demo”?",
+     "offered": [
+      "M23.A07",
+      "M23.A02",
+      "M23.A08",
+      "M23.A06",
+      "M14.A09",
+      "M37.A09",
+      "M37.A08",
+      "M13.A02",
+      "M36.A07",
+      "M24.A09",
+      "M21.A01",
+      "M15.A05",
+      "M21.A10",
+      "M13.A04",
+      "M23.A04",
+      "M37.A02",
+      "M20.A02",
+      "M14.A01",
+      "M18.A07",
+      "M24.A02"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7420,
+     "ms": 7420
+    }
+   ],
+   "metrics": {
+    "ms": 7420,
+    "firstReplyMs": 7420,
+    "plannerMs": 7383,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8953,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 56,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-booking-page-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a booking page titled Book a Demo with the slug book-a-demo",
+     "status": "done",
+     "reply": "Done: Create booking page (Book a Demo).",
+     "offered": [
+      "M23.A01",
+      "M23.A04",
+      "M23.A03",
+      "M23.A02",
+      "M23.A09",
+      "M37.A01",
+      "M23.A08",
+      "M35.A05",
+      "M20.A01",
+      "M37.A04",
+      "M21.A01",
+      "M37.A03",
+      "M37.A02",
+      "M22.A07",
+      "M22.A08",
+      "M20.A04",
+      "M20.A03"
+     ],
+     "planned": [
+      "M23.A01"
+     ],
+     "calls": [
+      {
+       "action": "M23.A01",
+       "args": {
+        "title": "Book a Demo",
+        "slug": "book-a-demo"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7514,
+     "ms": 7514
+    }
+   ],
+   "metrics": {
+    "ms": 7514,
+    "firstReplyMs": 7514,
+    "plannerMs": 7490,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8456,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 78,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-booking-page-create-then-publish",
+   "category": "followup",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a booking page called Strategy Call",
+     "status": "done",
+     "reply": "Done: Create booking page (Strategy Call).",
+     "offered": [
+      "M23.A01",
+      "M21.A01",
+      "M23.A09",
+      "M23.A03",
+      "M23.A02",
+      "M23.A05",
+      "M23.A04",
+      "M20.A01",
+      "M22.A07",
+      "M22.A08",
+      "M07.A01",
+      "M37.A01",
+      "M24.A01",
+      "M21.A05",
+      "M35.A05",
+      "M06.A01",
+      "M22.A09",
+      "M24.A06",
+      "M20.A09",
+      "M37.A09",
+      "M35.A09",
+      "M18.A01"
+     ],
+     "planned": [
+      "M23.A01"
+     ],
+     "calls": [
+      {
+       "action": "M23.A01",
+       "args": {
+        "title": "Strategy Call",
+        "slug": "strategy-call"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7050,
+     "ms": 7050
+    },
+    {
+     "user": "Link the Demo Calls calendar to it and publish it",
+     "status": "done",
+     "reply": "Done: Link calendar to booking page (Strategy Call), already done earlier.\nDone: Publish booking page (Strategy Call).",
+     "offered": [
+      "M23.A05",
+      "M38.A09",
+      "M20.A03",
+      "M37.A09",
+      "M23.A09",
+      "M23.A01",
+      "M20.A09",
+      "M20.A10",
+      "M36.A07",
+      "M23.A02",
+      "M20.A01",
+      "M20.A04",
+      "M23.A10",
+      "M22.A08",
+      "M46.A09",
+      "M35.A09",
+      "M40.A09",
+      "M23.A03",
+      "M18.A08"
+     ],
+     "planned": [
+      "M23.A03",
+      "M20.A03",
+      "M23.A05",
+      "M23.A09"
+     ],
+     "calls": [
+      {
+       "action": "M23.A03",
+       "args": {
+        "query": "Strategy Call"
+       }
+      },
+      {
+       "action": "M20.A03",
+       "args": {
+        "query": "Demo Calls"
+       }
+      },
+      {
+       "action": "M23.A03",
+       "args": {
+        "query": "Strategy Call"
+       }
+      },
+      {
+       "action": "M20.A03",
+       "args": {
+        "query": "Demo Calls"
+       }
+      },
+      {
+       "action": "M23.A05",
+       "args": {
+        "bookingPageId": "bkp_1",
+        "calendarId": "cal_1"
+       }
+      },
+      {
+       "action": "M23.A03",
+       "args": {
+        "query": "Strategy Call"
+       }
+      },
+      {
+       "action": "M20.A03",
+       "args": {
+        "query": "Demo Calls"
+       }
+      },
+      {
+       "action": "M23.A09",
+       "args": {
+        "bookingPageId": "bkp_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 15979,
+     "ms": 15984,
+     "confirmations": [
+      {
+       "stepId": "s4",
+       "planHash": "51a2f00e0bfe01be",
+       "targetsHash": "0d4635463b32c5d8",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M23.A09",
+         "name": "Publish booking page",
+         "args": {
+          "bookingPageId": "bkp_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 23034,
+    "firstReplyMs": 7050,
+    "plannerMs": 22928,
+    "plannerRounds": 3,
+    "calls": 9,
+    "usage": {
+     "input": 26848,
+     "cachedRead": 9216,
+     "cacheWrite": 0,
+     "output": 296,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-booking-page-link-and-publish",
+   "category": "multi",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M23.A05 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M23.A09 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.calendarId') FROM booking_pages WHERE json_extract(data,'$.slug')='book-a-demo' → null, wanted \"cal_1\""
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM booking_pages WHERE json_extract(data,'$.slug')='book-a-demo' → \"draft\", wanted \"published\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Link the Demo Calls calendar to the Book a Demo page and publish it",
+     "status": "clarify",
+     "reply": "Which Book a Demo booking page and Demo Calls calendar do you mean?",
+     "offered": [
+      "M23.A05",
+      "M38.A09",
+      "M23.A09",
+      "M37.A09",
+      "M36.A07",
+      "M37.A07",
+      "M37.A05",
+      "M36.A09",
+      "M23.A10",
+      "M23.A01",
+      "M23.A04",
+      "M23.A02",
+      "M20.A09",
+      "M20.A10",
+      "M35.A09",
+      "M40.A09",
+      "M18.A08"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7293,
+     "ms": 7293
+    }
+   ],
+   "metrics": {
+    "ms": 7293,
+    "firstReplyMs": 7293,
+    "plannerMs": 7260,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8328,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 58,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-booking-page-publish-without-calendar",
+   "category": "failure",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Publish the Book a Demo booking page",
+     "status": "failed",
+     "reply": "Couldn't publish booking page: Link a public, active calendar before publishing.",
+     "offered": [
+      "M23.A09",
+      "M23.A10",
+      "M23.A01",
+      "M23.A05",
+      "M23.A03",
+      "M23.A04",
+      "M37.A09",
+      "M37.A01",
+      "M37.A07",
+      "M36.A07",
+      "M37.A05",
+      "M36.A09",
+      "M35.A09",
+      "M37.A10",
+      "M37.A02",
+      "M20.A09",
+      "M35.A10",
+      "M20.A01",
+      "M18.A08"
+     ],
+     "planned": [
+      "M23.A03",
+      "M23.A09"
+     ],
+     "calls": [
+      {
+       "action": "M23.A03",
+       "args": {
+        "query": "Book a Demo",
+        "limit": 50
+       }
+      },
+      {
+       "action": "M23.A03",
+       "args": {
+        "query": "Book a Demo",
+        "limit": 50
+       }
+      },
+      {
+       "action": "M23.A09",
+       "args": {
+        "bookingPageId": "bkp_1"
+       },
+       "error": "CONFLICT: Link a public, active calendar before publishing"
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 7069,
+     "ms": 7071,
+     "confirmations": [
+      {
+       "stepId": "s3",
+       "planHash": "ce03036c543b5b31",
+       "targetsHash": "0d4635463b32c5d8",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M23.A09",
+         "name": "Publish booking page",
+         "args": {
+          "bookingPageId": "bkp_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 7071,
+    "firstReplyMs": 7069,
+    "plannerMs": 7006,
+    "plannerRounds": 1,
+    "calls": 3,
+    "usage": {
+     "input": 8789,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 161,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-calendar-archive-with-upcoming",
+   "category": "failure",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Archive the Sales Calls calendar",
+     "status": "failed",
+     "reply": "Couldn't archive calendar: Cancel or wait out 1 upcoming appointments first.",
+     "offered": [
+      "M20.A10",
+      "M20.A04",
+      "M20.A01",
+      "M01.A05",
+      "M23.A05",
+      "M07.A01",
+      "M22.A08",
+      "M22.A01",
+      "M21.A01",
+      "M22.A07",
+      "M05.A01",
+      "M05.A05",
+      "M20.A03",
+      "M28.A08",
+      "M20.A02",
+      "M02.A05",
+      "M40.A10",
+      "M49.A10",
+      "M23.A04",
+      "M22.A09",
+      "M23.A01",
+      "M24.A01"
+     ],
+     "planned": [
+      "M20.A03",
+      "M20.A10"
+     ],
+     "calls": [
+      {
+       "action": "M20.A03",
+       "args": {
+        "query": "Sales Calls",
+        "limit": 50
+       }
+      },
+      {
+       "action": "M20.A03",
+       "args": {
+        "query": "Sales Calls",
+        "limit": 50
+       }
+      },
+      {
+       "action": "M20.A10",
+       "args": {
+        "calendarId": "cal_1"
+       },
+       "error": "CONFLICT: Cancel or wait out 1 upcoming appointments first"
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [
+      "step r1: can't resolve entity \"calendar\"; resolvable: appointment, campaign, contact, invoice, lead, listing, opportunity, tag, task, team, ticket, user"
+     ],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 19839,
+     "ms": 19841,
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "8fbf4169298ce7a3",
+       "targetsHash": "edb4562c04a00aea",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M20.A10",
+         "name": "Archive calendar",
+         "args": {
+          "calendarId": "cal_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 19841,
+    "firstReplyMs": 19839,
+    "plannerMs": 19819,
+    "plannerRounds": 2,
+    "calls": 3,
+    "usage": {
+     "input": 18193,
+     "cachedRead": 6144,
+     "cacheWrite": 0,
+     "output": 200,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-calendar-configure",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "On the Sales Calls calendar, add Raj Iyer as a host, put 15 minutes between bookings and make it public",
+     "status": "done",
+     "reply": "Done: Assign calendar host (Sales Calls).\nDone: Set booking buffer (Sales Calls).\nDone: Set calendar visibility (Sales Calls).",
+     "offered": [
+      "M05.A01",
+      "M20.A06",
+      "M20.A08",
+      "M20.A03",
+      "M21.A06",
+      "M23.A09",
+      "M20.A09",
+      "M21.A01",
+      "M20.A01",
+      "M23.A01",
+      "M23.A05",
+      "M24.A01",
+      "M22.A07",
+      "M22.A08",
+      "M21.A07",
+      "M48.A02",
+      "M04.A01",
+      "M36.A01"
+     ],
+     "planned": [
+      "M20.A03",
+      "M20.A06",
+      "M20.A08",
+      "M20.A09"
+     ],
+     "calls": [
+      {
+       "action": "M20.A03",
+       "args": {
+        "query": "Sales Calls"
+       }
+      },
+      {
+       "action": "M20.A06",
+       "args": {
+        "calendarId": "cal_1",
+        "userId": "us_2"
+       }
+      },
+      {
+       "action": "M20.A08",
+       "args": {
+        "calendarId": "cal_1",
+        "bufferMinutes": 15
+       }
+      },
+      {
+       "action": "M20.A09",
+       "args": {
+        "calendarId": "cal_1",
+        "visibility": "public"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8271,
+     "ms": 8271
+    }
+   ],
+   "metrics": {
+    "ms": 8271,
+    "firstReplyMs": 8271,
+    "plannerMs": 8211,
+    "plannerRounds": 1,
+    "calls": 4,
+    "usage": {
+     "input": 8447,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 208,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-calendar-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a calendar called Demo Calls with 45 minute appointments in the Europe/London timezone",
+     "status": "done",
+     "reply": "Done: Create calendar (Demo Calls).",
+     "offered": [
+      "M20.A01",
+      "M21.A01",
+      "M20.A05",
+      "M20.A07",
+      "M20.A02",
+      "M22.A07",
+      "M22.A08",
+      "M24.A01",
+      "M23.A01",
+      "M20.A08",
+      "M20.A10",
+      "M21.A04",
+      "M22.A01",
+      "M21.A03",
+      "M21.A07",
+      "M22.A09",
+      "M06.A01",
+      "M24.A06"
+     ],
+     "planned": [
+      "M20.A01"
+     ],
+     "calls": [
+      {
+       "action": "M20.A01",
+       "args": {
+        "name": "Demo Calls",
+        "timezone": "Europe/London",
+        "durationMinutes": 45
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7395,
+     "ms": 7395
+    }
+   ],
+   "metrics": {
+    "ms": 7395,
+    "firstReplyMs": 7395,
+    "plannerMs": 7373,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8631,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 82,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-calendar-list",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Which calendars do we have set up?",
+     "status": "done",
+     "reply": "Found 2 calendars: Onboarding Calls (active), Sales Calls (active).",
+     "offered": [
+      "M20.A02",
+      "M20.A09",
+      "M20.A01",
+      "M20.A06",
+      "M20.A05",
+      "M20.A03",
+      "M23.A05",
+      "M22.A01",
+      "M22.A08",
+      "M22.A07",
+      "M24.A01",
+      "M21.A03",
+      "M23.A02",
+      "M23.A01",
+      "M35.A02",
+      "M21.A02",
+      "M23.A09",
+      "M21.A01",
+      "M22.A09"
+     ],
+     "planned": [
+      "M20.A03"
+     ],
+     "calls": [
+      {
+       "action": "M20.A03",
+       "args": {}
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7171,
+     "ms": 7171
+    }
+   ],
+   "metrics": {
+    "ms": 7171,
+    "firstReplyMs": 7171,
+    "plannerMs": 7114,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8714,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 65,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-community-create-with-channel",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a community called Customer Hub and add a discussion channel called Announcements",
+     "status": "done",
+     "reply": "Done: Create community (Customer Hub).\nDone: Create discussion channel (Customer Hub).",
+     "offered": [
+      "M10.A01",
+      "M43.A04",
+      "M43.A01",
+      "M43.A07",
+      "M43.A03",
+      "M43.A05",
+      "M43.A09",
+      "M44.A05",
+      "M03.A01",
+      "M15.A01",
+      "M11.A08",
+      "M05.A01",
+      "M44.A01",
+      "M41.A01",
+      "M15.A05",
+      "M18.A04",
+      "M40.A05"
+     ],
+     "planned": [
+      "M43.A01",
+      "M43.A04"
+     ],
+     "calls": [
+      {
+       "action": "M43.A01",
+       "args": {
+        "name": "Customer Hub"
+       }
+      },
+      {
+       "action": "M43.A04",
+       "args": {
+        "communityId": "com_1",
+        "name": "Announcements"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 9504,
+     "ms": 9504
+    }
+   ],
+   "metrics": {
+    "ms": 9504,
+    "firstReplyMs": 9504,
+    "plannerMs": 9458,
+    "plannerRounds": 1,
+    "calls": 2,
+    "usage": {
+     "input": 8319,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 105,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-community-join",
+   "category": "followup",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM community_members WHERE json_extract(data,'$.contactId')='ct_35' AND json_extract(data,'$.leftAt') IS NULL → \"SQL error: no such table: community_members\", wanted 1"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Create a community called Customer Hub",
+     "status": "done",
+     "reply": "Done: Create community (Customer Hub).",
+     "offered": [
+      "M43.A01",
+      "M43.A07",
+      "M43.A02",
+      "M43.A04",
+      "M43.A08",
+      "M01.A01",
+      "M43.A03",
+      "M03.A01",
+      "M44.A01",
+      "M03.A10",
+      "M05.A01",
+      "M44.A05",
+      "M02.A01",
+      "M49.A01",
+      "M44.A07",
+      "M38.A01"
+     ],
+     "planned": [
+      "M43.A01"
+     ],
+     "calls": [
+      {
+       "action": "M43.A01",
+       "args": {
+        "name": "Customer Hub"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 10106,
+     "ms": 10106
+    },
+    {
+     "user": "Add Elodie Mercer to it",
+     "status": "failed",
+     "reply": "Couldn't join community: $s2.items has 0 items, no [0].",
+     "offered": [
+      "M43.A07",
+      "M43.A04",
+      "M43.A01",
+      "M43.A08",
+      "M43.A05",
+      "M44.A07",
+      "M43.A03",
+      "M49.A05",
+      "M44.A05",
+      "M19.A04",
+      "M08.A01",
+      "M21.A07",
+      "M11.A08",
+      "M47.A07",
+      "M44.A06",
+      "M01.A02",
+      "M01.A03",
+      "M38.A01"
+     ],
+     "planned": [
+      "M01.A03",
+      "M43.A05"
+     ],
+     "calls": [
+      {
+       "action": "M01.A03",
+       "args": {
+        "query": "Customer Hub",
+        "limit": 50
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7796,
+     "ms": 7796
+    }
+   ],
+   "metrics": {
+    "ms": 17902,
+    "firstReplyMs": 10106,
+    "plannerMs": 17859,
+    "plannerRounds": 2,
+    "calls": 2,
+    "usage": {
+     "input": 16864,
+     "cachedRead": 6144,
+     "cacheWrite": 0,
+     "output": 254,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-community-pin-reply",
+   "category": "failure",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Pin post cmp_2 (the 'Agreed!' reply) in the Customer Hub community",
+     "status": "unsupported",
+     "reply": "Pinning is only available for visible top-level community posts; replies cannot be pinned. The post you specified is a reply.\nAlternatives: Pin a visible top-level post in the Customer Hub community instead.",
+     "offered": [
+      "M43.A09",
+      "M43.A08",
+      "M43.A10",
+      "M47.A08",
+      "M43.A07",
+      "M45.A09",
+      "M43.A04",
+      "M43.A06",
+      "M45.A08",
+      "M07.A09",
+      "M11.A10",
+      "M11.A08",
+      "M07.A08",
+      "M13.A09",
+      "M12.A09",
+      "M07.A05",
+      "M07.A03",
+      "M38.A05",
+      "M38.A10",
+      "M38.A04",
+      "M07.A02",
+      "M47.A07",
+      "M38.A06",
+      "M38.A07",
+      "M43.A05",
+      "M43.A03",
+      "M20.A09",
+      "M38.A09",
+      "M43.A02",
+      "M11.A02",
+      "M43.A01",
+      "M06.A03",
+      "M40.A07",
+      "M37.A10",
+      "M35.A10"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 14556,
+     "ms": 14556
+    }
+   ],
+   "metrics": {
+    "ms": 14556,
+    "firstReplyMs": 14556,
+    "plannerMs": 14436,
+    "plannerRounds": 2,
+    "calls": 0,
+    "usage": {
+     "input": 19071,
+     "cachedRead": 6144,
+     "cacheWrite": 0,
+     "output": 155,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-community-post-and-pin",
+   "category": "multi",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M43.A05 not planned (was offered; planned: M43.A01, M43.A04)"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M43.A07 not planned (was offered; planned: M43.A01, M43.A04)"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M43.A09 not planned (was offered; planned: M43.A01, M43.A04)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.pinned') FROM community_posts WHERE json_extract(data,'$.body') LIKE '%Welcome to the hub%' → \"SQL error: no such table: community_posts\", wanted 1"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Create a community called Customer Hub with a channel called Announcements",
+     "status": "done",
+     "reply": "Done: Create community (Customer Hub).\nDone: Create discussion channel (Customer Hub).",
+     "offered": [
+      "M43.A04",
+      "M43.A01",
+      "M43.A07",
+      "M43.A03",
+      "M43.A02",
+      "M43.A09",
+      "M05.A01",
+      "M15.A01",
+      "M44.A01",
+      "M03.A01",
+      "M11.A08",
+      "M44.A07",
+      "M01.A08",
+      "M10.A01",
+      "M07.A01",
+      "M38.A01"
+     ],
+     "planned": [
+      "M43.A01",
+      "M43.A04"
+     ],
+     "calls": [
+      {
+       "action": "M43.A01",
+       "args": {
+        "name": "Customer Hub"
+       }
+      },
+      {
+       "action": "M43.A04",
+       "args": {
+        "communityId": "com_1",
+        "name": "Announcements"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7173,
+     "ms": 7173
+    },
+    {
+     "user": "Add Elodie Mercer, then post 'Welcome to the hub, say hi!' as her in Announcements and pin it",
+     "status": "clarify",
+     "reply": "Which community should I add Elodie to?",
+     "offered": [
+      "M49.A05",
+      "M43.A10",
+      "M43.A09",
+      "M19.A04",
+      "M07.A08",
+      "M43.A07",
+      "M43.A08",
+      "M43.A04",
+      "M08.A01",
+      "M08.A06",
+      "M21.A07",
+      "M11.A08",
+      "M02.A01",
+      "M03.A01",
+      "M48.A01",
+      "M43.A01",
+      "M01.A02",
+      "M01.A03",
+      "M07.A05",
+      "M43.A05",
+      "M44.A08",
+      "M22.A01",
+      "M39.A10",
+      "M43.A06",
+      "M10.A01",
+      "M44.A09",
+      "M22.A02",
+      "M38.A02",
+      "M44.A07",
+      "M44.A05",
+      "M07.A03",
+      "M44.A01",
+      "M47.A07",
+      "M38.A05",
+      "M42.A04",
+      "M31.A06",
+      "M46.A07",
+      "M43.A03",
+      "M39.A05"
+     ],
+     "planned": [],
+     "calls": [
+      {
+       "action": "M01.A03",
+       "args": {
+        "query": "Elodie Mercer"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 22278,
+     "ms": 22278
+    }
+   ],
+   "metrics": {
+    "ms": 29451,
+    "firstReplyMs": 7173,
+    "plannerMs": 29258,
+    "plannerRounds": 4,
+    "calls": 3,
+    "usage": {
+     "input": 41319,
+     "cachedRead": 12288,
+     "cacheWrite": 0,
+     "output": 327,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-community-remove-reported-post",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Post cmp_1 in the Customer Hub community (com_1) was reported as spam, take it down",
+     "status": "done",
+     "reply": "Done: Remove reported post.",
+     "offered": [
+      "M43.A10",
+      "M35.A10",
+      "M43.A09",
+      "M38.A10",
+      "M44.A06",
+      "M43.A07",
+      "M43.A08",
+      "M43.A06",
+      "M43.A04",
+      "M45.A09",
+      "M47.A08",
+      "M44.A09",
+      "M44.A07",
+      "M50.A06",
+      "M07.A07",
+      "M07.A05",
+      "M37.A10",
+      "M23.A10",
+      "M07.A08"
+     ],
+     "planned": [
+      "M43.A10"
+     ],
+     "calls": [
+      {
+       "action": "M43.A10",
+       "args": {
+        "postId": "cmp_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 7773,
+     "ms": 7777,
+     "confirmations": [
+      {
+       "stepId": "s1",
+       "planHash": "fd8113120e7f2f62",
+       "targetsHash": "0d87e0e1be7cae02",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M43.A10",
+         "name": "Remove reported post",
+         "args": {
+          "postId": "cmp_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 7777,
+    "firstReplyMs": 7773,
+    "plannerMs": 7723,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8507,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 73,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-company-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Add a company called Northwind Traders with the domain northwind.example in the logistics industry",
+     "status": "done",
+     "reply": "Done: Create company (Northwind Traders).",
+     "offered": [
+      "M02.A01",
+      "M02.A03",
+      "M02.A04",
+      "M05.A01",
+      "M04.A01",
+      "M02.A06",
+      "M35.A01",
+      "M10.A01",
+      "M05.A06",
+      "M25.A06",
+      "M35.A05",
+      "M27.A04",
+      "M36.A01",
+      "M46.A01",
+      "M03.A01",
+      "M01.A01",
+      "M01.A03",
+      "M03.A03",
+      "M46.A03",
+      "M01.A04",
+      "M03.A04",
+      "M24.A04"
+     ],
+     "planned": [
+      "M02.A01"
+     ],
+     "calls": [
+      {
+       "action": "M02.A01",
+       "args": {
+        "name": "Northwind Traders",
+        "domain": "northwind.example",
+        "industry": "logistics"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7264,
+     "ms": 7264
+    }
+   ],
+   "metrics": {
+    "ms": 7264,
+    "firstReplyMs": 7264,
+    "plannerMs": 7228,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 10427,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 83,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-company-duplicate-domain",
+   "category": "failure",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a company called Northwind Logistics with the domain northwind.example",
+     "status": "failed",
+     "reply": "Couldn't create company: Northwind Traders already uses the domain northwind.example (co_1); link contacts to that company or merge.",
+     "offered": [
+      "M02.A01",
+      "M02.A03",
+      "M35.A01",
+      "M02.A04",
+      "M10.A01",
+      "M05.A01",
+      "M02.A05",
+      "M36.A01",
+      "M46.A01",
+      "M25.A01",
+      "M32.A01",
+      "M37.A01",
+      "M34.A01",
+      "M15.A01",
+      "M04.A01",
+      "M01.A01",
+      "M03.A01",
+      "M01.A03",
+      "M03.A03",
+      "M46.A03"
+     ],
+     "planned": [
+      "M02.A01"
+     ],
+     "calls": [
+      {
+       "action": "M02.A01",
+       "args": {
+        "name": "Northwind Logistics",
+        "domain": "northwind.example"
+       },
+       "error": "DUPLICATE: Northwind Traders already uses the domain northwind.example (co_1); link contacts to that company or merge"
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8032,
+     "ms": 8032
+    }
+   ],
+   "metrics": {
+    "ms": 8032,
+    "firstReplyMs": 8032,
+    "plannerMs": 7991,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 9910,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 78,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-company-link-and-assign",
+   "category": "multi",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.companyId') FROM contacts WHERE id='ct_14' → \"co_2\", wanted \"co_1\""
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.accountManagerId') FROM companies WHERE id='co_1' → null, wanted \"us_2\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Link Kofi Brown to Northwind Traders and make Raj Iyer the account manager for that company",
+     "status": "done",
+     "reply": "Kofi Brown (contact): email kofi.brown@umbrella.example, phone +15553945850, company Umbrella, tags newsletter, status active.\nDone: Create company (Northwind Traders).\nDone: Link contact to company.\nDone: Assign account manager (Northwind Traders).",
+     "offered": [
+      "M02.A08",
+      "M02.A06",
+      "M02.A02",
+      "M47.A09",
+      "M29.A01",
+      "M02.A01",
+      "M02.A04",
+      "M02.A09",
+      "M47.A04",
+      "M04.A06",
+      "M03.A10",
+      "M36.A01",
+      "M49.A07",
+      "M36.A07",
+      "M23.A05",
+      "M01.A02",
+      "M01.A03",
+      "M48.A02",
+      "M01.A07",
+      "M03.A05",
+      "M01.A09",
+      "M03.A02",
+      "M24.A02",
+      "M46.A02",
+      "M37.A07",
+      "M20.A03"
+     ],
+     "planned": [
+      "M01.A02",
+      "M02.A01",
+      "M02.A06",
+      "M02.A08"
+     ],
+     "calls": [
+      {
+       "action": "M01.A02",
+       "args": {
+        "contactId": "ct_14"
+       }
+      },
+      {
+       "action": "M02.A01",
+       "args": {
+        "name": "Northwind Traders"
+       }
+      },
+      {
+       "action": "M02.A06",
+       "args": {
+        "companyId": "co_2",
+        "contactId": "ct_14"
+       }
+      },
+      {
+       "action": "M02.A08",
+       "args": {
+        "companyId": "co_2",
+        "accountManagerId": "us_2"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8551,
+     "ms": 8551
+    }
+   ],
+   "metrics": {
+    "ms": 8551,
+    "firstReplyMs": 8551,
+    "plannerMs": 8511,
+    "plannerRounds": 1,
+    "calls": 4,
+    "usage": {
+     "input": 11001,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 217,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-company-merge-duplicates",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M02.A09 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM companies WHERE json_extract(data,'$.name')='Acme Holdings Inc' → \"active\", wanted \"merged\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Acme Holdings and Acme Holdings Inc are the same company. Merge Acme Holdings Inc into Acme Holdings.",
+     "status": "failed",
+     "reply": "The plan was still invalid after one repair:\nstep s3: \"$s2.items[?name=Acme Holdings].id\" is not a valid $ref (forms: $s1.items, $s1.items[*].id, $item.id, $rr.userId)\nstep s3: \"$s2.items[?name=Acme Holdings Inc].id\" is not a valid $ref (forms: $s1.items, $s1.items[*].id, $item.id, $rr.userId)",
+     "offered": [
+      "M15.A08",
+      "M02.A05",
+      "M08.A09",
+      "M30.A07",
+      "M02.A03",
+      "M02.A09",
+      "M02.A08",
+      "M02.A01",
+      "M03.A10",
+      "M04.A01",
+      "M04.A05",
+      "M42.A05",
+      "M05.A06",
+      "M05.A07",
+      "M16.A09",
+      "M15.A09",
+      "M01.A05",
+      "M05.A05",
+      "M20.A10",
+      "M01.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "compileErrors": [
+      "step s1: can't resolve entity \"company\"; resolvable: appointment, campaign, contact, invoice, lead, listing, opportunity, tag, task, team, ticket, user",
+      "step s2: can't resolve entity \"company\"; resolvable: appointment, campaign, contact, invoice, lead, listing, opportunity, tag, task, team, ticket, user",
+      "step s3: \"$s2.items[?name=Acme Holdings].id\" is not a valid $ref (forms: $s1.items, $s1.items[*].id, $item.id, $rr.userId)",
+      "step s3: \"$s2.items[?name=Acme Holdings Inc].id\" is not a valid $ref (forms: $s1.items, $s1.items[*].id, $item.id, $rr.userId)"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 18433,
+     "ms": 18433
+    }
+   ],
+   "metrics": {
+    "ms": 18433,
+    "firstReplyMs": 18433,
+    "plannerMs": 18384,
+    "plannerRounds": 2,
+    "calls": 0,
+    "usage": {
+     "input": 18786,
+     "cachedRead": 6144,
+     "cacheWrite": 0,
+     "output": 311,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-company-who-works-there",
+   "category": "indirect",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M02.A10 not planned (was offered; planned: M01.A03)"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Who do we know at Northwind Traders?",
+     "status": "done",
+     "reply": "Found 2 contacts matching query Northwind Traders: Priya Nair (active), Tomas Ruiz (active).",
+     "offered": [
+      "M01.A03",
+      "M02.A01",
+      "M09.A07",
+      "M01.A05",
+      "M02.A03",
+      "M09.A08",
+      "M02.A10",
+      "M01.A01",
+      "M01.A09",
+      "M02.A06",
+      "M04.A03",
+      "M03.A01",
+      "M08.A08",
+      "M11.A02",
+      "M01.A10",
+      "M03.A03",
+      "M09.A01",
+      "M09.A06",
+      "M48.A03",
+      "M46.A01",
+      "M08.A10",
+      "M05.A07"
+     ],
+     "planned": [
+      "M01.A03"
+     ],
+     "calls": [
+      {
+       "action": "M01.A03",
+       "args": {
+        "query": "Northwind Traders"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 13865,
+     "ms": 13865
+    }
+   ],
+   "metrics": {
+    "ms": 13865,
+    "firstReplyMs": 13865,
+    "plannerMs": 13802,
+    "plannerRounds": 2,
+    "calls": 1,
+    "usage": {
+     "input": 15560,
+     "cachedRead": 6144,
+     "cacheWrite": 0,
+     "output": 134,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-form-create-with-fields",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a form called Contact Us with a required email field and an optional message textarea",
+     "status": "done",
+     "reply": "Done: Create form (Contact Us).\nDone: Add form field (Contact Us).\nDone: Add form field (Contact Us).",
+     "offered": [
+      "M18.A05",
+      "M10.A07",
+      "M10.A01",
+      "M10.A08",
+      "M14.A01",
+      "M27.A08",
+      "M23.A06",
+      "M13.A03",
+      "M13.A01",
+      "M18.A04",
+      "M47.A01",
+      "M18.A01",
+      "M28.A01",
+      "M13.A09",
+      "M01.A01",
+      "M19.A05",
+      "M10.A04",
+      "M16.A05"
+     ],
+     "planned": [
+      "M18.A01",
+      "M18.A04",
+      "M18.A04"
+     ],
+     "calls": [
+      {
+       "action": "M18.A01",
+       "args": {
+        "name": "Contact Us"
+       }
+      },
+      {
+       "action": "M18.A04",
+       "args": {
+        "formId": "fm_1",
+        "label": "Email",
+        "type": "email",
+        "required": true,
+        "mapsTo": "email"
+       }
+      },
+      {
+       "action": "M18.A04",
+       "args": {
+        "formId": "fm_1",
+        "label": "Message",
+        "type": "textarea",
+        "required": false
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7138,
+     "ms": 7138
+    }
+   ],
+   "metrics": {
+    "ms": 7138,
+    "firstReplyMs": 7138,
+    "plannerMs": 7095,
+    "plannerRounds": 1,
+    "calls": 3,
+    "usage": {
+     "input": 9336,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 159,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-form-publish",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M18.A08 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM forms WHERE json_extract(data,'$.name')='Contact Us' → \"draft\", wanted \"published\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Publish the Contact Us form",
+     "status": "clarify",
+     "reply": "Which form should I publish?",
+     "offered": [
+      "M37.A09",
+      "M37.A07",
+      "M18.A08",
+      "M46.A09",
+      "M01.A05",
+      "M41.A09",
+      "M36.A09",
+      "M42.A01",
+      "M40.A09",
+      "M45.A09",
+      "M23.A09",
+      "M47.A09",
+      "M28.A07",
+      "M13.A03",
+      "M45.A01",
+      "M38.A09",
+      "M35.A09",
+      "M19.A07",
+      "M36.A07",
+      "M23.A06",
+      "M16.A08",
+      "M20.A09"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6230,
+     "ms": 6230
+    }
+   ],
+   "metrics": {
+    "ms": 6230,
+    "firstReplyMs": 6230,
+    "plannerMs": 6200,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 9376,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 50,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-form-simulated-submit",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M18.A09 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM form_submissions WHERE json_extract(data,'$.formId')='fm_1' → \"SQL error: no such table: form_submissions\", wanted 1"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Submit a test response to the Contact Us form with the email test.user@example.com",
+     "status": "clarify",
+     "reply": "What other values should I use for the Contact Us form’s required fields?",
+     "offered": [
+      "M18.A09",
+      "M48.A03",
+      "M19.A09",
+      "M14.A09",
+      "M13.A09",
+      "M13.A02",
+      "M18.A10",
+      "M13.A04",
+      "M13.A03",
+      "M13.A10",
+      "M27.A08",
+      "M13.A01",
+      "M47.A08",
+      "M48.A01",
+      "M48.A04",
+      "M01.A03",
+      "M49.A03",
+      "M18.A08",
+      "M19.A07",
+      "M14.A01"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8724,
+     "ms": 8724
+    }
+   ],
+   "metrics": {
+    "ms": 8724,
+    "firstReplyMs": 8724,
+    "plannerMs": 8646,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 9228,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 59,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-form-submission-count",
+   "category": "indirect",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M18.A10 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /\\b3\\b/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "How many people have filled in the Contact Us form?",
+     "status": "clarify",
+     "reply": "Which Contact Us form do you mean? I can look up forms by name, then count its submissions.",
+     "offered": [
+      "M18.A10",
+      "M01.A09",
+      "M01.A01",
+      "M01.A05",
+      "M02.A10",
+      "M01.A06",
+      "M01.A07",
+      "M18.A03",
+      "M11.A10",
+      "M24.A05",
+      "M44.A07",
+      "M47.A09",
+      "M09.A07",
+      "M24.A06",
+      "M21.A07",
+      "M19.A10",
+      "M02.A06",
+      "M03.A01",
+      "M02.A01",
+      "M47.A01",
+      "M48.A01",
+      "M44.A01",
+      "M09.A01",
+      "M19.A01"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8789,
+     "ms": 8789
+    }
+   ],
+   "metrics": {
+    "ms": 8789,
+    "firstReplyMs": 8789,
+    "plannerMs": 8765,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 10056,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 64,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-funnel-ambiguous-name",
+   "category": "ambiguous",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Add a step called Upsell to the Spring Funnel",
+     "status": "clarify",
+     "reply": "Which funnel step or funnel ID should I add “Upsell” to?",
+     "offered": [
+      "M36.A04",
+      "M36.A01",
+      "M36.A05",
+      "M36.A07",
+      "M36.A06",
+      "M36.A08",
+      "M15.A05",
+      "M16.A04",
+      "M05.A01",
+      "M05.A06",
+      "M16.A05",
+      "M37.A05",
+      "M07.A01",
+      "M16.A06",
+      "M16.A01",
+      "M35.A01",
+      "M37.A01",
+      "M05.A08",
+      "M37.A06",
+      "M18.A06",
+      "M40.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7018,
+     "ms": 7018
+    }
+   ],
+   "metrics": {
+    "ms": 7018,
+    "firstReplyMs": 7018,
+    "plannerMs": 7002,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8906,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 59,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-funnel-conversion-metrics",
+   "category": "indirect",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M36.A10 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /0\\.2|20 ?%/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "How is the Webinar Signup funnel converting?",
+     "status": "failed",
+     "reply": "The plan was still invalid after one repair:\nstep s2: M36.A10 arg funnelId needs a single value, but $s1.items[*].id is a array",
+     "offered": [
+      "M36.A08",
+      "M36.A01",
+      "M36.A10",
+      "M36.A02",
+      "M36.A06",
+      "M36.A09",
+      "M03.A10",
+      "M37.A09",
+      "M37.A07",
+      "M37.A10",
+      "M27.A10",
+      "M11.A06",
+      "M11.A01",
+      "M11.A07",
+      "M11.A02",
+      "M05.A01",
+      "M35.A01",
+      "M37.A01",
+      "M15.A10",
+      "M50.A07",
+      "M18.A03",
+      "M27.A03",
+      "M36.A03",
+      "M36.A07",
+      "M36.A05",
+      "M36.A04",
+      "M50.A03",
+      "M43.A02",
+      "M50.A01",
+      "M46.A04",
+      "M46.A03",
+      "M39.A02",
+      "M03.A07",
+      "M05.A03",
+      "M35.A03",
+      "M23.A05",
+      "M05.A08",
+      "M37.A06",
+      "M18.A06",
+      "M40.A06",
+      "M20.A03"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "compileErrors": [
+      "step s1: can't resolve entity \"funnel\"; resolvable: appointment, campaign, contact, invoice, lead, listing, opportunity, tag, task, team, ticket, user",
+      "step s2: M36.A10 arg funnelId needs a single value, but $s1.items[*].id is a array"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 23754,
+     "ms": 23754
+    }
+   ],
+   "metrics": {
+    "ms": 23754,
+    "firstReplyMs": 23754,
+    "plannerMs": 23693,
+    "plannerRounds": 3,
+    "calls": 0,
+    "usage": {
+     "input": 32388,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 266,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-funnel-create-with-steps",
+   "category": "multi",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M36.A01 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_array_length(data,'$.steps') FROM funnels WHERE json_extract(data,'$.name')='Webinar Signup' → \"SQL error: no such table: funnels\", wanted 3"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.steps[2].name') FROM funnels WHERE json_extract(data,'$.name')='Webinar Signup' → \"SQL error: no such table: funnels\", wanted \"Thank You\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Create a funnel called Webinar Signup with three steps: Landing, Registration and Thank You",
+     "status": "clarify",
+     "reply": "What landing page, if any, should I link to a funnel step?",
+     "offered": [
+      "M36.A04",
+      "M37.A01",
+      "M24.A07",
+      "M36.A01",
+      "M37.A03",
+      "M24.A06",
+      "M36.A07",
+      "M36.A02",
+      "M37.A09",
+      "M37.A10",
+      "M36.A09",
+      "M37.A07",
+      "M03.A01",
+      "M36.A06",
+      "M37.A05",
+      "M05.A06",
+      "M16.A04",
+      "M39.A10",
+      "M35.A05",
+      "M18.A01",
+      "M23.A01",
+      "M35.A01",
+      "M38.A01",
+      "M21.A08",
+      "M21.A05",
+      "M42.A07",
+      "M05.A01",
+      "M39.A03"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7044,
+     "ms": 7044
+    }
+   ],
+   "metrics": {
+    "ms": 7044,
+    "firstReplyMs": 7044,
+    "plannerMs": 6992,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 10188,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 66,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-funnel-reorder-and-remove",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "In the Webinar Signup funnel, remove the Landing step and then put Thank You before Registration",
+     "status": "done",
+     "reply": "Done: Remove funnel step (Webinar Signup).\nDone: Reorder funnel steps (Webinar Signup).",
+     "offered": [
+      "M36.A03",
+      "M16.A06",
+      "M24.A08",
+      "M36.A09",
+      "M36.A07",
+      "M24.A07",
+      "M36.A05",
+      "M37.A09",
+      "M36.A06",
+      "M36.A04",
+      "M37.A10",
+      "M37.A07",
+      "M37.A01",
+      "M24.A09",
+      "M35.A09",
+      "M05.A03",
+      "M35.A03",
+      "M18.A08"
+     ],
+     "planned": [
+      "M36.A06",
+      "M36.A05"
+     ],
+     "calls": [
+      {
+       "action": "M36.A03",
+       "args": {
+        "query": "Webinar Signup"
+       }
+      },
+      {
+       "action": "M36.A06",
+       "args": {
+        "funnelId": "fn_1",
+        "stepId": "fs_1"
+       }
+      },
+      {
+       "action": "M36.A05",
+       "args": {
+        "funnelId": "fn_1",
+        "stepIds": [
+         "fs_3",
+         "fs_2"
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 14751,
+     "ms": 14756,
+     "confirmations": [
+      {
+       "stepId": "s1",
+       "planHash": "3dde79d092085258",
+       "targetsHash": "96c7c4c88aeb2ba6",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M36.A06",
+         "name": "Remove funnel step",
+         "args": {
+          "funnelId": "fn_1",
+          "stepId": "fs_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 14756,
+    "firstReplyMs": 14751,
+    "plannerMs": 14664,
+    "plannerRounds": 2,
+    "calls": 3,
+    "usage": {
+     "input": 17085,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 196,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-media-alt-text",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M39.A05 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM media_assets WHERE json_extract(data,'$.name')='hero.jpg' AND json_extract(data,'$.altText') LIKE '%offsite%' → 0, wanted 1"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Set the alt text of hero.jpg to Our team at the 2026 offsite",
+     "status": "clarify",
+     "reply": "Which media asset named hero.jpg should I update?",
+     "offered": [
+      "M39.A05",
+      "M49.A10",
+      "M12.A04",
+      "M49.A03",
+      "M10.A05",
+      "M37.A05",
+      "M49.A04",
+      "M23.A07",
+      "M44.A04",
+      "M37.A04",
+      "M49.A01",
+      "M37.A08",
+      "M49.A08",
+      "M11.A08",
+      "M49.A07",
+      "M20.A10",
+      "M05.A05",
+      "M13.A04",
+      "M15.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6707,
+     "ms": 6707
+    }
+   ],
+   "metrics": {
+    "ms": 6707,
+    "firstReplyMs": 6707,
+    "plannerMs": 6676,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8489,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 54,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-media-delete-in-use",
+   "category": "failure",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "reply",
+     "detail": "missing /used|referenc|page/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Delete hero.jpg",
+     "status": "clarify",
+     "reply": "Which asset named hero.jpg should I delete? Please provide its media asset ID.",
+     "offered": [
+      "M39.A10",
+      "M07.A05",
+      "M09.A10",
+      "M16.A06",
+      "M08.A05",
+      "M05.A09",
+      "M22.A04",
+      "M05.A05",
+      "M07.A07",
+      "M39.A07",
+      "M39.A08",
+      "M36.A06",
+      "M43.A10",
+      "M49.A06",
+      "M14.A05",
+      "M37.A01",
+      "M38.A01",
+      "M07.A03",
+      "M09.A02",
+      "M43.A07"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6592,
+     "ms": 6592
+    }
+   ],
+   "metrics": {
+    "ms": 6592,
+    "firstReplyMs": 6592,
+    "plannerMs": 6516,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8407,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 59,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-media-delete-unused",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M39.A10 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM media_assets WHERE json_extract(data,'$.name')='old-banner.png' → 1, wanted 0"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Delete old-banner.png, nothing uses it any more",
+     "status": "clarify",
+     "reply": "Which media asset named old-banner.png should I delete?",
+     "offered": [
+      "M20.A10",
+      "M12.A10",
+      "M39.A10",
+      "M20.A06",
+      "M08.A05",
+      "M07.A05",
+      "M02.A05",
+      "M09.A10",
+      "M10.A08",
+      "M05.A09",
+      "M26.A10",
+      "M25.A05",
+      "M16.A06",
+      "M39.A07",
+      "M49.A10",
+      "M40.A10",
+      "M13.A10",
+      "M01.A08",
+      "M37.A01",
+      "M38.A01",
+      "M07.A04",
+      "M09.A02"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6917,
+     "ms": 6917
+    }
+   ],
+   "metrics": {
+    "ms": 6917,
+    "firstReplyMs": 6917,
+    "plannerMs": 6877,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8683,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 55,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-media-share-link",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Give me a share link for hero.jpg that expires on 2026-11-30 at 17:00 UTC",
+     "status": "done",
+     "reply": "Done: Generate asset access link (hero.jpg).",
+     "offered": [
+      "M39.A09",
+      "M44.A08",
+      "M24.A03",
+      "M07.A06",
+      "M42.A04",
+      "M50.A06",
+      "M27.A06",
+      "M31.A06",
+      "M37.A05",
+      "M32.A07",
+      "M41.A05",
+      "M47.A09",
+      "M36.A07",
+      "M29.A01",
+      "M41.A07",
+      "M21.A03",
+      "M03.A03",
+      "M39.A02",
+      "M39.A03",
+      "M39.A04",
+      "M39.A01",
+      "M39.A08",
+      "M39.A07",
+      "M39.A06",
+      "M25.A03",
+      "M37.A03",
+      "M31.A03",
+      "M42.A03",
+      "M32.A03",
+      "M38.A03",
+      "M41.A03",
+      "M30.A03",
+      "M39.A10",
+      "M40.A02"
+     ],
+     "planned": [
+      "M39.A03",
+      "M39.A09"
+     ],
+     "calls": [
+      {
+       "action": "M39.A03",
+       "args": {
+        "query": "hero.jpg"
+       }
+      },
+      {
+       "action": "M39.A09",
+       "args": {
+        "assetId": "md_1",
+        "expiresAt": "2026-11-30T17:00:00Z"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 16178,
+     "ms": 16178
+    }
+   ],
+   "metrics": {
+    "ms": 16178,
+    "firstReplyMs": 16178,
+    "plannerMs": 16105,
+    "plannerRounds": 2,
+    "calls": 2,
+    "usage": {
+     "input": 32590,
+     "cachedRead": 14592,
+     "cacheWrite": 0,
+     "output": 209,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-media-upload",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Upload a PNG called company-logo.png, about 20 KB, into the brand folder",
+     "status": "done",
+     "reply": "Done: Upload media asset (company-logo.png).",
+     "offered": [
+      "M39.A01",
+      "M39.A06",
+      "M02.A05",
+      "M39.A03",
+      "M37.A01",
+      "M39.A07",
+      "M02.A04",
+      "M02.A01",
+      "M02.A06",
+      "M39.A02",
+      "M09.A01",
+      "M08.A01",
+      "M02.A09",
+      "M02.A02",
+      "M25.A06",
+      "M41.A05",
+      "M01.A05",
+      "M05.A05",
+      "M20.A10"
+     ],
+     "planned": [
+      "M39.A01"
+     ],
+     "calls": [
+      {
+       "action": "M39.A01",
+       "args": {
+        "name": "company-logo.png",
+        "mimeType": "image/png",
+        "sizeBytes": 20480,
+        "folder": "brand"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7408,
+     "ms": 7408
+    }
+   ],
+   "metrics": {
+    "ms": 7408,
+    "firstReplyMs": 7408,
+    "plannerMs": 7354,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8930,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 88,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-pipeline-add-and-rename-stage",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "In the Sales Pipeline add a stage called Contract at 90% and rename the Qualified stage to Discovery",
+     "status": "done",
+     "reply": "Done: Add pipeline stage (Sales Pipeline).\nDone: Rename pipeline stage (Sales Pipeline).",
+     "offered": [
+      "M05.A01",
+      "M05.A07",
+      "M05.A06",
+      "M03.A07",
+      "M05.A04",
+      "M04.A05",
+      "M05.A08",
+      "M05.A09",
+      "M04.A01",
+      "M03.A10",
+      "M09.A04",
+      "M04.A03",
+      "M36.A04",
+      "M49.A04",
+      "M04.A02",
+      "M36.A01",
+      "M05.A02",
+      "M43.A02",
+      "M05.A03",
+      "M05.A05",
+      "M05.A10",
+      "M36.A03",
+      "M20.A03",
+      "M46.A04",
+      "M20.A04",
+      "M39.A04",
+      "M08.A03",
+      "M24.A03",
+      "M40.A02",
+      "M35.A04",
+      "M42.A03",
+      "M36.A02"
+     ],
+     "planned": [
+      "M05.A06",
+      "M05.A07"
+     ],
+     "calls": [
+      {
+       "action": "M05.A03",
+       "args": {
+        "status": "active"
+       }
+      },
+      {
+       "action": "M05.A06",
+       "args": {
+        "pipelineId": "pl_1",
+        "name": "Contract",
+        "probability": 90
+       }
+      },
+      {
+       "action": "M05.A07",
+       "args": {
+        "pipelineId": "pl_1",
+        "stageId": "st_14_2",
+        "name": "Discovery"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 23610,
+     "ms": 23610
+    }
+   ],
+   "metrics": {
+    "ms": 23610,
+    "firstReplyMs": 23610,
+    "plannerMs": 23521,
+    "plannerRounds": 3,
+    "calls": 3,
+    "usage": {
+     "input": 29160,
+     "cachedRead": 9216,
+     "cacheWrite": 0,
+     "output": 264,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-pipeline-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a pipeline called Partner Deals with the stages Intro, Review and Signed",
+     "status": "done",
+     "reply": "Done: Create pipeline (Partner Deals).",
+     "offered": [
+      "M05.A06",
+      "M45.A06",
+      "M05.A01",
+      "M45.A07",
+      "M04.A08",
+      "M04.A05",
+      "M05.A07",
+      "M04.A01",
+      "M05.A09",
+      "M05.A08",
+      "M05.A04",
+      "M07.A01",
+      "M03.A10",
+      "M45.A01",
+      "M04.A02",
+      "M21.A02",
+      "M21.A03",
+      "M36.A04",
+      "M36.A01"
+     ],
+     "planned": [
+      "M05.A01"
+     ],
+     "calls": [
+      {
+       "action": "M05.A01",
+       "args": {
+        "name": "Partner Deals",
+        "stages": [
+         {
+          "name": "Intro"
+         },
+         {
+          "name": "Review"
+         },
+         {
+          "name": "Signed"
+         }
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6657,
+     "ms": 6657
+    }
+   ],
+   "metrics": {
+    "ms": 6657,
+    "firstReplyMs": 6657,
+    "plannerMs": 6600,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8523,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 93,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-pipeline-describe-stages",
+   "category": "indirect",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M05.A02 not planned (was offered; planned: M05.A03)"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /Negotiation/"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /75/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "What stages does our sales process go through, and how likely is a deal to close at each one?",
+     "status": "done",
+     "reply": "Found 1 pipeline: Sales Pipeline: status active.",
+     "offered": [
+      "M04.A05",
+      "M04.A07",
+      "M04.A01",
+      "M04.A10",
+      "M04.A03",
+      "M04.A02",
+      "M05.A10",
+      "M05.A06",
+      "M05.A01",
+      "M03.A10",
+      "M05.A07",
+      "M05.A05",
+      "M36.A09",
+      "M05.A09",
+      "M03.A01",
+      "M06.A06",
+      "M01.A03",
+      "M48.A02",
+      "M03.A03",
+      "M37.A09",
+      "M05.A03",
+      "M05.A02",
+      "M05.A08",
+      "M05.A04",
+      "M04.A08",
+      "M50.A09",
+      "M34.A05",
+      "M49.A08",
+      "M15.A10",
+      "M36.A03",
+      "M36.A02",
+      "M36.A05",
+      "M18.A06",
+      "M49.A02",
+      "M15.A02"
+     ],
+     "planned": [
+      "M05.A03"
+     ],
+     "calls": [
+      {
+       "action": "M05.A03",
+       "args": {}
+      },
+      {
+       "action": "M05.A03",
+       "args": {}
+      }
+     ],
+     "plannerRounds": 3,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 29142,
+     "ms": 29142
+    }
+   ],
+   "metrics": {
+    "ms": 29142,
+    "firstReplyMs": 29142,
+    "plannerMs": 29034,
+    "plannerRounds": 3,
+    "calls": 2,
+    "usage": {
+     "input": 42604,
+     "cachedRead": 20096,
+     "cacheWrite": 0,
+     "output": 244,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-pipeline-remove-stage-with-deals",
+   "category": "failure",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Remove the Proposal stage from the Sales Pipeline",
+     "status": "partial",
+     "reply": "Sales Pipeline (pipeline): status active.\nCouldn't remove empty pipeline stage: 2 deal(s) still sit in Proposal; move them first (M04.A05).",
+     "offered": [
+      "M05.A09",
+      "M05.A05",
+      "M05.A06",
+      "M05.A01",
+      "M05.A07",
+      "M04.A05",
+      "M05.A04",
+      "M36.A06",
+      "M04.A01",
+      "M16.A06",
+      "M05.A08",
+      "M05.A10",
+      "M05.A02",
+      "M05.A03",
+      "M02.A05",
+      "M01.A05",
+      "M14.A05",
+      "M40.A10",
+      "M49.A10",
+      "M36.A04"
+     ],
+     "planned": [
+      "M05.A02",
+      "M05.A09"
+     ],
+     "calls": [
+      {
+       "action": "M05.A03",
+       "args": {
+        "limit": 50
+       }
+      },
+      {
+       "action": "M05.A02",
+       "args": {
+        "pipelineId": "pl_1"
+       }
+      },
+      {
+       "action": "M05.A02",
+       "args": {
+        "pipelineId": "pl_1"
+       }
+      },
+      {
+       "action": "M05.A09",
+       "args": {
+        "pipelineId": "pl_1",
+        "stageId": "st_14_3"
+       },
+       "error": "CONFLICT: 2 deal(s) still sit in Proposal; move them first (M04.A05)"
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 16765,
+     "ms": 16767,
+     "confirmations": [
+      {
+       "stepId": "s3",
+       "planHash": "6530541f627f53a0",
+       "targetsHash": "354f3d1f3c977d4d",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M05.A09",
+         "name": "Remove empty pipeline stage",
+         "args": {
+          "pipelineId": "pl_1",
+          "stageId": "st_14_3"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 16767,
+    "firstReplyMs": 16765,
+    "plannerMs": 16696,
+    "plannerRounds": 2,
+    "calls": 4,
+    "usage": {
+     "input": 16492,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 180,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-pipeline-win-probability",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M05.A10 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(s.value,'$.probability') FROM pipelines p, json_each(p.data,'$.stages') s WHERE json_extract(p.data,'$.name')='Sales Pipeline' AND json_extract(s.value,'$.name')='Proposal' → 50, wanted 60"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Set the win probability of the Proposal stage in the Sales Pipeline to 60%",
+     "status": "failed",
+     "reply": "The plan was still invalid after one repair:\nstep s1: M05.A03 arg (args): Unrecognized key: \"query\"\nstep s3: \"$s2.stages[?name=Proposal].id\" is not a valid $ref (forms: $s1.items, $s1.items[*].id, $item.id, $rr.userId)",
+     "offered": [
+      "M05.A10",
+      "M05.A01",
+      "M05.A06",
+      "M05.A02",
+      "M04.A05",
+      "M05.A08",
+      "M05.A07",
+      "M04.A01",
+      "M04.A02",
+      "M03.A08",
+      "M50.A07",
+      "M34.A05",
+      "M05.A09",
+      "M05.A04",
+      "M05.A05",
+      "M36.A01",
+      "M36.A04",
+      "M05.A03",
+      "M04.A03",
+      "M50.A04",
+      "M22.A09",
+      "M27.A03",
+      "M34.A03",
+      "M35.A03",
+      "M20.A03",
+      "M36.A03",
+      "M03.A03",
+      "M09.A05",
+      "M02.A03",
+      "M10.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "compileErrors": [
+      "step s1: can't resolve entity \"pipeline\"; resolvable: appointment, campaign, contact, invoice, lead, listing, opportunity, tag, task, team, ticket, user",
+      "step s1: M05.A03 arg (args): Unrecognized key: \"query\"",
+      "step s3: \"$s2.stages[?name=Proposal].id\" is not a valid $ref (forms: $s1.items, $s1.items[*].id, $item.id, $rr.userId)"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 23268,
+     "ms": 23268
+    }
+   ],
+   "metrics": {
+    "ms": 23268,
+    "firstReplyMs": 23268,
+    "plannerMs": 23180,
+    "plannerRounds": 3,
+    "calls": 0,
+    "usage": {
+     "input": 26315,
+     "cachedRead": 9216,
+     "cacheWrite": 0,
+     "output": 316,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-report-compare-periods",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M50.A08 not planned (was offered; planned: M50.A03)"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Compare the New Contacts report for the last 30 days against the 30 days before that",
+     "status": "done",
+     "reply": "Found 1 report: New Contacts: metric new_contacts.",
+     "offered": [
+      "M50.A08",
+      "M50.A05",
+      "M50.A07",
+      "M50.A04",
+      "M50.A01",
+      "M30.A01",
+      "M22.A10",
+      "M50.A09",
+      "M01.A03",
+      "M01.A10",
+      "M01.A09",
+      "M28.A07",
+      "M21.A03",
+      "M26.A08",
+      "M01.A01",
+      "M09.A06",
+      "M36.A10",
+      "M22.A08",
+      "M09.A01",
+      "M36.A04",
+      "M22.A09",
+      "M14.A03",
+      "M27.A03",
+      "M13.A07",
+      "M50.A03",
+      "M11.A02",
+      "M50.A02",
+      "M50.A10",
+      "M02.A03",
+      "M01.A05",
+      "M24.A03",
+      "M45.A06",
+      "M29.A06",
+      "M38.A03",
+      "M07.A03",
+      "M21.A01",
+      "M20.A01",
+      "M28.A03",
+      "M32.A03"
+     ],
+     "planned": [
+      "M50.A03"
+     ],
+     "calls": [
+      {
+       "action": "M50.A03",
+       "args": {
+        "metric": "new_contacts"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 13854,
+     "ms": 13854
+    }
+   ],
+   "metrics": {
+    "ms": 13854,
+    "firstReplyMs": 13854,
+    "plannerMs": 13798,
+    "plannerRounds": 2,
+    "calls": 1,
+    "usage": {
+     "input": 22820,
+     "cachedRead": 6144,
+     "cacheWrite": 0,
+     "output": 145,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-report-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a saved report called Weekly New Leads that counts new leads over the last 7 days, grouped by source",
+     "status": "done",
+     "reply": "Done: Create saved report (Weekly New Leads).",
+     "offered": [
+      "M50.A01",
+      "M50.A06",
+      "M03.A01",
+      "M03.A06",
+      "M03.A03",
+      "M50.A02",
+      "M50.A07",
+      "M50.A04",
+      "M03.A04",
+      "M50.A10",
+      "M09.A01",
+      "M24.A01",
+      "M07.A01",
+      "M06.A01",
+      "M10.A01",
+      "M01.A01",
+      "M02.A01",
+      "M04.A01"
+     ],
+     "planned": [
+      "M50.A01"
+     ],
+     "calls": [
+      {
+       "action": "M50.A01",
+       "args": {
+        "name": "Weekly New Leads",
+        "metric": "new_leads",
+        "dateRange": {
+         "from": "2026-10-15",
+         "to": "2026-10-21"
+        },
+        "groupBy": "source"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8289,
+     "ms": 8289
+    }
+   ],
+   "metrics": {
+    "ms": 8289,
+    "firstReplyMs": 8289,
+    "plannerMs": 8245,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 9643,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 106,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-report-run",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M50.A07 not planned (was offered; planned: nothing)"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Run the Monthly Revenue report",
+     "status": "clarify",
+     "reply": "What is the saved report ID for “Monthly Revenue”?",
+     "offered": [
+      "M50.A10",
+      "M50.A07",
+      "M50.A09",
+      "M50.A08",
+      "M50.A05",
+      "M50.A01",
+      "M26.A07",
+      "M30.A01",
+      "M24.A01",
+      "M43.A10",
+      "M16.A10",
+      "M17.A09",
+      "M50.A02",
+      "M50.A06",
+      "M50.A04",
+      "M09.A06",
+      "M36.A10",
+      "M09.A08",
+      "M43.A09",
+      "M17.A06",
+      "M09.A03",
+      "M36.A04"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6742,
+     "ms": 6742
+    }
+   ],
+   "metrics": {
+    "ms": 6742,
+    "firstReplyMs": 6742,
+    "plannerMs": 6730,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 9388,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 55,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-report-schedule",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M50.A10 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.schedule.frequency') FROM saved_reports WHERE json_extract(data,'$.name')='Monthly Revenue' → null, wanted \"weekly\""
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.schedule.recipients[0]') FROM saved_reports WHERE json_extract(data,'$.name')='Monthly Revenue' → null, wanted \"maya@example.com\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Send the Monthly Revenue report every week to maya@example.com",
+     "status": "clarify",
+     "reply": "Which saved report should I schedule for weekly delivery?",
+     "offered": [
+      "M50.A10",
+      "M50.A06",
+      "M50.A07",
+      "M50.A09",
+      "M26.A07",
+      "M50.A01",
+      "M27.A08",
+      "M50.A05",
+      "M14.A09",
+      "M46.A09",
+      "M28.A08",
+      "M30.A01",
+      "M13.A03",
+      "M30.A04",
+      "M12.A03",
+      "M09.A06",
+      "M36.A10",
+      "M14.A05",
+      "M46.A03",
+      "M28.A03",
+      "M01.A03",
+      "M03.A03",
+      "M09.A03",
+      "M36.A04"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6741,
+     "ms": 6741
+    }
+   ],
+   "metrics": {
+    "ms": 6741,
+    "firstReplyMs": 6741,
+    "plannerMs": 6711,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 10489,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 54,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-report-top-rep",
+   "category": "indirect",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M50.A07 not planned (was offered; planned: M50.A03)"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Show me the Won Deals by Rep report",
+     "status": "done",
+     "reply": "Found 1 report: Won Deals by Rep: metric won_deals, group by owner.",
+     "offered": [
+      "M04.A08",
+      "M50.A03",
+      "M04.A02",
+      "M50.A07",
+      "M50.A02",
+      "M50.A09",
+      "M04.A03",
+      "M25.A02",
+      "M31.A02",
+      "M04.A06",
+      "M50.A08",
+      "M04.A10",
+      "M04.A05",
+      "M29.A09",
+      "M50.A01",
+      "M27.A09",
+      "M09.A03",
+      "M03.A02",
+      "M05.A06"
+     ],
+     "planned": [
+      "M50.A03"
+     ],
+     "calls": [
+      {
+       "action": "M50.A03",
+       "args": {
+        "metric": "won_deals",
+        "query": "Won Deals by Rep"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6761,
+     "ms": 6761
+    }
+   ],
+   "metrics": {
+    "ms": 6761,
+    "firstReplyMs": 6761,
+    "plannerMs": 6726,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8712,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 79,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-smartlist-count",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M09.A07 not planned (was offered; planned: M09.A03)"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /\\b3\\b/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "How many contacts are on the Umbrella contacts smart list?",
+     "status": "done",
+     "reply": "Found 1 smart_list: Umbrella contacts: target contact, status active.",
+     "offered": [
+      "M09.A01",
+      "M09.A03",
+      "M09.A08",
+      "M02.A10",
+      "M09.A07",
+      "M09.A02",
+      "M09.A10",
+      "M01.A03",
+      "M46.A06",
+      "M01.A09",
+      "M01.A05",
+      "M10.A03",
+      "M01.A06",
+      "M01.A02",
+      "M02.A06",
+      "M15.A03",
+      "M50.A03",
+      "M50.A09",
+      "M09.A04",
+      "M09.A06",
+      "M09.A05",
+      "M09.A09",
+      "M20.A03",
+      "M10.A01",
+      "M44.A03",
+      "M08.A08",
+      "M25.A03",
+      "M46.A03",
+      "M08.A02",
+      "M10.A09",
+      "M27.A03",
+      "M50.A07",
+      "M05.A03",
+      "M08.A03",
+      "M05.A04",
+      "M49.A04",
+      "M17.A05",
+      "M50.A04",
+      "M02.A03"
+     ],
+     "planned": [
+      "M09.A03"
+     ],
+     "calls": [
+      {
+       "action": "M09.A03",
+       "args": {
+        "target": "contact",
+        "limit": 50
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 12564,
+     "ms": 12564
+    }
+   ],
+   "metrics": {
+    "ms": 12564,
+    "firstReplyMs": 12564,
+    "plannerMs": 12461,
+    "plannerRounds": 2,
+    "calls": 1,
+    "usage": {
+     "input": 21053,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 215,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-smartlist-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Make a smart list called Umbrella contacts of every contact whose company is Umbrella",
+     "status": "done",
+     "reply": "Done: Create smart list (Umbrella contacts).",
+     "offered": [
+      "M02.A10",
+      "M09.A01",
+      "M02.A06",
+      "M02.A07",
+      "M09.A03",
+      "M01.A03",
+      "M09.A08",
+      "M09.A02",
+      "M09.A04",
+      "M10.A01",
+      "M09.A10",
+      "M10.A03",
+      "M02.A03",
+      "M01.A09",
+      "M01.A01",
+      "M08.A08",
+      "M47.A09"
+     ],
+     "planned": [
+      "M09.A01"
+     ],
+     "calls": [
+      {
+       "action": "M09.A01",
+       "args": {
+        "name": "Umbrella contacts",
+        "target": "contact",
+        "rules": [
+         {
+          "field": "company",
+          "op": "eq",
+          "value": "Umbrella"
+         }
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7133,
+     "ms": 7133
+    }
+   ],
+   "metrics": {
+    "ms": 7133,
+    "firstReplyMs": 7133,
+    "plannerMs": 7114,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8798,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 94,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-smartlist-duplicate-and-delete",
+   "category": "multi",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M09.A09 not planned (was offered; planned: M09.A03)"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M09.A10 not planned (was offered; planned: M09.A03)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM smart_lists WHERE json_extract(data,'$.name')='Hot leads' → \"active\", wanted \"deleted\""
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM smart_lists WHERE json_extract(data,'$.name')='Hot leads copy' → undefined, wanted \"active\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Duplicate the Hot leads smart list as Hot leads copy, then delete the original Hot leads list",
+     "status": "done",
+     "reply": "Found 1 smart_list: Hot leads: target lead, status active.",
+     "offered": [
+      "M09.A09",
+      "M03.A03",
+      "M09.A10",
+      "M09.A01",
+      "M09.A04",
+      "M03.A04",
+      "M09.A03",
+      "M03.A09",
+      "M14.A06",
+      "M46.A01",
+      "M09.A05",
+      "M46.A08",
+      "M01.A06",
+      "M03.A10",
+      "M03.A01",
+      "M01.A03",
+      "M02.A03",
+      "M04.A03",
+      "M24.A03",
+      "M07.A05",
+      "M08.A05",
+      "M10.A01",
+      "M05.A06",
+      "M07.A06"
+     ],
+     "planned": [
+      "M09.A03"
+     ],
+     "calls": [
+      {
+       "action": "M09.A03",
+       "args": {
+        "target": "lead"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [
+      "step s2: M09.A06 was not in <actions>; use a listed action, or reply search_tools with a query for what's missing"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 14964,
+     "ms": 14965
+    }
+   ],
+   "metrics": {
+    "ms": 14965,
+    "firstReplyMs": 14964,
+    "plannerMs": 14869,
+    "plannerRounds": 2,
+    "calls": 1,
+    "usage": {
+     "input": 21814,
+     "cachedRead": 6144,
+     "cacheWrite": 0,
+     "output": 161,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-survey-closed-rejects-response",
+   "category": "failure",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "reply",
+     "detail": "missing /closed/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Submit a test response to the Customer Satisfaction survey with a rating of 5",
+     "status": "clarify",
+     "reply": "What survey question should receive the rating of 5?",
+     "offered": [
+      "M19.A09",
+      "M45.A05",
+      "M18.A09",
+      "M45.A09",
+      "M45.A08",
+      "M45.A10",
+      "M19.A10",
+      "M45.A06",
+      "M19.A04",
+      "M45.A07",
+      "M19.A07",
+      "M19.A01",
+      "M47.A08",
+      "M18.A10",
+      "M19.A08",
+      "M45.A01",
+      "M18.A07"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7643,
+     "ms": 7643
+    }
+   ],
+   "metrics": {
+    "ms": 7643,
+    "firstReplyMs": 7643,
+    "plannerMs": 7623,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 7936,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 55,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-survey-create-with-rating",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a survey called Customer Satisfaction with a 1 to 5 rating question: How satisfied are you with our service?",
+     "status": "done",
+     "reply": "Done: Create survey (Customer Satisfaction).\nDone: Add survey question (Customer Satisfaction).",
+     "offered": [
+      "M19.A04",
+      "M27.A04",
+      "M19.A05",
+      "M45.A05",
+      "M19.A10",
+      "M45.A07",
+      "M45.A10",
+      "M19.A01",
+      "M45.A01",
+      "M45.A09",
+      "M19.A09",
+      "M45.A08",
+      "M19.A02",
+      "M03.A01",
+      "M47.A10",
+      "M18.A04",
+      "M28.A04",
+      "M32.A04",
+      "M18.A05",
+      "M16.A05"
+     ],
+     "planned": [
+      "M19.A01",
+      "M19.A04"
+     ],
+     "calls": [
+      {
+       "action": "M19.A01",
+       "args": {
+        "name": "Customer Satisfaction"
+       }
+      },
+      {
+       "action": "M19.A04",
+       "args": {
+        "surveyId": "sv_1",
+        "text": "How satisfied are you with our service?",
+        "type": "rating",
+        "required": true
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8212,
+     "ms": 8212
+    }
+   ],
+   "metrics": {
+    "ms": 8212,
+    "firstReplyMs": 8212,
+    "plannerMs": 8169,
+    "plannerRounds": 1,
+    "calls": 2,
+    "usage": {
+     "input": 9029,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 119,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-survey-publish-then-close",
+   "category": "followup",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M19.A08 not planned (was offered; planned: M19.A03, M19.A07)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM surveys WHERE json_extract(data,'$.name')='Customer Satisfaction' → \"open\", wanted \"closed\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Publish the Customer Satisfaction survey",
+     "status": "done",
+     "reply": "Done: Publish survey (Customer Satisfaction).",
+     "offered": [
+      "M19.A07",
+      "M45.A09",
+      "M19.A03",
+      "M19.A08",
+      "M19.A05",
+      "M45.A08",
+      "M19.A01",
+      "M19.A04",
+      "M46.A09",
+      "M45.A07",
+      "M45.A05",
+      "M45.A01",
+      "M41.A09",
+      "M36.A09",
+      "M45.A02",
+      "M18.A08",
+      "M37.A09",
+      "M47.A08",
+      "M18.A03"
+     ],
+     "planned": [
+      "M19.A03",
+      "M19.A07"
+     ],
+     "calls": [
+      {
+       "action": "M19.A03",
+       "args": {
+        "query": "Customer Satisfaction"
+       }
+      },
+      {
+       "action": "M19.A03",
+       "args": {
+        "query": "Customer Satisfaction"
+       }
+      },
+      {
+       "action": "M19.A07",
+       "args": {
+        "surveyId": "sv_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [
+      "step s2: M19.A07 arg surveyId needs a single value, but $s1.items[*].id is a array"
+     ],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 15003,
+     "ms": 15006,
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "30727113ce9900d4",
+       "targetsHash": "5d3d9a84af2687a2",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M19.A07",
+         "name": "Publish survey",
+         "args": {
+          "surveyId": "sv_1"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "user": "Actually we have enough answers, close it",
+     "status": "clarify",
+     "reply": "Which survey should I close?",
+     "offered": [
+      "M03.A07",
+      "M11.A06",
+      "M19.A09",
+      "M04.A07",
+      "M19.A08",
+      "M21.A10",
+      "M19.A10",
+      "M19.A06",
+      "M18.A10",
+      "M19.A03",
+      "M19.A07",
+      "M04.A08",
+      "M06.A08",
+      "M04.A09",
+      "M18.A07",
+      "M47.A06",
+      "M18.A09"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7108,
+     "ms": 7108
+    }
+   ],
+   "metrics": {
+    "ms": 22114,
+    "firstReplyMs": 15003,
+    "plannerMs": 22012,
+    "plannerRounds": 3,
+    "calls": 3,
+    "usage": {
+     "input": 25574,
+     "cachedRead": 6144,
+     "cacheWrite": 0,
+     "output": 259,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-survey-response-summary",
+   "category": "indirect",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M19.A10 not planned (was offered; planned: M19.A03)"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /\\b3\\b/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "How are people rating us in the Customer Satisfaction survey so far?",
+     "status": "done",
+     "reply": "Found 1 survey: Customer Satisfaction: status open, published at 2026-10-10T10:00:00.000Z.",
+     "offered": [
+      "M45.A05",
+      "M45.A10",
+      "M19.A04",
+      "M45.A06",
+      "M45.A07",
+      "M19.A03",
+      "M19.A10",
+      "M19.A07",
+      "M19.A02",
+      "M19.A09",
+      "M45.A01",
+      "M45.A08",
+      "M42.A09",
+      "M01.A03",
+      "M34.A04",
+      "M18.A04",
+      "M42.A03"
+     ],
+     "planned": [
+      "M19.A03"
+     ],
+     "calls": [
+      {
+       "action": "M19.A03",
+       "args": {
+        "query": "Customer Satisfaction",
+        "limit": 50
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6594,
+     "ms": 6594
+    }
+   ],
+   "metrics": {
+    "ms": 6594,
+    "firstReplyMs": 6594,
+    "plannerMs": 6567,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8123,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 74,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-tax-calculate",
+   "category": "indirect",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M34.A09 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /\\b20\\b/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "How much tax would Elodie Mercer pay on a $200 order of the Pro plan shipped to California?",
+     "status": "clarify",
+     "reply": "I couldn't find an opportunity for Elodie named “Pro.” What product ID should I use for the Pro plan?",
+     "offered": [
+      "M34.A09",
+      "M32.A06",
+      "M32.A08",
+      "M34.A01",
+      "M34.A02",
+      "M32.A01",
+      "M34.A08",
+      "M32.A04",
+      "M34.A05",
+      "M34.A07",
+      "M28.A08",
+      "M30.A04",
+      "M32.A10",
+      "M32.A02",
+      "M27.A10",
+      "M01.A02",
+      "M01.A03",
+      "M04.A02",
+      "M04.A03",
+      "M46.A05",
+      "M28.A01",
+      "M31.A09",
+      "M28.A07",
+      "M27.A08",
+      "M25.A01",
+      "M05.A06",
+      "M31.A01"
+     ],
+     "planned": [],
+     "calls": [
+      {
+       "action": "M01.A02",
+       "args": {
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M04.A03",
+       "args": {
+        "contactId": "ct_35",
+        "query": "Pro"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "compileErrors": [
+      "step s1: $s2 is not an earlier step (refs can only point back)"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 22659,
+     "ms": 22659
+    }
+   ],
+   "metrics": {
+    "ms": 22659,
+    "firstReplyMs": 22659,
+    "plannerMs": 22531,
+    "plannerRounds": 3,
+    "calls": 2,
+    "usage": {
+     "input": 33314,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 304,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-tax-exemption",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Record a tax exemption for Marcus Lee for California, certificate number EX-4471",
+     "status": "done",
+     "reply": "Done: Record customer tax exemption.",
+     "offered": [
+      "M34.A08",
+      "M42.A10",
+      "M34.A09",
+      "M27.A09",
+      "M34.A10",
+      "M34.A02",
+      "M34.A03",
+      "M34.A01",
+      "M32.A01",
+      "M32.A08",
+      "M03.A07",
+      "M09.A07",
+      "M42.A02",
+      "M25.A03",
+      "M31.A09",
+      "M01.A02",
+      "M01.A03",
+      "M41.A09",
+      "M40.A09",
+      "M09.A05",
+      "M31.A01"
+     ],
+     "planned": [
+      "M34.A08"
+     ],
+     "calls": [
+      {
+       "action": "M34.A08",
+       "args": {
+        "contactId": "ct_33",
+        "certificateNumber": "EX-4471",
+        "regions": [
+         "US-CA"
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 14774,
+     "ms": 14774
+    }
+   ],
+   "metrics": {
+    "ms": 14774,
+    "firstReplyMs": 14774,
+    "plannerMs": 14650,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 18627,
+     "cachedRead": 9088,
+     "cacheWrite": 0,
+     "output": 143,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-tax-rule-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a tax rule called CA Sales Tax at 7.25% for California",
+     "status": "done",
+     "reply": "Done: Create tax rule (CA Sales Tax).",
+     "offered": [
+      "M34.A01",
+      "M34.A02",
+      "M34.A05",
+      "M34.A04",
+      "M34.A09",
+      "M31.A01",
+      "M34.A10",
+      "M25.A01",
+      "M26.A05",
+      "M32.A08",
+      "M33.A04",
+      "M32.A01",
+      "M04.A01",
+      "M05.A10",
+      "M31.A05",
+      "M05.A01"
+     ],
+     "planned": [
+      "M34.A01"
+     ],
+     "calls": [
+      {
+       "action": "M34.A01",
+       "args": {
+        "name": "CA Sales Tax",
+        "rate": 7.25,
+        "region": "US-CA"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8547,
+     "ms": 8547
+    }
+   ],
+   "metrics": {
+    "ms": 8547,
+    "firstReplyMs": 8547,
+    "plannerMs": 8466,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8072,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 84,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-tax-rule-deactivate",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M34.A10 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM tax_rules WHERE json_extract(data,'$.name')='CA Sales Tax' → \"active\", wanted \"inactive\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Turn off the CA Sales Tax rule, we no longer collect it",
+     "status": "clarify",
+     "reply": "Which CA Sales Tax rule should I turn off?",
+     "offered": [
+      "M34.A10",
+      "M06.A10",
+      "M34.A01",
+      "M21.A09",
+      "M34.A08",
+      "M34.A06",
+      "M34.A09",
+      "M34.A05",
+      "M17.A08",
+      "M29.A08",
+      "M10.A08",
+      "M44.A06",
+      "M31.A10",
+      "M23.A10",
+      "M04.A09",
+      "M21.A05",
+      "M32.A09",
+      "M25.A05"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 9339,
+     "ms": 9339
+    }
+   ],
+   "metrics": {
+    "ms": 9339,
+    "firstReplyMs": 9339,
+    "plannerMs": 9199,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8310,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 54,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-template-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create an email template called Welcome Email with the subject Welcome aboard and the body: Hi {{firstName}}, thanks for joining us.",
+     "status": "done",
+     "reply": "Done: Create message template (Welcome Email).",
+     "offered": [
+      "M14.A01",
+      "M14.A04",
+      "M43.A05",
+      "M14.A02",
+      "M13.A06",
+      "M48.A01",
+      "M14.A03",
+      "M14.A09",
+      "M13.A01",
+      "M45.A01",
+      "M15.A05",
+      "M07.A01",
+      "M02.A01",
+      "M14.A07",
+      "M13.A09",
+      "M12.A01",
+      "M44.A07",
+      "M44.A09",
+      "M43.A01",
+      "M44.A01"
+     ],
+     "planned": [
+      "M14.A01"
+     ],
+     "calls": [
+      {
+       "action": "M14.A01",
+       "args": {
+        "name": "Welcome Email",
+        "channel": "email",
+        "subject": "Welcome aboard",
+        "body": "Hi {{firstName}}, thanks for joining us."
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7523,
+     "ms": 7523
+    }
+   ],
+   "metrics": {
+    "ms": 7523,
+    "firstReplyMs": 7523,
+    "plannerMs": 7463,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 9090,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 92,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-template-preview",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M14.A09 not planned (was offered; planned: M14.A02)"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /Grace/"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /3pm/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Show me the Appointment Reminder template filled in with firstName Grace and time 3pm",
+     "status": "failed",
+     "reply": "Couldn't get template: No template with id Appointment Reminder.",
+     "offered": [
+      "M14.A09",
+      "M22.A06",
+      "M14.A02",
+      "M22.A05",
+      "M21.A04",
+      "M21.A01",
+      "M22.A09",
+      "M20.A08",
+      "M28.A08",
+      "M21.A02",
+      "M20.A05",
+      "M20.A02",
+      "M20.A01",
+      "M21.A03",
+      "M22.A07",
+      "M03.A02",
+      "M03.A03",
+      "M13.A02",
+      "M12.A02",
+      "M12.A04"
+     ],
+     "planned": [
+      "M14.A02"
+     ],
+     "calls": [
+      {
+       "action": "M14.A02",
+       "args": {
+        "templateId": "Appointment Reminder"
+       },
+       "error": "NOT_FOUND: No template with id Appointment Reminder"
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7988,
+     "ms": 7988
+    }
+   ],
+   "metrics": {
+    "ms": 7988,
+    "firstReplyMs": 7988,
+    "plannerMs": 7954,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 18599,
+     "cachedRead": 12160,
+     "cacheWrite": 0,
+     "output": 88,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-template-restore-version",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Go back to the first version of the Follow-up Email template",
+     "status": "done",
+     "reply": "Done: Restore template version (Follow-up Email).",
+     "offered": [
+      "M14.A10",
+      "M14.A06",
+      "M14.A09",
+      "M13.A10",
+      "M14.A02",
+      "M14.A04",
+      "M13.A02",
+      "M14.A01",
+      "M13.A04",
+      "M15.A05",
+      "M13.A07",
+      "M11.A10",
+      "M11.A05",
+      "M14.A05",
+      "M14.A03",
+      "M07.A10",
+      "M09.A09",
+      "M12.A02",
+      "M07.A04",
+      "M12.A04"
+     ],
+     "planned": [
+      "M14.A03",
+      "M14.A10"
+     ],
+     "calls": [
+      {
+       "action": "M14.A03",
+       "args": {
+        "query": "Follow-up Email",
+        "channel": "email"
+       }
+      },
+      {
+       "action": "M14.A10",
+       "args": {
+        "templateId": "tpl_1",
+        "version": 1
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6942,
+     "ms": 6942
+    }
+   ],
+   "metrics": {
+    "ms": 6942,
+    "firstReplyMs": 6942,
+    "plannerMs": 6915,
+    "plannerRounds": 1,
+    "calls": 2,
+    "usage": {
+     "input": 8950,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 113,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-template-undeclared-variable",
+   "category": "failure",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M14.A08 not planned (was offered; planned: M14.A03)"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Check whether the Intro Email template uses any variables that haven't been declared",
+     "status": "done",
+     "reply": "Found 1 template: Intro Email: channel email, subject Hello, body Hi {{firstName}} from {{company}}, version 1, status active.",
+     "offered": [
+      "M14.A07",
+      "M14.A08",
+      "M14.A02",
+      "M14.A01",
+      "M14.A09",
+      "M14.A03",
+      "M13.A02",
+      "M13.A08",
+      "M44.A10",
+      "M14.A06",
+      "M14.A05",
+      "M14.A04",
+      "M16.A07",
+      "M44.A08",
+      "M16.A10"
+     ],
+     "planned": [
+      "M14.A03"
+     ],
+     "calls": [
+      {
+       "action": "M14.A03",
+       "args": {
+        "query": "Intro Email",
+        "channel": "email"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7162,
+     "ms": 7162
+    }
+   ],
+   "metrics": {
+    "ms": 7162,
+    "firstReplyMs": 7162,
+    "plannerMs": 7094,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 7669,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 75,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-trigger-bind-and-enable",
+   "category": "multi",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M17.A06 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M17.A07 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.workflowId') FROM event_triggers WHERE json_extract(data,'$.name')='Signup trigger' → null, wanted \"wf_1\""
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.enabled') FROM event_triggers WHERE json_extract(data,'$.name')='Signup trigger' → 0, wanted 1"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Connect the Signup trigger to the Welcome Series workflow and switch it on",
+     "status": "clarify",
+     "reply": "Which Signup trigger should I connect? I need its trigger ID to link it to the Welcome Series workflow.",
+     "offered": [
+      "M17.A06",
+      "M17.A04",
+      "M17.A07",
+      "M17.A08",
+      "M16.A08",
+      "M17.A01",
+      "M17.A02",
+      "M16.A01",
+      "M16.A04",
+      "M16.A09",
+      "M23.A05",
+      "M15.A07",
+      "M03.A01",
+      "M16.A03",
+      "M24.A06",
+      "M20.A05"
+     ],
+     "planned": [],
+     "calls": [
+      {
+       "action": "M16.A03",
+       "args": {
+        "query": "Welcome Series"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 17897,
+     "ms": 17897
+    }
+   ],
+   "metrics": {
+    "ms": 17897,
+    "firstReplyMs": 17897,
+    "plannerMs": 17855,
+    "plannerRounds": 2,
+    "calls": 1,
+    "usage": {
+     "input": 25983,
+     "cachedRead": 8576,
+     "cacheWrite": 0,
+     "output": 170,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-trigger-bind-draft-workflow",
+   "category": "failure",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Connect the Signup trigger to the Draft Flow workflow",
+     "status": "clarify",
+     "reply": "Which Signup trigger and Draft Flow workflow do you mean? Please provide their exact names or IDs.",
+     "offered": [
+      "M17.A06",
+      "M16.A08",
+      "M17.A07",
+      "M16.A01",
+      "M13.A01",
+      "M17.A09",
+      "M17.A01",
+      "M16.A04",
+      "M37.A07",
+      "M32.A01",
+      "M28.A01",
+      "M36.A01",
+      "M36.A09",
+      "M17.A08",
+      "M17.A02",
+      "M18.A08",
+      "M15.A07"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6872,
+     "ms": 6872
+    }
+   ],
+   "metrics": {
+    "ms": 6872,
+    "firstReplyMs": 6872,
+    "plannerMs": 6848,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8827,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 62,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-trigger-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create an event trigger called New form lead that fires when a form is submitted",
+     "status": "done",
+     "reply": "Done: Create event trigger (New form lead).",
+     "offered": [
+      "M17.A04",
+      "M17.A01",
+      "M18.A01",
+      "M17.A09",
+      "M17.A06",
+      "M17.A10",
+      "M17.A05",
+      "M18.A04",
+      "M18.A09",
+      "M03.A01",
+      "M37.A07",
+      "M18.A05",
+      "M10.A01",
+      "M18.A08",
+      "M13.A03",
+      "M16.A01",
+      "M19.A01",
+      "M37.A01"
+     ],
+     "planned": [
+      "M17.A01"
+     ],
+     "calls": [
+      {
+       "action": "M17.A01",
+       "args": {
+        "name": "New form lead",
+        "eventType": "form.submitted"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7064,
+     "ms": 7064
+    }
+   ],
+   "metrics": {
+    "ms": 7064,
+    "firstReplyMs": 7064,
+    "plannerMs": 7045,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 9185,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 79,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-trigger-firing-history",
+   "category": "indirect",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Has the Signup trigger fired recently?",
+     "status": "done",
+     "reply": "Found 2 reports matching trigger id trg_1: trf_1, trf_2.",
+     "offered": [
+      "M17.A10",
+      "M17.A04",
+      "M17.A09",
+      "M17.A03",
+      "M17.A07",
+      "M17.A01",
+      "M24.A09",
+      "M24.A06",
+      "M31.A09",
+      "M17.A05",
+      "M17.A06",
+      "M17.A08",
+      "M17.A02",
+      "M16.A10",
+      "M16.A07",
+      "M31.A06"
+     ],
+     "planned": [
+      "M17.A10"
+     ],
+     "calls": [
+      {
+       "action": "M17.A03",
+       "args": {
+        "query": "Signup"
+       }
+      },
+      {
+       "action": "M17.A10",
+       "args": {
+        "triggerId": "trg_1",
+        "limit": 50
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "compileErrors": [
+      "step s2: M17.A10 arg triggerId needs a single value, but $s1.items[*].id is a array"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 25573,
+     "ms": 25573
+    }
+   ],
+   "metrics": {
+    "ms": 25573,
+    "firstReplyMs": 25573,
+    "plannerMs": 25548,
+    "plannerRounds": 3,
+    "calls": 2,
+    "usage": {
+     "input": 34316,
+     "cachedRead": 9216,
+     "cacheWrite": 0,
+     "output": 278,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-trigger-test-event",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Test the Signup trigger with a sample form submission where the source is facebook_ads. Does it match?",
+     "status": "done",
+     "reply": "Done: Test trigger with sample event.",
+     "offered": [
+      "M18.A09",
+      "M09.A06",
+      "M17.A09",
+      "M09.A07",
+      "M03.A06",
+      "M19.A09",
+      "M14.A09",
+      "M37.A07",
+      "M17.A04",
+      "M18.A08",
+      "M37.A09",
+      "M31.A09",
+      "M37.A04",
+      "M09.A08",
+      "M40.A03",
+      "M01.A03",
+      "M50.A07",
+      "M16.A07",
+      "M09.A04",
+      "M19.A01",
+      "M14.A07",
+      "M31.A03",
+      "M16.A01",
+      "M17.A03",
+      "M17.A02",
+      "M17.A08",
+      "M17.A05",
+      "M17.A01",
+      "M17.A10",
+      "M24.A03",
+      "M18.A03",
+      "M18.A01",
+      "M18.A10",
+      "M24.A07",
+      "M15.A04",
+      "M18.A02",
+      "M24.A02",
+      "M18.A07",
+      "M16.A03",
+      "M16.A02",
+      "M16.A09"
+     ],
+     "planned": [
+      "M17.A09"
+     ],
+     "calls": [
+      {
+       "action": "M17.A03",
+       "args": {
+        "query": "Signup"
+       }
+      },
+      {
+       "action": "M17.A09",
+       "args": {
+        "triggerId": "trg_1",
+        "payload": {
+         "source": "facebook_ads"
+        },
+        "eventType": "form.submitted"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 25723,
+     "ms": 25723
+    }
+   ],
+   "metrics": {
+    "ms": 25723,
+    "firstReplyMs": 25723,
+    "plannerMs": 25611,
+    "plannerRounds": 3,
+    "calls": 2,
+    "usage": {
+     "input": 46754,
+     "cachedRead": 18432,
+     "cacheWrite": 0,
+     "output": 257,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-unsupported-ab-test-funnel",
+   "category": "unsupported",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Run an A/B test on the first step of the Webinar Signup funnel and tell me which version wins",
+     "status": "unsupported",
+     "reply": "I couldn't find an action for that (Run an A/B test on a funnel step (create or manage variants, split traffic, and compare results to determine a winner).).",
+     "offered": [
+      "M36.A06",
+      "M14.A10",
+      "M36.A10",
+      "M05.A10",
+      "M05.A01",
+      "M36.A04",
+      "M36.A07",
+      "M36.A05",
+      "M36.A09",
+      "M17.A09",
+      "M50.A07",
+      "M37.A09",
+      "M05.A06",
+      "M35.A09",
+      "M04.A08",
+      "M05.A09",
+      "M16.A06",
+      "M07.A10",
+      "M15.A10",
+      "M17.A06",
+      "M18.A03",
+      "M07.A08",
+      "M50.A08",
+      "M36.A08",
+      "M18.A09",
+      "M36.A01",
+      "M36.A03",
+      "M36.A02",
+      "M03.A10",
+      "M25.A06",
+      "M12.A09",
+      "M16.A07",
+      "M31.A09",
+      "M25.A10",
+      "M19.A09",
+      "M13.A09",
+      "M03.A07",
+      "M18.A02",
+      "M16.A04",
+      "M31.A02",
+      "M19.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 14025,
+     "ms": 14025
+    }
+   ],
+   "metrics": {
+    "ms": 14025,
+    "firstReplyMs": 14025,
+    "plannerMs": 13896,
+    "plannerRounds": 2,
+    "calls": 0,
+    "usage": {
+     "input": 20771,
+     "cachedRead": 6144,
+     "cacheWrite": 0,
+     "output": 155,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-website-build",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a website called Acme Landing with two pages, Home and Pricing, and make Home the home page",
+     "status": "done",
+     "reply": "Done: Create website (Acme Landing).\nDone: Add website page (Acme Landing).\nDone: Add website page (Acme Landing).\nDone: Set website home page (Acme Landing).",
+     "offered": [
+      "M35.A05",
+      "M35.A06",
+      "M26.A03",
+      "M37.A01",
+      "M35.A01",
+      "M35.A09",
+      "M37.A08",
+      "M37.A09",
+      "M37.A02",
+      "M35.A10",
+      "M37.A03",
+      "M37.A05",
+      "M36.A07",
+      "M26.A01",
+      "M23.A01",
+      "M38.A01",
+      "M25.A03",
+      "M44.A03",
+      "M18.A01"
+     ],
+     "planned": [
+      "M35.A01",
+      "M35.A05",
+      "M35.A05",
+      "M35.A06"
+     ],
+     "calls": [
+      {
+       "action": "M35.A01",
+       "args": {
+        "name": "Acme Landing"
+       }
+      },
+      {
+       "action": "M35.A05",
+       "args": {
+        "websiteId": "ws_1",
+        "title": "Home",
+        "slug": "home"
+       }
+      },
+      {
+       "action": "M35.A05",
+       "args": {
+        "websiteId": "ws_1",
+        "title": "Pricing",
+        "slug": "pricing"
+       }
+      },
+      {
+       "action": "M35.A06",
+       "args": {
+        "websiteId": "ws_1",
+        "pageId": "pg_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7690,
+     "ms": 7690
+    }
+   ],
+   "metrics": {
+    "ms": 7690,
+    "firstReplyMs": 7690,
+    "plannerMs": 7578,
+    "plannerRounds": 1,
+    "calls": 4,
+    "usage": {
+     "input": 8931,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 190,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-website-publish-without-home",
+   "category": "failure",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM websites WHERE json_extract(data,'$.name')='Acme Landing' → \"published\", wanted \"draft\""
+    },
+    {
+     "kind": "changes",
+     "detail": "2 records changed"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Publish the Acme Landing website",
+     "status": "done",
+     "reply": "Done: Set website home page (Acme Landing), already done earlier.\nDone: Publish website (Acme Landing).",
+     "offered": [
+      "M35.A09",
+      "M37.A09",
+      "M37.A01",
+      "M37.A02",
+      "M36.A07",
+      "M35.A10",
+      "M37.A10",
+      "M35.A01",
+      "M37.A07",
+      "M37.A04",
+      "M36.A09",
+      "M35.A05",
+      "M40.A09",
+      "M23.A09",
+      "M35.A06",
+      "M38.A09",
+      "M18.A08",
+      "M46.A09",
+      "M19.A07",
+      "M41.A09",
+      "M39.A10",
+      "M36.A01",
+      "M18.A01",
+      "M23.A01",
+      "M38.A01",
+      "M20.A09",
+      "M39.A03",
+      "M35.A04",
+      "M35.A02",
+      "M35.A03",
+      "M37.A03",
+      "M46.A02",
+      "M37.A08",
+      "M38.A03",
+      "M43.A02",
+      "M35.A08",
+      "M40.A02",
+      "M46.A03",
+      "M35.A07",
+      "M27.A03",
+      "M41.A03",
+      "M39.A08",
+      "M05.A04",
+      "M03.A04",
+      "M46.A04",
+      "M36.A02",
+      "M36.A03",
+      "M02.A03",
+      "M39.A02"
+     ],
+     "planned": [
+      "M35.A03",
+      "M35.A06",
+      "M35.A09"
+     ],
+     "calls": [
+      {
+       "action": "M35.A03",
+       "args": {
+        "query": "Acme Landing"
+       }
+      },
+      {
+       "action": "M35.A03",
+       "args": {
+        "query": "Acme Landing"
+       }
+      },
+      {
+       "action": "M35.A06",
+       "args": {
+        "websiteId": "ws_1",
+        "pageId": "pg_1"
+       }
+      },
+      {
+       "action": "M35.A03",
+       "args": {
+        "query": "Acme Landing"
+       }
+      },
+      {
+       "action": "M35.A09",
+       "args": {
+        "websiteId": "ws_1"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 23000,
+     "ms": 23002,
+     "confirmations": [
+      {
+       "stepId": "s3",
+       "planHash": "c4b5977dfc9b869d",
+       "targetsHash": "33928d23d06f9a51",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M35.A09",
+         "name": "Publish website",
+         "args": {
+          "websiteId": "ws_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 23002,
+    "firstReplyMs": 23000,
+    "plannerMs": 22926,
+    "plannerRounds": 3,
+    "calls": 5,
+    "usage": {
+     "input": 38072,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 268,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-website-seo-defaults",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M35.A08 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM websites WHERE json_extract(data,'$.name')='Acme Landing' AND json_extract(data,'$.seoDefaults.title') LIKE '%better widgets%' → 0, wanted 1"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Set the default SEO title for Acme Landing to Acme | Home of better widgets",
+     "status": "clarify",
+     "reply": "Which website should I update with the default SEO title “Acme | Home of better widgets”?",
+     "offered": [
+      "M35.A08",
+      "M37.A08",
+      "M38.A07",
+      "M37.A01",
+      "M37.A02",
+      "M37.A04",
+      "M37.A03",
+      "M37.A09",
+      "M36.A07",
+      "M39.A05",
+      "M05.A07",
+      "M35.A06",
+      "M35.A02",
+      "M26.A09",
+      "M04.A05",
+      "M04.A02",
+      "M04.A03",
+      "M18.A07",
+      "M05.A04",
+      "M25.A09"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7264,
+     "ms": 7264
+    }
+   ],
+   "metrics": {
+    "ms": 7264,
+    "firstReplyMs": 7264,
+    "plannerMs": 7194,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 8875,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 63,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-website-unpublish",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Take the Acme Landing website offline",
+     "status": "done",
+     "reply": "Done: Unpublish website (Acme Landing).",
+     "offered": [
+      "M35.A10",
+      "M37.A10",
+      "M35.A09",
+      "M23.A10",
+      "M38.A10",
+      "M37.A01",
+      "M37.A09",
+      "M37.A02",
+      "M37.A03",
+      "M36.A07",
+      "M35.A01",
+      "M37.A04",
+      "M35.A05",
+      "M35.A06",
+      "M35.A03",
+      "M41.A10",
+      "M36.A09",
+      "M38.A09",
+      "M18.A08",
+      "M23.A09",
+      "M46.A09",
+      "M20.A09"
+     ],
+     "planned": [
+      "M35.A10"
+     ],
+     "calls": [
+      {
+       "action": "M35.A03",
+       "args": {
+        "status": "published",
+        "query": "Acme Landing"
+       }
+      },
+      {
+       "action": "M35.A10",
+       "args": {
+        "websiteId": "ws_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 14038,
+     "ms": 14041,
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "43df4d8f51f0f1b6",
+       "targetsHash": "4a74f08d6c4df3c3",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M35.A10",
+         "name": "Unpublish website",
+         "args": {
+          "websiteId": "ws_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 14041,
+    "firstReplyMs": 14038,
+    "plannerMs": 14016,
+    "plannerRounds": 2,
+    "calls": 2,
+    "usage": {
+     "input": 18699,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 149,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-workflow-create-with-wait",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Create a workflow called New Lead Follow-up and give it a wait step of 60 minutes",
+     "status": "done",
+     "reply": "Done: Create workflow (New Lead Follow-up).\nDone: Add workflow step (New Lead Follow-up).",
+     "offered": [
+      "M06.A01",
+      "M16.A04",
+      "M16.A01",
+      "M16.A06",
+      "M15.A05",
+      "M16.A05",
+      "M36.A04",
+      "M21.A01",
+      "M16.A08",
+      "M16.A07",
+      "M03.A01",
+      "M36.A05",
+      "M36.A01",
+      "M01.A01",
+      "M04.A01",
+      "M07.A01",
+      "M47.A01",
+      "M17.A01",
+      "M15.A01"
+     ],
+     "planned": [
+      "M16.A01",
+      "M16.A04"
+     ],
+     "calls": [
+      {
+       "action": "M16.A01",
+       "args": {
+        "name": "New Lead Follow-up"
+       }
+      },
+      {
+       "action": "M16.A04",
+       "args": {
+        "workflowId": "wf_1",
+        "kind": "wait",
+        "name": "Wait 60 minutes",
+        "waitMinutes": 60
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7275,
+     "ms": 7275
+    }
+   ],
+   "metrics": {
+    "ms": 7275,
+    "firstReplyMs": 7275,
+    "plannerMs": 7236,
+    "plannerRounds": 1,
+    "calls": 2,
+    "usage": {
+     "input": 9159,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 118,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-workflow-pause",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M16.A09 not planned (was offered; planned: M16.A03)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM workflows WHERE json_extract(data,'$.name')='Welcome Series' → \"published\", wanted \"paused\""
+    }
+   ],
+   "turns": [
+    {
+     "user": "Pause the Welcome Series workflow",
+     "status": "done",
+     "reply": "Found 1 workflow: Welcome Series: status published, published at 2026-10-15T10:00:00.000Z.",
+     "offered": [
+      "M16.A09",
+      "M16.A08",
+      "M16.A06",
+      "M30.A07",
+      "M17.A08",
+      "M16.A01",
+      "M16.A04",
+      "M15.A08",
+      "M16.A03",
+      "M30.A08",
+      "M15.A09",
+      "M17.A06",
+      "M16.A05",
+      "M16.A07",
+      "M16.A02",
+      "M18.A08",
+      "M15.A07",
+      "M17.A07",
+      "M36.A06"
+     ],
+     "planned": [
+      "M16.A03"
+     ],
+     "calls": [
+      {
+       "action": "M16.A03",
+       "args": {
+        "query": "Welcome Series"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7825,
+     "ms": 7825
+    }
+   ],
+   "metrics": {
+    "ms": 7825,
+    "firstReplyMs": 7825,
+    "plannerMs": 7801,
+    "plannerRounds": 1,
+    "calls": 1,
+    "usage": {
+     "input": 8595,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 71,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-workflow-publish-empty",
+   "category": "failure",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "reply",
+     "detail": "missing /step/"
+    }
+   ],
+   "turns": [
+    {
+     "user": "Publish the Empty Flow workflow",
+     "status": "clarify",
+     "reply": "What is the workflow ID for “Empty Flow”?",
+     "offered": [
+      "M16.A08",
+      "M16.A07",
+      "M16.A01",
+      "M16.A09",
+      "M16.A04",
+      "M38.A09",
+      "M36.A09",
+      "M37.A09",
+      "M35.A09",
+      "M17.A06",
+      "M16.A02",
+      "M41.A09",
+      "M40.A09",
+      "M46.A09",
+      "M45.A09",
+      "M18.A08",
+      "M15.A07",
+      "M17.A07",
+      "M14.A08",
+      "M17.A09",
+      "M17.A01",
+      "M15.A01",
+      "M14.A03"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7919,
+     "ms": 7919
+    }
+   ],
+   "metrics": {
+    "ms": 7919,
+    "firstReplyMs": 7919,
+    "plannerMs": 7897,
+    "plannerRounds": 1,
+    "calls": 0,
+    "usage": {
+     "input": 9364,
+     "cachedRead": 3072,
+     "cacheWrite": 0,
+     "output": 54,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-workflow-run-history",
+   "category": "indirect",
+   "pass": true,
+   "failures": [],
+   "turns": [
+    {
+     "user": "Has the Welcome Series workflow actually run for anyone yet?",
+     "status": "done",
+     "reply": "Found 2 workflows: wfr_1 (completed), wfr_2 (completed).",
+     "offered": [
+      "M16.A08",
+      "M16.A07",
+      "M16.A01",
+      "M16.A10",
+      "M16.A03",
+      "M16.A04",
+      "M50.A07",
+      "M17.A06",
+      "M05.A01",
+      "M17.A09",
+      "M48.A01",
+      "M17.A10",
+      "M23.A01",
+      "M44.A01",
+      "M11.A10",
+      "M18.A08",
+      "M15.A07",
+      "M17.A07",
+      "M14.A08",
+      "M17.A01",
+      "M15.A01",
+      "M14.A03"
+     ],
+     "planned": [
+      "M16.A03",
+      "M16.A10"
+     ],
+     "calls": [
+      {
+       "action": "M16.A03",
+       "args": {
+        "query": "Welcome Series"
+       }
+      },
+      {
+       "action": "M16.A10",
+       "args": {
+        "workflowId": "wf_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7322,
+     "ms": 7322
+    }
+   ],
+   "metrics": {
+    "ms": 7322,
+    "firstReplyMs": 7322,
+    "plannerMs": 7304,
+    "plannerRounds": 1,
+    "calls": 2,
+    "usage": {
+     "input": 9209,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 105,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  }
+ ]
+}
