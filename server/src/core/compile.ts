@@ -19,8 +19,6 @@ import type { IdentityBinding } from "./identity.js";
 export interface Call {
   action: RegisteredAction;
   args: Record<string, unknown>;
-  /** Arg paths filled from a list ("$s2.items[*].id") that must hold exactly one value when the step runs. */
-  one?: (string | number)[][];
 }
 
 export type CStep = { id: string; deps: string[]; type: JsonSchema } & (
@@ -659,7 +657,6 @@ function compileCall(id: string, argsJson: string, registry: Registry, scope: Sc
 
   // Refs: each must type-check, and its shape must fit the arg it fills.
   const refs = collectRefs(args);
-  const one: (string | number)[][] = [];
   let ok = true;
   for (const r of refs) {
     if (r.template) {
@@ -673,17 +670,10 @@ function compileCall(id: string, argsJson: string, registry: Registry, scope: Sc
     }
     const want = schemaAt(action.inputSchema, r.at);
     const [have, need] = [kindOf(t), want ? kindOf(want) : "any"];
-    if (have === "array" && need === "scalar" && oneOf(r.ref, t, scope)) {
-      // "the overdue invoice" planned as a search: the step runs only if the search found exactly one.
-      one.push(r.at);
-      continue;
-    }
     if (have !== "any" && need !== "any" && have !== need) {
-      // A search's records where one id belongs: the one-match form is the fix, not [0].
-      const records = have === "array" && need === "scalar" && !r.ref.includes("[") && !!((unwrap(t).items as JsonSchema | undefined)?.properties as Record<string, unknown> | undefined)?.id;
       err(
         `${id} arg ${r.at.join(".")} needs a ${need === "scalar" ? "single value" : need}, but ${r.ref} is ${have === "scalar" ? "a single value" : `a ${have === "array" ? "list" : have}`}` +
-          (records ? `; write ${r.ref}[*].id to use the one record it finds (the step runs only when exactly one matched)` : ""),
+          (have === "array" && need === "scalar" ? `; a record the user named is a $lookup in this arg, not a search; for every record in the list, run ${id} in a forEach step with the arg set to "$item.id" (a read's results are collected in "$sN[*].results[k]")` : ""),
       );
       ok = false;
       continue;
@@ -724,15 +714,7 @@ function compileCall(id: string, argsJson: string, registry: Registry, scope: Sc
     err(`${id} needs one of these input groups: ${groups.map((g) => g.join(" + ")).join(" or ")}`);
     ok = false;
   }
-  return ok ? { action, args, ...(one.length ? { one } : {}) } : null;
-}
-
-/** A top-level step's ref that picks one field from each item of an earlier step's list. */
-function oneOf(raw: string, t: JsonSchema, scope: Scope): boolean {
-  const ref = parseRef(raw);
-  if (!ref || RESERVED_ROOTS.has(ref.root) || scope.item || ref.path.filter((p) => "all" in p).length !== 1) return false;
-  const items = unwrap(t).items as JsonSchema | undefined;
-  return !!items && kindOf(items) === "scalar";
+  return ok ? { action, args } : null;
 }
 
 /** For an unknown argument name: the action's real argument names, and the closest one. */

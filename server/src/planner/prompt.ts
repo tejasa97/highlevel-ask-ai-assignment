@@ -65,7 +65,8 @@ Rules:
 - A search returns a list. For one record the user named, don't search and pass "$s1.items[0].id" or "$s1.items[*].id"
   into a single-ID argument: "send Elena Costa's quote" is argsJson
   {"quoteId":{"$lookup":{"entity":"quote","name":"Elena Costa's quote"}}}. Loop over a search only
-  when the user asked for every match ("all", "each", a filter like "overdue").
+  when the user asked for every match ("all", "each", a filter like "overdue"). Any list, including a filter, exclude
+  or sort result, goes into a single-ID argument only one item at a time: a forEach whose call takes "$item.id".
 - You may also use resolve steps (entity: one of <resolvable>, optional whereJson for qualifiers), then "$s1.id".
   Resolve returns one {id,name}, not a list. Name a record as the user wrote it ("Portal export fails", "Sarah Johnson"),
   without record-type words; qualifiers go in whereJson. Do not invent resolver types, IDs, or JSONPath expressions such as [?name=...].

@@ -220,27 +220,6 @@ export async function execute(plan: CompiledPlan, registry: Registry, ctx: Actio
     if (!c || !/\.items$/.test(raw)) return undefined;
     return list.filter((x) => norm(labelOf(x) ?? "") === norm(c.name)).length >= 2 ? c : undefined;
   };
-  /** Fills each arg the compiler marked as one value of a list, or says why the list doesn't hold exactly one. */
-  const onlyOne = (call: Call): { call: Call } | { error: StepError } | { ask: Clarification } => {
-    if (!call.one?.length) return { call };
-    const args = structuredClone(call.args);
-    for (const at of call.one) {
-      const parent = at.slice(0, -1).reduce<any>((o, k) => o[k], args);
-      const raw = parent[at.at(-1)!] as string;
-      const values = asList(refValue(raw), raw);
-      if (values.length === 1) {
-        parent[at.at(-1)!] = values[0];
-        continue;
-      }
-      if (values.length === 0) return { error: { code: "NOT_FOUND", message: `${raw} found nothing, so there is no ${at.at(-1)} to ${call.action.name.toLowerCase()} with` } };
-      const ref = parseRef(raw)!;
-      const items = asList(valueAt(outputs.get(ref.root), ref.path.slice(0, ref.path.findIndex((p) => "all" in p)), `$${ref.root}`), raw);
-      const candidates = candidatesOf(items.slice(0, 20));
-      const search = searched.get(ref.root);
-      return { ask: { stepId: ref.root, entity: search?.entity ?? call.action.entities?.consumes?.[0] ?? "record", name: search?.query ?? String(at.at(-1)), candidates } };
-    }
-    return { call: { ...call, args } };
-  };
   const rootOf = (raw: string) => parseRef(raw)?.root ?? "";
   /**
    * A filter or exclude over a short list is short too: records it never saw may belong in it. A capped list stays
@@ -403,13 +382,7 @@ export async function execute(plan: CompiledPlan, registry: Registry, ctx: Actio
         }
 
         case "action": {
-          const single = onlyOne(step.call);
-          if ("ask" in single) return ask(step, single.ask);
-          if ("error" in single) {
-            fail(single.error);
-            break;
-          }
-          const args = concreteArgs(single.call, lookup());
+          const args = concreteArgs(step.call, lookup());
           if (!args.ok) {
             fail(args.error);
             break;

@@ -284,6 +284,16 @@ describe("ref errors name the legal steps", () => {
     assert.match(read.errors.join("\n"), /step s2: a filter needs whereJson.*keeps all of "\$s1\.items\[\*\]\.id": where a step reads \$s2, write that list instead/);
   });
 
+  test("a list, from a search or a filter, can't fill a single-ID arg: the repair is a $lookup for a named record or a forEach", () => {
+    const hint = /M21\.A03 arg leadId needs a single value, but \$\w+\.items\[\*\]\.id is a list; a record the user named is a \$lookup.*forEach.*"\$item\.id"/;
+    const filtered = compile(plan([action("s1", "M03.A03", {}), op("s2", "filter", { in: "$s1.items", where: { status: "new" } }), action("s3", "M21.A03", { leadId: "$s2.items[*].id" })]), registry);
+    assert.ok(!filtered.ok);
+    assert.match(filtered.errors.join("\n"), hint);
+    const searched = compile(plan([action("s1", "M03.A03", {}), action("s2", "M21.A03", { leadId: "$s1.items[*].id" })]), registry);
+    assert.ok(!searched.ok);
+    assert.match(searched.errors.join("\n"), hint);
+  });
+
   test("a {{template}} holding an expression is refused, since nothing in it would be computed", () => {
     const r = compile(plan([action("s1", "M06.A03", {}), action("s2", "M06.A06", { taskId: "{{$s1.items[0].id === 'tk_1' ? 'tk_2' : 'tk_3'}}", dueDate: "2026-10-22" })]), registry);
     assert.ok(!r.ok);
