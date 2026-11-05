@@ -181,6 +181,10 @@ function walkType(schema: JsonSchema, path: Seg[], label: string): { type: JsonS
         cur = ((s.prefixItems as JsonSchema[] | undefined)?.[seg.index] ?? items) as JsonSchema;
         continue;
       }
+      // "results[*]" has one shape per "do" call: what follows must fit one of them, or it reads nothing at run time.
+      const calls = (s.prefixItems ?? []) as JsonSchema[];
+      const tried = calls.map((c) => walkType(c, path.slice(i + 1), `${here}[*]`));
+      if (tried.length && tried.every((t) => "error" in t)) return tried[0]!;
       const rest = walkType(items, path.slice(i + 1), `${here}[*]`);
       if ("error" in rest) return rest;
       // "[*]" twice ("$s2[*].results[0].items[*].leadId") is one flat list, not a list per item.
