@@ -29,7 +29,7 @@ describe("reading a loop's results", () => {
   });
 
   test("results[*] followed by a field no call returned is refused, not read as nothing", () => {
-    assert.match(String((typeAt(loop, at("$s2[*].results[*].leadId"), "$s2") as { error: string }).error), /\$s2\[\*\]\.results\[\*\] has no field "leadId"; fields: items, total/);
+    assert.match(String((typeAt(loop, at("$s2[*].results[*].leadId"), "$s2") as { error: string }).error), /\$s2\[\*\]\.results\[\*\] has no field "leadId"; fields: items, total \(it is a field of the items: \$s2\[\*\]\.results\[\*\]\.items\[\*\]\.leadId\)/);
     assert.ok("type" in typeAt(loop, at("$s2[*].results[*].total"), "$s2"));
   });
 });

@@ -169,7 +169,7 @@ function walkType(schema: JsonSchema, path: Seg[], label: string): { type: JsonS
         if (through) return walkType(cur, [...through, ...path.slice(i + 1)], here);
         // ".items" on the loop's list was read as the list itself, so the path shown leaves it out.
         const at = here.replace(/\.items(?=\[\*\])/g, "");
-        const tip = loop ? ` (a forEach step's output: "item" is the looped value and results[k] what its do[k] call returned, so a field of what do[0] returned is ${at}.results[0].${seg.field}, or ${at}.results[0].items[*].${seg.field} when it returned a list)` : "";
+        const tip = loop ? ` (a forEach step's output: "item" is the looped value and results[k] what its do[k] call returned, so a field of what do[0] returned is ${at}.results[0].${seg.field}, or ${at}.results[0].items[*].${seg.field} when it returned a list)` : fieldsOf((props.items?.items ?? ANY) as JsonSchema).includes(seg.field) ? ` (it is a field of the items: ${here}.items[*].${seg.field})` : "";
         return { error: `${here} has no field "${seg.field}"; fields: ${Object.keys(props).join(", ")}${tip}` };
       }
       cur = next;
