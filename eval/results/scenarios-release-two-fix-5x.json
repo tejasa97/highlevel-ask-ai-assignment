@@ -1,0 +1,1736 @@
+{
+ "summary": {
+  "label": "release-two-fix-5x",
+  "planner": "codex-cli",
+  "model": "gpt-6-luna",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "c024ce26d56a",
+  "tier": "strong",
+  "scenarios": 2,
+  "repeat": 5,
+  "runs": 10,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 100,
+  "allPass": 2,
+  "measured": 2,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 19590,
+   "p95": 37604
+  },
+  "firstReplyMs": {
+   "p50": 19590,
+   "p95": 37604
+  },
+  "plannerRoundsPerRun": 1.5,
+  "callsPerRun": 1.7,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 104882
+ },
+ "runs": [
+  {
+   "id": "param-opportunity-value",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "The Initech - Agency plan deal is now worth $7,250",
+     "status": "done",
+     "reply": "Done: Update opportunity value (Initech - Agency plan).",
+     "offered": [
+      "M04.A04",
+      "M30.A04",
+      "M04.A01",
+      "M30.A01",
+      "M04.A02",
+      "M05.A06",
+      "M04.A05",
+      "M32.A08",
+      "M05.A07",
+      "M26.A01",
+      "M44.A02",
+      "M44.A04",
+      "M44.A06",
+      "M26.A02",
+      "M44.A05",
+      "M04.A03",
+      "M21.A02",
+      "M21.A03",
+      "M05.A04",
+      "M26.A05",
+      "M26.A07",
+      "M03.A10",
+      "M03.A01",
+      "M05.A01"
+     ],
+     "planned": [
+      "M04.A03",
+      "M04.A04"
+     ],
+     "calls": [
+      {
+       "action": "M04.A03",
+       "args": {
+        "query": "Agency"
+       }
+      },
+      {
+       "action": "M04.A04",
+       "args": {
+        "opportunityId": "op_4",
+        "value": 7250
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair incomplete outcome",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M04.A03",
+          "argsJson": "{\"query\":\"Agency\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s1.items",
+          "whereJson": "{\"name\":\"Initech - Agency plan\"}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M04.A04",
+          "argsJson": "{\"opportunityId\":\"$s2[0].id\",\"value\":7250}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "a prose answer does not complete the requested change; plan the final operations or report a blocker"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 17116,
+     "ms": 17116,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "e6a32c164015",
+       "latencyMs": 7447,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13550,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 76,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair incomplete outcome",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "811467e74500",
+       "latencyMs": 9585,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13687,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 191,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 17116,
+    "firstReplyMs": 17116,
+    "plannerMs": 17032,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 27237,
+     "cachedRead": 13056,
+     "cacheWrite": 0,
+     "output": 267,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-opportunity-value",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "The Initech - Agency plan deal is now worth $7,250",
+     "status": "done",
+     "reply": "Done: Update opportunity value (Initech - Agency plan).",
+     "offered": [
+      "M04.A04",
+      "M30.A04",
+      "M04.A01",
+      "M30.A01",
+      "M04.A02",
+      "M05.A06",
+      "M04.A05",
+      "M32.A08",
+      "M05.A07",
+      "M26.A01",
+      "M44.A02",
+      "M44.A04",
+      "M44.A06",
+      "M26.A02",
+      "M44.A05",
+      "M04.A03",
+      "M21.A02",
+      "M21.A03",
+      "M05.A04",
+      "M26.A05",
+      "M26.A07",
+      "M03.A10",
+      "M03.A01",
+      "M05.A01"
+     ],
+     "planned": [
+      "M04.A04"
+     ],
+     "calls": [
+      {
+       "action": "M04.A04",
+       "args": {
+        "opportunityId": "op_4",
+        "value": 7250
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Got it—the Initech - Agency plan deal is now worth $7,250.",
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair incomplete outcome",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M04.A04",
+          "argsJson": "{\"opportunityId\":{\"$lookup\":{\"entity\":\"opportunity\",\"name\":\"Initech - Agency plan\"}},\"value\":7250}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "a prose answer does not complete the requested change; plan the final operations or report a blocker"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 21319,
+     "ms": 21319,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "e6a32c164015",
+       "latencyMs": 6463,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13552,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 91,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair incomplete outcome",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "d226ae09b766",
+       "latencyMs": 14769,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13702,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 124,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 21319,
+    "firstReplyMs": 21319,
+    "plannerMs": 21232,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 27254,
+     "cachedRead": 13056,
+     "cacheWrite": 0,
+     "output": 215,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-opportunity-value",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "The Initech - Agency plan deal is now worth $7,250",
+     "status": "done",
+     "reply": "Done: Update opportunity value (Initech - Agency plan).",
+     "offered": [
+      "M04.A04",
+      "M30.A04",
+      "M04.A01",
+      "M30.A01",
+      "M04.A02",
+      "M05.A06",
+      "M04.A05",
+      "M32.A08",
+      "M05.A07",
+      "M26.A01",
+      "M44.A02",
+      "M44.A04",
+      "M44.A06",
+      "M26.A02",
+      "M44.A05",
+      "M04.A03",
+      "M21.A02",
+      "M21.A03",
+      "M05.A04",
+      "M26.A05",
+      "M26.A07",
+      "M03.A10",
+      "M03.A01",
+      "M05.A01"
+     ],
+     "planned": [
+      "M04.A04"
+     ],
+     "calls": [
+      {
+       "action": "M04.A04",
+       "args": {
+        "opportunityId": "op_4",
+        "value": 7250
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "The Initech - Agency plan deal is now worth $7,250.",
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair incomplete outcome",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M04.A04",
+          "argsJson": "{\"opportunityId\":{\"$lookup\":{\"entity\":\"opportunity\",\"name\":\"Initech - Agency plan\"}},\"value\":7250}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "a prose answer does not complete the requested change; plan the final operations or report a blocker"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 16933,
+     "ms": 16933,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "e6a32c164015",
+       "latencyMs": 8432,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13554,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 84,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair incomplete outcome",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "54ee0bf8ee7e",
+       "latencyMs": 8391,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13688,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 124,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 16933,
+    "firstReplyMs": 16933,
+    "plannerMs": 16823,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 27242,
+     "cachedRead": 13056,
+     "cacheWrite": 0,
+     "output": 208,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-opportunity-value",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "The Initech - Agency plan deal is now worth $7,250",
+     "status": "done",
+     "reply": "Done: Update opportunity value (Initech - Agency plan).",
+     "offered": [
+      "M04.A04",
+      "M30.A04",
+      "M04.A01",
+      "M30.A01",
+      "M04.A02",
+      "M05.A06",
+      "M04.A05",
+      "M32.A08",
+      "M05.A07",
+      "M26.A01",
+      "M44.A02",
+      "M44.A04",
+      "M44.A06",
+      "M26.A02",
+      "M44.A05",
+      "M04.A03",
+      "M21.A02",
+      "M21.A03",
+      "M05.A04",
+      "M26.A05",
+      "M26.A07",
+      "M03.A10",
+      "M03.A01",
+      "M05.A01"
+     ],
+     "planned": [
+      "M04.A04"
+     ],
+     "calls": [
+      {
+       "action": "M04.A04",
+       "args": {
+        "opportunityId": "op_4",
+        "value": 7250
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "The Initech - Agency plan deal is now worth $7,250.",
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair incomplete outcome",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M04.A04",
+          "argsJson": "{\"opportunityId\":{\"$lookup\":{\"entity\":\"opportunity\",\"name\":\"Initech - Agency plan\"}},\"value\":7250}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "a prose answer does not complete the requested change; plan the final operations or report a blocker"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 22958,
+     "ms": 22958,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "e6a32c164015",
+       "latencyMs": 10790,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13552,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 84,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair incomplete outcome",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "54ee0bf8ee7e",
+       "latencyMs": 12062,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13694,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 124,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 22958,
+    "firstReplyMs": 22958,
+    "plannerMs": 22852,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 27246,
+     "cachedRead": 13056,
+     "cacheWrite": 0,
+     "output": 208,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-opportunity-value",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "The Initech - Agency plan deal is now worth $7,250",
+     "status": "done",
+     "reply": "Done: Update opportunity value (Initech - Agency plan).",
+     "offered": [
+      "M04.A04",
+      "M30.A04",
+      "M04.A01",
+      "M30.A01",
+      "M04.A02",
+      "M05.A06",
+      "M04.A05",
+      "M32.A08",
+      "M05.A07",
+      "M26.A01",
+      "M44.A02",
+      "M44.A04",
+      "M44.A06",
+      "M26.A02",
+      "M44.A05",
+      "M04.A03",
+      "M21.A02",
+      "M21.A03",
+      "M05.A04",
+      "M26.A05",
+      "M26.A07",
+      "M03.A10",
+      "M03.A01",
+      "M05.A01",
+      "M46.A04",
+      "M06.A02",
+      "M25.A04",
+      "M05.A08",
+      "M03.A02",
+      "M04.A10",
+      "M40.A04",
+      "M04.A09",
+      "M04.A06",
+      "M02.A04",
+      "M05.A10",
+      "M46.A05",
+      "M27.A05",
+      "M05.A09",
+      "M05.A02",
+      "M35.A04",
+      "M07.A02",
+      "M47.A02",
+      "M26.A04",
+      "M07.A03"
+     ],
+     "planned": [
+      "M04.A04"
+     ],
+     "calls": [
+      {
+       "action": "M04.A04",
+       "args": {
+        "opportunityId": "op_4",
+        "value": 7250
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "unsupported",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "No listed action can update the name or description of an existing opportunity. The available opportunity actions can change its value, move it to a stage, or retrieve details, but none can set its name to “Initech - Agency plan.”",
+        "alternatives": [
+         "I can update an open deal’s value, move it to another stage, or retrieve its details."
+        ],
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after search_tools",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M04.A04",
+          "argsJson": "{\"opportunityId\":{\"$lookup\":{\"entity\":\"opportunity\",\"name\":\"Initech - Agency plan\"}},\"value\":7250}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 25972,
+     "ms": 25972,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "e6a32c164015",
+       "latencyMs": 16153,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 27159,
+        "cachedRead": 19968,
+        "cacheWrite": 0,
+        "output": 167,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after search_tools",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "82ca87e9592d",
+       "latencyMs": 9513,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 16890,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 124,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 25972,
+    "firstReplyMs": 25972,
+    "plannerMs": 25666,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 44049,
+     "cachedRead": 26496,
+     "cacheWrite": 0,
+     "output": 291,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "w1-custom-field-value",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Add a date field for contacts called Contract renewal and set it to 1 March 2027 on Jo Okafor",
+     "status": "done",
+     "reply": "Done: Create custom field.\nDone: Set record field value.",
+     "offered": [
+      "M10.A01",
+      "M01.A01",
+      "M47.A09",
+      "M22.A03",
+      "M10.A09",
+      "M30.A01",
+      "M06.A06",
+      "M22.A08",
+      "M28.A06",
+      "M31.A06",
+      "M01.A09",
+      "M02.A06",
+      "M22.A07",
+      "M44.A07",
+      "M06.A01",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M03.A01",
+      "M02.A01",
+      "M48.A01"
+     ],
+     "planned": [
+      "M10.A01",
+      "M10.A09"
+     ],
+     "calls": [
+      {
+       "action": "M10.A01",
+       "args": {
+        "key": "contract_renewal",
+        "label": "Contract renewal",
+        "module": "contact",
+        "type": "date"
+       }
+      },
+      {
+       "action": "M10.A09",
+       "args": {
+        "fieldId": "cf_1",
+        "recordId": "ct_11",
+        "value": "2027-03-01"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Jo Okafor\"}},\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 19329,
+     "ms": 19329,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "0b781636c685",
+       "latencyMs": 19228,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 27007,
+        "cachedRead": 19840,
+        "cacheWrite": 0,
+        "output": 196,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 19329,
+    "firstReplyMs": 19329,
+    "plannerMs": 19228,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 27007,
+     "cachedRead": 19840,
+     "cacheWrite": 0,
+     "output": 196,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "w1-custom-field-value",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Add a date field for contacts called Contract renewal and set it to 1 March 2027 on Jo Okafor",
+     "status": "done",
+     "reply": "Done: Create custom field.\nDone: Set record field value.",
+     "offered": [
+      "M10.A01",
+      "M01.A01",
+      "M47.A09",
+      "M22.A03",
+      "M10.A09",
+      "M30.A01",
+      "M06.A06",
+      "M22.A08",
+      "M28.A06",
+      "M31.A06",
+      "M01.A09",
+      "M02.A06",
+      "M22.A07",
+      "M44.A07",
+      "M06.A01",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M03.A01",
+      "M02.A01",
+      "M48.A01"
+     ],
+     "planned": [
+      "M10.A01",
+      "M10.A09"
+     ],
+     "calls": [
+      {
+       "action": "M10.A01",
+       "args": {
+        "key": "contract_renewal",
+        "label": "Contract renewal",
+        "module": "contact",
+        "type": "date"
+       }
+      },
+      {
+       "action": "M10.A09",
+       "args": {
+        "fieldId": "cf_1",
+        "recordId": "ct_11",
+        "value": "2027-03-01"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Jo Okafor\"}},\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 12514,
+     "ms": 12514,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "0b781636c685",
+       "latencyMs": 12456,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 27008,
+        "cachedRead": 19840,
+        "cacheWrite": 0,
+        "output": 209,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 12514,
+    "firstReplyMs": 12514,
+    "plannerMs": 12456,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 27008,
+     "cachedRead": 19840,
+     "cacheWrite": 0,
+     "output": 209,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "w1-custom-field-value",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Add a date field for contacts called Contract renewal and set it to 1 March 2027 on Jo Okafor",
+     "status": "done",
+     "reply": "Done: Create custom field.\nDone: Set record field value.",
+     "offered": [
+      "M10.A01",
+      "M01.A01",
+      "M47.A09",
+      "M22.A03",
+      "M10.A09",
+      "M30.A01",
+      "M06.A06",
+      "M22.A08",
+      "M28.A06",
+      "M31.A06",
+      "M01.A09",
+      "M02.A06",
+      "M22.A07",
+      "M44.A07",
+      "M06.A01",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M03.A01",
+      "M02.A01",
+      "M48.A01"
+     ],
+     "planned": [
+      "M10.A01",
+      "M10.A09"
+     ],
+     "calls": [
+      {
+       "action": "M10.A01",
+       "args": {
+        "key": "contract_renewal",
+        "label": "Contract renewal",
+        "module": "contact",
+        "type": "date"
+       }
+      },
+      {
+       "action": "M10.A09",
+       "args": {
+        "fieldId": "cf_1",
+        "recordId": "ct_11",
+        "value": "2027-03-01"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Jo Okafor\"}},\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 19590,
+     "ms": 19590,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "0b781636c685",
+       "latencyMs": 19519,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13482,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 181,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 19590,
+    "firstReplyMs": 19590,
+    "plannerMs": 19519,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 13482,
+     "cachedRead": 6528,
+     "cacheWrite": 0,
+     "output": 181,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "w1-custom-field-value",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Add a date field for contacts called Contract renewal and set it to 1 March 2027 on Jo Okafor",
+     "status": "done",
+     "reply": "Done: Create custom field.\nDone: Set record field value.",
+     "offered": [
+      "M10.A01",
+      "M01.A01",
+      "M47.A09",
+      "M22.A03",
+      "M10.A09",
+      "M30.A01",
+      "M06.A06",
+      "M22.A08",
+      "M28.A06",
+      "M31.A06",
+      "M01.A09",
+      "M02.A06",
+      "M22.A07",
+      "M44.A07",
+      "M06.A01",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M03.A01",
+      "M02.A01",
+      "M48.A01"
+     ],
+     "planned": [
+      "M10.A01",
+      "M10.A09"
+     ],
+     "calls": [
+      {
+       "action": "M10.A01",
+       "args": {
+        "key": "contract_renewal",
+        "label": "Contract renewal",
+        "module": "contact",
+        "type": "date"
+       }
+      },
+      {
+       "action": "M10.A09",
+       "args": {
+        "fieldId": "cf_1",
+        "recordId": "ct_11",
+        "value": "2027-03-01"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Jo Okafor\"}},\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 37604,
+     "ms": 37604,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "0b781636c685",
+       "latencyMs": 37534,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13484,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 181,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 37604,
+    "firstReplyMs": 37604,
+    "plannerMs": 37534,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 13484,
+     "cachedRead": 6528,
+     "cacheWrite": 0,
+     "output": 181,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "w1-custom-field-value",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Add a date field for contacts called Contract renewal and set it to 1 March 2027 on Jo Okafor",
+     "status": "done",
+     "reply": "Done: Create custom field.\nDone: Set record field value.",
+     "offered": [
+      "M10.A01",
+      "M01.A01",
+      "M47.A09",
+      "M22.A03",
+      "M10.A09",
+      "M30.A01",
+      "M06.A06",
+      "M22.A08",
+      "M28.A06",
+      "M31.A06",
+      "M01.A09",
+      "M02.A06",
+      "M22.A07",
+      "M44.A07",
+      "M06.A01",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M03.A01",
+      "M02.A01",
+      "M48.A01"
+     ],
+     "planned": [
+      "M10.A01",
+      "M01.A02",
+      "M10.A09"
+     ],
+     "calls": [
+      {
+       "action": "M10.A01",
+       "args": {
+        "key": "contract_renewal",
+        "label": "Contract renewal",
+        "module": "contact",
+        "type": "date"
+       }
+      },
+      {
+       "action": "M01.A02",
+       "args": {
+        "contactId": "ct_11"
+       }
+      },
+      {
+       "action": "M10.A09",
+       "args": {
+        "fieldId": "cf_1",
+        "recordId": "ct_11",
+        "value": "2027-03-01"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M01.A02",
+          "argsJson": "{\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Jo Okafor\"}}}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":\"$s2.id\",\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8467,
+     "ms": 8467,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "0b781636c685",
+       "latencyMs": 8365,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13482,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 210,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 8467,
+    "firstReplyMs": 8467,
+    "plannerMs": 8365,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 3,
+    "clarifications": 0,
+    "usage": {
+     "input": 13482,
+     "cachedRead": 6528,
+     "cacheWrite": 0,
+     "output": 210,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  }
+ ]
+}

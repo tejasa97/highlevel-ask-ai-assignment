@@ -1,0 +1,2823 @@
+{
+ "summary": {
+  "label": "release-four-3x",
+  "planner": "codex-cli",
+  "model": "gpt-6-luna",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "cbf809d8d0e9",
+  "tier": "strong",
+  "scenarios": 4,
+  "repeat": 3,
+  "runs": 12,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 83.3,
+  "allPass": 2,
+  "measured": 4,
+  "flaky": 2,
+  "e2eMs": {
+   "p50": 15795,
+   "p95": 26885
+  },
+  "firstReplyMs": {
+   "p50": 15789,
+   "p95": 26885
+  },
+  "plannerRoundsPerRun": 2.17,
+  "callsPerRun": 2.1,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 93935
+ },
+ "runs": [
+  {
+   "id": "cov-tax-calculate",
+   "category": "indirect",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How much tax would Elodie Mercer pay on a $200 order of the Pro plan shipped to California?",
+     "status": "done",
+     "reply": "$20 in tax. For Elodie Mercer’s $200 Pro plan order shipped to California, the calculated total is $220.\nTax_rule: exempt false, tax total 20, exclusive tax 20, subtotal 200, discount total 0, total 220.",
+     "offered": [
+      "M34.A09",
+      "M32.A06",
+      "M32.A08",
+      "M34.A01",
+      "M30.A04",
+      "M34.A02",
+      "M32.A01",
+      "M34.A08",
+      "M32.A04",
+      "M34.A05",
+      "M34.A07",
+      "M28.A08",
+      "M32.A10",
+      "M32.A02",
+      "M44.A02",
+      "M01.A02",
+      "M01.A03",
+      "M04.A02",
+      "M04.A03",
+      "M46.A05",
+      "M28.A01",
+      "M31.A09",
+      "M28.A07",
+      "M27.A08",
+      "M25.A03",
+      "M26.A03",
+      "M26.A10",
+      "M34.A03",
+      "M26.A02",
+      "M25.A02",
+      "M26.A01",
+      "M25.A01",
+      "M34.A04",
+      "M26.A05",
+      "M26.A04",
+      "M44.A03",
+      "M34.A06",
+      "M27.A02",
+      "M30.A02",
+      "M27.A04",
+      "M25.A05",
+      "M31.A10",
+      "M14.A05"
+     ],
+     "planned": [
+      "M34.A09"
+     ],
+     "calls": [
+      {
+       "action": "M34.A09",
+       "args": {
+        "contactId": "ct_35",
+        "country": "US",
+        "region": "CA",
+        "lines": [
+         {
+          "productId": "prd_1",
+          "amount": 200
+         }
+        ]
+       }
+      },
+      {
+       "action": "M34.A09",
+       "args": {
+        "contactId": "ct_35",
+        "country": "US",
+        "region": "CA",
+        "lines": [
+         {
+          "productId": "prd_1",
+          "amount": 200
+         }
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 4,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "search_tools",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": "Look up the Pro plan's product and price, then calculate tax for a hypothetical order using the named contact and California shipping region.",
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after search_tools",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "product",
+          "name": "Pro",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M34.A09",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"country\":\"US\",\"region\":\"US-CA\",\"lines\":[{\"productId\":\"$s2.id\",\"amount\":200}]}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M34.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "product",
+          "name": "Pro",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M34.A09",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"country\":\"US\",\"region\":\"CA\",\"lines\":[{\"productId\":\"$s2.id\",\"amount\":200}]}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M34.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "$20 in tax. For Elodie Mercer’s $200 Pro plan order shipped to California, the calculated total is $220.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M34.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s3: M34.A09 arg region: Invalid string: must match pattern /^[A-Za-z0-9]{1,8}$/"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 26885,
+     "ms": 26885,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "100b8e6e98f7",
+       "latencyMs": 5816,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14190,
+        "cachedRead": 3328,
+        "cacheWrite": 0,
+        "output": 96,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after search_tools",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "a97d2ee000a3",
+       "latencyMs": 7788,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 17079,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 178,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "f955f5e57a40",
+       "latencyMs": 7046,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 17302,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 176,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 4,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "13ba72d4d5e3",
+       "latencyMs": 6057,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 17289,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 100,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 26885,
+    "firstReplyMs": 26885,
+    "plannerMs": 26707,
+    "plannerRounds": 4,
+    "modelCalls": 4,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 65860,
+     "cachedRead": 16384,
+     "cacheWrite": 0,
+     "output": 550,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-tax-calculate",
+   "category": "indirect",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How much tax would Elodie Mercer pay on a $200 order of the Pro plan shipped to California?",
+     "status": "done",
+     "reply": "$20 in tax. Elodie Mercer’s $200 Pro plan order would total $220.\nTax_rule: exempt false, tax total 20, exclusive tax 20, subtotal 200, discount total 0, total 220.",
+     "offered": [
+      "M34.A09",
+      "M32.A06",
+      "M32.A08",
+      "M34.A01",
+      "M30.A04",
+      "M34.A02",
+      "M32.A01",
+      "M34.A08",
+      "M32.A04",
+      "M34.A05",
+      "M34.A07",
+      "M28.A08",
+      "M32.A10",
+      "M32.A02",
+      "M44.A02",
+      "M01.A02",
+      "M01.A03",
+      "M04.A02",
+      "M04.A03",
+      "M46.A05",
+      "M28.A01",
+      "M31.A09",
+      "M28.A07",
+      "M27.A08",
+      "M25.A03"
+     ],
+     "planned": [
+      "M34.A09"
+     ],
+     "calls": [
+      {
+       "action": "M34.A09",
+       "args": {
+        "contactId": "ct_35",
+        "country": "US",
+        "region": "CA",
+        "lines": [
+         {
+          "productId": "prd_1",
+          "amount": 200
+         }
+        ]
+       }
+      },
+      {
+       "action": "M34.A09",
+       "args": {
+        "contactId": "ct_35",
+        "country": "US",
+        "region": "CA",
+        "lines": [
+         {
+          "productId": "prd_1",
+          "amount": 200
+         }
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "product",
+          "name": "Pro",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M34.A09",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"country\":\"US\",\"region\":\"US-CA\",\"lines\":[{\"productId\":\"$s2.id\",\"amount\":200}]}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M34.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "product",
+          "name": "Pro",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M34.A09",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"country\":\"US\",\"region\":\"CA\",\"lines\":[{\"productId\":\"$s2.id\",\"amount\":200}]}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M34.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "$20 in tax. Elodie Mercer’s $200 Pro plan order would total $220.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M34.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s3: M34.A09 arg region: Invalid string: must match pattern /^[A-Za-z0-9]{1,8}$/"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 20776,
+     "ms": 20776,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "100b8e6e98f7",
+       "latencyMs": 6985,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14188,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 178,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "b80e75ec81c6",
+       "latencyMs": 7601,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 14411,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 176,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "3fe4fc2a373f",
+       "latencyMs": 6077,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14420,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 93,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 20776,
+    "firstReplyMs": 20776,
+    "plannerMs": 20663,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 43019,
+     "cachedRead": 6528,
+     "cacheWrite": 0,
+     "output": 447,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-tax-calculate",
+   "category": "indirect",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How much tax would Elodie Mercer pay on a $200 order of the Pro plan shipped to California?",
+     "status": "done",
+     "reply": "Tax_rule: exempt false, tax total 20, exclusive tax 20, subtotal 200, discount total 0, total 220.",
+     "offered": [
+      "M34.A09",
+      "M32.A06",
+      "M32.A08",
+      "M34.A01",
+      "M30.A04",
+      "M34.A02",
+      "M32.A01",
+      "M34.A08",
+      "M32.A04",
+      "M34.A05",
+      "M34.A07",
+      "M28.A08",
+      "M32.A10",
+      "M32.A02",
+      "M44.A02",
+      "M01.A02",
+      "M01.A03",
+      "M04.A02",
+      "M04.A03",
+      "M46.A05",
+      "M28.A01",
+      "M31.A09",
+      "M28.A07",
+      "M27.A08",
+      "M25.A03",
+      "M34.A03"
+     ],
+     "planned": [
+      "M25.A03",
+      "M34.A09"
+     ],
+     "calls": [
+      {
+       "action": "M25.A03",
+       "args": {
+        "query": "Pro"
+       }
+      },
+      {
+       "action": "M34.A03",
+       "args": {}
+      },
+      {
+       "action": "M25.A03",
+       "args": {
+        "query": "Pro"
+       }
+      },
+      {
+       "action": "M34.A09",
+       "args": {
+        "contactId": "ct_35",
+        "country": "US",
+        "region": "CA",
+        "lines": [
+         {
+          "productId": "prd_1",
+          "amount": 200
+         }
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M25.A03",
+          "argsJson": "{\"query\":\"Pro\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M34.A03",
+          "argsJson": "{}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M34.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M34.A09",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"country\":\"US\",\"region\":\"US-CA\",\"lines\":[{\"productId\":\"$s2.items[0].id\",\"amount\":200}]}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M34.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M34.A09",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"country\":\"US\",\"region\":\"CA\",\"lines\":[{\"productId\":\"$s2.items[0].id\",\"amount\":200}]}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M34.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s4: M34.A09 arg region: Invalid string: must match pattern /^[A-Za-z0-9]{1,8}$/"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 19262,
+     "ms": 19262,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "100b8e6e98f7",
+       "latencyMs": 6855,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14188,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 147,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "b0af6666eba7",
+       "latencyMs": 6163,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14612,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 136,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "d625c2b7316a",
+       "latencyMs": 6166,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 14793,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 134,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 19262,
+    "firstReplyMs": 19262,
+    "plannerMs": 19184,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 43593,
+     "cachedRead": 6528,
+     "cacheWrite": 0,
+     "output": 417,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-opportunity-value",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "The Initech - Agency plan deal is now worth $7,250",
+     "status": "done",
+     "reply": "Done: Update opportunity value (Initech - Agency plan).",
+     "offered": [
+      "M04.A04",
+      "M30.A04",
+      "M04.A01",
+      "M30.A01",
+      "M04.A02",
+      "M05.A06",
+      "M04.A05",
+      "M32.A08",
+      "M05.A07",
+      "M26.A01",
+      "M44.A02",
+      "M44.A04",
+      "M44.A06",
+      "M26.A02",
+      "M44.A05",
+      "M04.A03",
+      "M21.A02",
+      "M21.A03",
+      "M05.A04",
+      "M26.A05",
+      "M26.A07",
+      "M03.A10",
+      "M03.A01",
+      "M05.A01"
+     ],
+     "planned": [
+      "M04.A04"
+     ],
+     "calls": [
+      {
+       "action": "M04.A04",
+       "args": {
+        "opportunityId": "op_4",
+        "value": 7250
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "That deal is now worth $7,250.",
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair incomplete outcome",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "opportunity",
+          "name": "Initech - Agency plan",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M04.A04",
+          "argsJson": "{\"opportunityId\":\"$s1.id\",\"value\":7250}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "a prose answer does not complete the requested change; plan the final operations or report a blocker"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 14748,
+     "ms": 14748,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "e6a32c164015",
+       "latencyMs": 8243,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13550,
+        "cachedRead": 3328,
+        "cacheWrite": 0,
+        "output": 84,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair incomplete outcome",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "b1f3d9ec952d",
+       "latencyMs": 6428,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13693,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 138,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 14748,
+    "firstReplyMs": 14748,
+    "plannerMs": 14671,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 27243,
+     "cachedRead": 9856,
+     "cacheWrite": 0,
+     "output": 222,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-opportunity-value",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M04.A04 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "args",
+     "detail": "M04.A04 {\"opportunityId\":\"op_4\",\"value\":7250}; ran with no calls"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.value') FROM opportunities WHERE id='op_4' → 4800, wanted 7250"
+    }
+   ],
+   "failureClass": "other",
+   "turns": [
+    {
+     "user": "The Initech - Agency plan deal is now worth $7,250",
+     "status": "failed",
+     "reply": "The plan was still invalid after repair:\nthe requested outcome is read-only, but M04.A04 (Update opportunity value) changes records: leave it out and answer with M04.A03 alone",
+     "offered": [
+      "M04.A04",
+      "M30.A04",
+      "M04.A01",
+      "M30.A01",
+      "M04.A02",
+      "M05.A06",
+      "M04.A05",
+      "M32.A08",
+      "M05.A07",
+      "M26.A01",
+      "M44.A02",
+      "M44.A04",
+      "M44.A06",
+      "M26.A02",
+      "M44.A05",
+      "M04.A03",
+      "M21.A02",
+      "M21.A03",
+      "M05.A04",
+      "M26.A05",
+      "M26.A07",
+      "M03.A10",
+      "M03.A01",
+      "M05.A01"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "There’s no request to take an action or answer a question here. If you want to update the Initech - Agency deal to $7,250, tell me to do that.",
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M04.A03",
+          "argsJson": "{\"query\":\"Initech - Agency\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s1.items",
+          "whereJson": "{\"value\":{\"ne\":7250}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s3",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s2",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": [
+           {
+            "action": "M04.A04",
+            "argsJson": "{\"opportunityId\":\"$item.id\",\"value\":7250}"
+           }
+          ]
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "there is no <context> or <looked> to answer from; if a listed action reads or checks what was asked, plan it (its result is the answer); otherwise reply answer again",
+      "the requested outcome is read-only, but M04.A04 (Update opportunity value) changes records: leave it out and answer with M04.A03 alone"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 15776,
+     "ms": 15776,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "e6a32c164015",
+       "latencyMs": 7576,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13550,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 107,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "27c09236898c",
+       "latencyMs": 8152,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13711,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 221,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 15776,
+    "firstReplyMs": 15776,
+    "plannerMs": 15728,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 0,
+    "clarifications": 0,
+    "usage": {
+     "input": 27261,
+     "cachedRead": 6528,
+     "cacheWrite": 0,
+     "output": 328,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-opportunity-value",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "The Initech - Agency plan deal is now worth $7,250",
+     "status": "done",
+     "reply": "Done: Update opportunity value (Initech - Agency plan).",
+     "offered": [
+      "M04.A04",
+      "M30.A04",
+      "M04.A01",
+      "M30.A01",
+      "M04.A02",
+      "M05.A06",
+      "M04.A05",
+      "M32.A08",
+      "M05.A07",
+      "M26.A01",
+      "M44.A02",
+      "M44.A04",
+      "M44.A06",
+      "M26.A02",
+      "M44.A05",
+      "M04.A03",
+      "M21.A02",
+      "M21.A03",
+      "M05.A04",
+      "M26.A05",
+      "M26.A07",
+      "M03.A10",
+      "M03.A01",
+      "M05.A01"
+     ],
+     "planned": [
+      "M04.A04"
+     ],
+     "calls": [
+      {
+       "action": "M04.A04",
+       "args": {
+        "opportunityId": "op_4",
+        "value": 7250
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Understood: the Initech - Agency plan deal is now worth $7,250.",
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair incomplete outcome",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M04.A04",
+          "argsJson": "{\"opportunityId\":{\"$lookup\":{\"entity\":\"opportunity\",\"name\":\"Initech - Agency plan\"}},\"value\":7250}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M04.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "a prose answer does not complete the requested change; plan the final operations or report a blocker"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 12140,
+     "ms": 12140,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "e6a32c164015",
+       "latencyMs": 5888,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13552,
+        "cachedRead": 3328,
+        "cacheWrite": 0,
+        "output": 92,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair incomplete outcome",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "1ee512da6bb4",
+       "latencyMs": 6159,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13701,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 124,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 12140,
+    "firstReplyMs": 12140,
+    "plannerMs": 12047,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 27253,
+     "cachedRead": 9856,
+     "cacheWrite": 0,
+     "output": 216,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "report-ticket-reopen",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Reopen Dorian Vale's Receipt download ticket and reply 'We are taking another look.'",
+     "status": "done",
+     "reply": "Done: Update ticket status (Receipt download), already done earlier.\nDone: Reply to ticket requester (Receipt download).",
+     "offered": [
+      "M29.A09",
+      "M43.A08",
+      "M47.A06",
+      "M47.A08",
+      "M47.A03",
+      "M29.A08",
+      "M47.A10",
+      "M47.A09",
+      "M47.A07",
+      "M47.A02",
+      "M04.A10",
+      "M47.A05",
+      "M06.A09",
+      "M11.A02",
+      "M11.A10",
+      "M11.A08",
+      "M06.A08",
+      "M11.A06",
+      "M29.A06"
+     ],
+     "planned": [
+      "M47.A03",
+      "M47.A06",
+      "M47.A08"
+     ],
+     "calls": [
+      {
+       "action": "M47.A03",
+       "args": {
+        "query": "Dorian Vale Receipt download"
+       }
+      },
+      {
+       "action": "M47.A06",
+       "args": {
+        "ticketId": "tic_2",
+        "status": "open"
+       }
+      },
+      {
+       "action": "M47.A03",
+       "args": {
+        "query": "Dorian Vale Receipt download"
+       }
+      },
+      {
+       "action": "M47.A08",
+       "args": {
+        "ticketId": "tic_2",
+        "body": "We are taking another look."
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M47.A03",
+          "argsJson": "{\"query\":\"Dorian Vale Receipt download\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s1.items",
+          "whereJson": "{\"personName\":\"Dorian Vale\",\"title\":{\"contains\":\"Receipt download\"}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M47.A06",
+          "argsJson": "{\"ticketId\":\"$s2.items[0].id\",\"status\":\"open\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M47.A08",
+          "argsJson": "{\"ticketId\":\"$s2.items[0].id\",\"body\":\"We are taking another look.\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M47.A06",
+          "M47.A08"
+         ],
+         "destination": "email"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 8283,
+     "ms": 8288,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "b306a4f4d3e9",
+       "latencyMs": 8235,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13119,
+        "cachedRead": 3328,
+        "cacheWrite": 0,
+        "output": 249,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s4",
+       "planHash": "0b132dc307c3ce9c",
+       "targetsHash": "b81facfc8dbcffaf",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M47.A08",
+         "name": "Reply to ticket requester",
+         "args": {
+          "ticketId": "tic_2",
+          "body": "We are taking another look."
+         },
+         "target": {
+          "ticketId": "tic_2",
+          "contactId": "ct_36",
+          "to": "dorian@cedar.example"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 8288,
+    "firstReplyMs": 8283,
+    "plannerMs": 8235,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 13119,
+     "cachedRead": 3328,
+     "cacheWrite": 0,
+     "output": 249,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "report-ticket-reopen",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Reopen Dorian Vale's Receipt download ticket and reply 'We are taking another look.'",
+     "status": "done",
+     "reply": "Update ticket status + Reply to ticket requester for 1 of 1: Receipt download.",
+     "offered": [
+      "M29.A09",
+      "M43.A08",
+      "M47.A06",
+      "M47.A08",
+      "M47.A03",
+      "M29.A08",
+      "M47.A10",
+      "M47.A09",
+      "M47.A07",
+      "M47.A02",
+      "M04.A10",
+      "M47.A05",
+      "M06.A09",
+      "M11.A02",
+      "M11.A10",
+      "M11.A08",
+      "M06.A08",
+      "M11.A06",
+      "M29.A06"
+     ],
+     "planned": [
+      "M47.A03",
+      "M47.A06",
+      "M47.A08"
+     ],
+     "calls": [
+      {
+       "action": "M47.A03",
+       "args": {
+        "query": "Dorian Vale Receipt download",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M47.A03",
+       "args": {
+        "query": "Dorian Vale Receipt download",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M47.A06",
+       "args": {
+        "ticketId": "tic_2",
+        "status": "open"
+       }
+      },
+      {
+       "action": "M47.A08",
+       "args": {
+        "ticketId": "tic_2",
+        "body": "We are taking another look."
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M47.A03",
+          "argsJson": "{\"query\":\"Dorian Vale Receipt download\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s1.items",
+          "whereJson": "{\"title\":{\"contains\":\"Receipt download\"}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": [
+           {
+            "action": "M47.A06",
+            "argsJson": "{\"ticketId\":\"$item.id\",\"status\":\"open\"}"
+           },
+           {
+            "action": "M47.A08",
+            "argsJson": "{\"ticketId\":\"$item.id\",\"body\":\"We are taking another look.\"}"
+           }
+          ]
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M47.A06",
+          "M47.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 7473,
+     "ms": 7479,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "b306a4f4d3e9",
+       "latencyMs": 7420,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13117,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 214,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "57f7a762dbb6a9bc",
+       "targetsHash": "d0e914f0c77160df",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M47.A06",
+         "name": "Update ticket status",
+         "args": {
+          "ticketId": "tic_2",
+          "status": "open"
+         },
+         "label": "Receipt download"
+        },
+        {
+         "action": "M47.A08",
+         "name": "Reply to ticket requester",
+         "args": {
+          "ticketId": "tic_2",
+          "body": "We are taking another look."
+         },
+         "label": "Receipt download"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 7479,
+    "firstReplyMs": 7473,
+    "plannerMs": 7420,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 13117,
+     "cachedRead": 6528,
+     "cacheWrite": 0,
+     "output": 214,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "report-ticket-reopen",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Reopen Dorian Vale's Receipt download ticket and reply 'We are taking another look.'",
+     "status": "done",
+     "reply": "Done: Update ticket status (Receipt download), already done earlier.\nDone: Reply to ticket requester (Receipt download).",
+     "offered": [
+      "M29.A09",
+      "M43.A08",
+      "M47.A06",
+      "M47.A08",
+      "M47.A03",
+      "M29.A08",
+      "M47.A10",
+      "M47.A09",
+      "M47.A07",
+      "M47.A02",
+      "M04.A10",
+      "M47.A05",
+      "M06.A09",
+      "M11.A02",
+      "M11.A10",
+      "M11.A08",
+      "M06.A08",
+      "M11.A06",
+      "M29.A06"
+     ],
+     "planned": [
+      "M47.A06",
+      "M47.A08"
+     ],
+     "calls": [
+      {
+       "action": "M47.A06",
+       "args": {
+        "ticketId": "tic_2",
+        "status": "open"
+       }
+      },
+      {
+       "action": "M47.A08",
+       "args": {
+        "ticketId": "tic_2",
+        "body": "We are taking another look."
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "ticket",
+          "name": "Receipt download",
+          "whereJson": "{\"requester\":\"Dorian Vale\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M47.A06",
+          "argsJson": "{\"ticketId\":\"$s1.id\",\"status\":\"open\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M47.A08",
+          "argsJson": "{\"ticketId\":\"$s1.id\",\"body\":\"We are taking another look.\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M47.A06",
+          "M47.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "ticket",
+          "name": "Dorian Vale Receipt",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M47.A06",
+          "argsJson": "{\"ticketId\":\"$s1.id\",\"status\":\"open\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M47.A08",
+          "argsJson": "{\"ticketId\":\"$s1.id\",\"body\":\"We are taking another look.\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M47.A06",
+          "M47.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s1: unknown ticket qualifier requester; allowed: none"
+     ],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 15789,
+     "ms": 15795,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "b306a4f4d3e9",
+       "latencyMs": 8229,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 26429,
+        "cachedRead": 19456,
+        "cacheWrite": 0,
+        "output": 200,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "f7d759e12408",
+       "latencyMs": 7511,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13329,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 178,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s3",
+       "planHash": "d0def402e0206ff2",
+       "targetsHash": "b81facfc8dbcffaf",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M47.A08",
+         "name": "Reply to ticket requester",
+         "args": {
+          "ticketId": "tic_2",
+          "body": "We are taking another look."
+         },
+         "target": {
+          "ticketId": "tic_2",
+          "contactId": "ct_36",
+          "to": "dorian@cedar.example"
+         }
+        }
+       ],
+       "identities": [
+        {
+         "entity": "ticket",
+         "id": "tic_2",
+         "name": "Receipt download Dorian Vale",
+         "text": "Dorian Vale Receipt",
+         "provenance": "lookup",
+         "matchReason": "name",
+         "updatedAt": "2026-10-19T14:00:00.000Z",
+         "fingerprint": "25ffbb7decca7b18"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 15795,
+    "firstReplyMs": 15789,
+    "plannerMs": 15740,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 39758,
+     "cachedRead": 25984,
+     "cacheWrite": 0,
+     "output": 378,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "w1-custom-field-value",
+   "category": "multi",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M10.A01 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M10.A09 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM custom_fields WHERE json_extract(data,'$.label')='Contract renewal' AND json_extract(data,'$.type')='date' → 0, wanted 1"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.value') FROM custom_field_values WHERE json_extract(data,'$.recordId')='ct_11' → undefined, wanted \"2027-03-01\""
+    }
+   ],
+   "failureClass": "ref-grammar",
+   "turns": [
+    {
+     "user": "Add a date field for contacts called Contract renewal and set it to 1 March 2027 on Jo Okafor",
+     "status": "failed",
+     "reply": "The plan was still invalid after repair:\nstep s2 arg recordId: invalid $lookup; use a matching entity and name for an ID field, with optional string-valued where qualifiers\nstep s2: M10.A09 arg recordId: Invalid input: expected string, received object",
+     "offered": [
+      "M10.A01",
+      "M01.A01",
+      "M47.A09",
+      "M22.A03",
+      "M10.A09",
+      "M30.A01",
+      "M06.A06",
+      "M22.A08",
+      "M28.A06",
+      "M31.A06",
+      "M01.A09",
+      "M02.A06",
+      "M22.A07",
+      "M44.A07",
+      "M06.A01",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M03.A01",
+      "M02.A01",
+      "M48.A01"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Jo Okafor\"}},\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":\"$lookup.contact.id\",\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Jo Okafor\"}},\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s2 arg recordId: invalid $lookup; use a matching entity and name for an ID field, with optional string-valued where qualifiers",
+      "step s2: M10.A09 arg recordId: Invalid input: expected string, received object",
+      "step s2: $lookup is not an earlier step; your steps are s1 (action). Refs can only point back to a step id.",
+      "step s2 arg recordId: invalid $lookup; use a matching entity and name for an ID field, with optional string-valued where qualifiers",
+      "step s2: M10.A09 arg recordId: Invalid input: expected string, received object"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 21244,
+     "ms": 21244,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "cee86e6bcf78",
+       "latencyMs": 6968,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13464,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 181,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "df5801763782",
+       "latencyMs": 6734,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13713,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 170,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "c47590f74432",
+       "latencyMs": 7483,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13680,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 181,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 21244,
+    "firstReplyMs": 21244,
+    "plannerMs": 21185,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 0,
+    "clarifications": 0,
+    "usage": {
+     "input": 40857,
+     "cachedRead": 19584,
+     "cacheWrite": 0,
+     "output": 532,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "w1-custom-field-value",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Add a date field for contacts called Contract renewal and set it to 1 March 2027 on Jo Okafor",
+     "status": "done",
+     "reply": "Done: Create custom field.\nDone: Set record field value.",
+     "offered": [
+      "M10.A01",
+      "M01.A01",
+      "M47.A09",
+      "M22.A03",
+      "M10.A09",
+      "M30.A01",
+      "M06.A06",
+      "M22.A08",
+      "M28.A06",
+      "M31.A06",
+      "M01.A09",
+      "M02.A06",
+      "M22.A07",
+      "M44.A07",
+      "M06.A01",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M03.A01",
+      "M02.A01",
+      "M48.A01"
+     ],
+     "planned": [
+      "M10.A01",
+      "M01.A02",
+      "M10.A09"
+     ],
+     "calls": [
+      {
+       "action": "M10.A01",
+       "args": {
+        "key": "contract_renewal",
+        "label": "Contract renewal",
+        "module": "contact",
+        "type": "date"
+       }
+      },
+      {
+       "action": "M01.A02",
+       "args": {
+        "contactId": "ct_11"
+       }
+      },
+      {
+       "action": "M10.A09",
+       "args": {
+        "fieldId": "cf_1",
+        "recordId": "ct_11",
+        "value": "2027-03-01"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M01.A02",
+          "argsJson": "{\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Jo Okafor\"}}}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":\"$s2.id\",\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7824,
+     "ms": 7824,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "cee86e6bcf78",
+       "latencyMs": 7765,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13464,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 210,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 7824,
+    "firstReplyMs": 7824,
+    "plannerMs": 7765,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 3,
+    "clarifications": 0,
+    "usage": {
+     "input": 13464,
+     "cachedRead": 6528,
+     "cacheWrite": 0,
+     "output": 210,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "w1-custom-field-value",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Add a date field for contacts called Contract renewal and set it to 1 March 2027 on Jo Okafor",
+     "status": "done",
+     "reply": "Done: Create custom field.\nDone: Set record field value.",
+     "offered": [
+      "M10.A01",
+      "M01.A01",
+      "M47.A09",
+      "M22.A03",
+      "M10.A09",
+      "M30.A01",
+      "M06.A06",
+      "M22.A08",
+      "M28.A06",
+      "M31.A06",
+      "M01.A09",
+      "M02.A06",
+      "M22.A07",
+      "M44.A07",
+      "M06.A01",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M03.A01",
+      "M02.A01",
+      "M48.A01"
+     ],
+     "planned": [
+      "M10.A01",
+      "M10.A09"
+     ],
+     "calls": [
+      {
+       "action": "M10.A01",
+       "args": {
+        "key": "contract_renewal",
+        "label": "Contract renewal",
+        "module": "contact",
+        "type": "date"
+       }
+      },
+      {
+       "action": "M10.A09",
+       "args": {
+        "fieldId": "cf_1",
+        "recordId": "ct_11",
+        "value": "2027-03-01"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Jo Okafor\"}},\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M10.A01",
+          "argsJson": "{\"key\":\"contract_renewal\",\"label\":\"Contract renewal\",\"module\":\"contact\",\"type\":\"date\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Jo Okafor",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M10.A09",
+          "argsJson": "{\"fieldId\":\"$s1.id\",\"recordId\":\"$s2.id\",\"value\":\"2027-03-01\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M10.A01",
+          "M10.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s2 arg recordId: invalid $lookup; use a matching entity and name for an ID field, with optional string-valued where qualifiers",
+      "step s2: M10.A09 arg recordId: Invalid input: expected string, received object"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 16258,
+     "ms": 16258,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "cee86e6bcf78",
+       "latencyMs": 9042,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 26998,
+        "cachedRead": 19840,
+        "cacheWrite": 0,
+        "output": 219,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "5d694acfc0f7",
+       "promptHash": "df5801763782",
+       "latencyMs": 7158,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13713,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 195,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 16258,
+    "firstReplyMs": 16258,
+    "plannerMs": 16200,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 40711,
+     "cachedRead": 26368,
+     "cacheWrite": 0,
+     "output": 414,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  }
+ ]
+}
