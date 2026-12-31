@@ -1,0 +1,1599 @@
+{
+ "summary": {
+  "label": "luna-fix5b-post",
+  "planner": "codex-cli",
+  "model": "gpt-6-luna",
+  "scenarioDir": "eval/param-scenarios",
+  "set": "718a223591b7",
+  "tier": "strong",
+  "scenarios": 1,
+  "repeat": 5,
+  "runs": 5,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 100,
+  "allPass": 1,
+  "measured": 1,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 16197,
+   "p95": 21795
+  },
+  "firstReplyMs": {
+   "p50": 8465,
+   "p95": 10871
+  },
+  "plannerRoundsPerRun": 3.6,
+  "callsPerRun": 1,
+  "clarified": {
+   "runs": 1,
+   "passed": 1
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 44589
+ },
+ "runs": [
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "clarify",
+     "reply": "What time on November 2 should the Fall product update post go live?",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "blog_post",
+          "name": "Fall product update post",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":\"$s1.id\",\"publishAt\":\"2026-11-02T09:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "What time on November 2 should the Fall product update post go live?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": "content",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":\"$lookup\"}"
+        }
+       }
+      }
+     ],
+     "compileErrors": [
+      "s2: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but the user gave no time of day; reply clarify asking what time (missing M38.A08 publishAt), never pick one"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8799,
+     "ms": 8799,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "b1c8b0cba374",
+       "latencyMs": 4318,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12318,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 152,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "dcce003a5d8b",
+       "latencyMs": 4443,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 12538,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 113,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "10am",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M15.A07",
+      "M32.A04",
+      "M26.A09",
+      "M13.A04",
+      "M24.A04",
+      "M15.A06",
+      "M46.A07",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M13.A07"
+     ],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T15:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "Should that be 10 a.m. Eastern time?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": "choice",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update post\"}}}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair clarification binding",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update post\"}},\"publishAt\":\"2026-11-02T10:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "The message gives the time (10am); set publishAt to it in the workspace time zone, America/New_York, written as the input's ISO date-time, rather than asking"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7398,
+     "ms": 7398,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "4702b83aa889",
+       "latencyMs": 3506,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12917,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 123,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair clarification binding",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "faa68493cc19",
+       "latencyMs": 3858,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13123,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 139,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 16197,
+    "firstReplyMs": 8799,
+    "plannerMs": 16125,
+    "plannerRounds": 4,
+    "modelCalls": 4,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 50896,
+     "cachedRead": 24064,
+     "cacheWrite": 0,
+     "output": 527,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "clarify",
+     "reply": "What time on November 2 should the Fall product update post go live?",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "blog_post",
+          "name": "Fall product update post",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":\"$s1.id\",\"publishAt\":\"2026-11-02T00:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "What time on November 2 should the Fall product update post go live?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": "content",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":\"$lookup\"}"
+        }
+       }
+      }
+     ],
+     "compileErrors": [
+      "s2: M38.A08 sets publishAt to 2026-11-02T05:00:00.000Z, but the user gave no time of day; reply clarify asking what time (missing M38.A08 publishAt), never pick one"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8465,
+     "ms": 8465,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "b1c8b0cba374",
+       "latencyMs": 3710,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12316,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 153,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "553802b95f69",
+       "latencyMs": 4699,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 12539,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 114,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "10am",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M15.A07",
+      "M32.A04",
+      "M26.A09",
+      "M13.A04",
+      "M24.A04",
+      "M15.A06",
+      "M46.A07",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M13.A07",
+      "M22.A08",
+      "M26.A10",
+      "M29.A01",
+      "M25.A06",
+      "M27.A04",
+      "M25.A05",
+      "M31.A10",
+      "M14.A05"
+     ],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T15:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": "identity",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "postId",
+         "argsJson": "{\"publishAt\":\"2026-11-02T10:00:00-05:00\"}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "What year and time zone should I use for November 2 at 10am?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": "choice",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T10:00:00\"}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair clarification binding",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T10:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "<now> gives today's date and the workspace time zone, America/New_York: a date without a year is its next one from today, and a time is in that zone. Don't ask either; plan with the date and time the user gave"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 5274,
+     "ms": 13162,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "4702b83aa889",
+       "latencyMs": 5208,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 25896,
+        "cachedRead": 18816,
+        "cacheWrite": 0,
+        "output": 142,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "abd16d43dd45",
+       "latencyMs": 3909,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12674,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 145,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair clarification binding",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "5539b84969f5",
+       "latencyMs": 3851,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 12913,
+        "cachedRead": 3328,
+        "cacheWrite": 0,
+        "output": 138,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "clarified": {
+      "question": "Please supply the missing input.",
+      "answer": "That's everything I have. Please go ahead with what I asked, using sensible defaults for anything I didn't say."
+     }
+    }
+   ],
+   "metrics": {
+    "ms": 21627,
+    "firstReplyMs": 8465,
+    "plannerMs": 21377,
+    "plannerRounds": 5,
+    "modelCalls": 5,
+    "calls": 1,
+    "clarifications": 1,
+    "usage": {
+     "input": 76338,
+     "cachedRead": 40192,
+     "cacheWrite": 0,
+     "output": 692,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "clarify",
+     "reply": "What time should the Fall product update post go live on November 2?",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "blog_post",
+          "name": "Fall product update post",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":\"$s1.id\",\"publishAt\":\"2026-11-02T09:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "What time should the Fall product update post go live on November 2?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": "content",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":\"$lookup\"}"
+        }
+       }
+      }
+     ],
+     "compileErrors": [
+      "s2: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but the user gave no time of day; reply clarify asking what time (missing M38.A08 publishAt), never pick one"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 7771,
+     "ms": 7771,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "b1c8b0cba374",
+       "latencyMs": 3902,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12316,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 152,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "dcce003a5d8b",
+       "latencyMs": 3780,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 12536,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 113,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "10am",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M15.A07",
+      "M32.A04",
+      "M26.A09",
+      "M13.A04",
+      "M24.A04",
+      "M15.A06",
+      "M46.A07",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M13.A07"
+     ],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T15:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "blog_post",
+          "name": "Fall product update post",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":\"$s1.id\",\"publishAt\":\"2026-11-02T10:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6223,
+     "ms": 6223,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "921ba3831da9",
+       "latencyMs": 6176,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 26033,
+        "cachedRead": 18816,
+        "cacheWrite": 0,
+        "output": 169,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 13994,
+    "firstReplyMs": 7771,
+    "plannerMs": 13858,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 50885,
+     "cachedRead": 30848,
+     "cacheWrite": 0,
+     "output": 434,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "clarify",
+     "reply": "What time should the Fall product update post go live on November 2?",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06",
+      "M38.A03",
+      "M38.A07",
+      "M38.A01",
+      "M13.A04",
+      "M38.A02",
+      "M23.A09",
+      "M38.A05",
+      "M23.A05",
+      "M23.A01",
+      "M37.A08",
+      "M38.A06",
+      "M12.A04",
+      "M23.A03",
+      "M22.A08",
+      "M46.A03",
+      "M37.A03",
+      "M35.A08",
+      "M39.A10",
+      "M37.A01",
+      "M35.A05",
+      "M43.A07",
+      "M13.A07",
+      "M12.A07"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "search_tools",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": "Search for a blog post by its title or name, then schedule the matching draft post for publication on November 2; scheduling requires an exact future publishAt datetime.",
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after search_tools",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "What time should the Fall product update post go live on November 2?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": "content",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}}}"
+        }
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 10871,
+     "ms": 10871,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "b1c8b0cba374",
+       "latencyMs": 6562,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 24819,
+        "cachedRead": 18176,
+        "cacheWrite": 0,
+        "output": 124,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after search_tools",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "1c79e68e7a45",
+       "latencyMs": 4157,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 16926,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 125,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "10am",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M15.A07",
+      "M32.A04",
+      "M26.A09",
+      "M13.A04",
+      "M24.A04",
+      "M15.A06",
+      "M46.A07",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M13.A07"
+     ],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T15:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "Which time zone should I use for 10 AM on November 2?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": "choice",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T10:00:00\"}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair clarification binding",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T10:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "<now> gives today's date and the workspace time zone, America/New_York: a date without a year is its next one from today, and a time is in that zone. Don't ask either; plan with the date and time the user gave"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 10924,
+     "ms": 10924,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "921ba3831da9",
+       "latencyMs": 5359,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 26043,
+        "cachedRead": 18816,
+        "cacheWrite": 0,
+        "output": 165,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair clarification binding",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "58a25a3ee793",
+       "latencyMs": 5517,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 26583,
+        "cachedRead": 18944,
+        "cacheWrite": 0,
+        "output": 266,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 21795,
+    "firstReplyMs": 10871,
+    "plannerMs": 21595,
+    "plannerRounds": 4,
+    "modelCalls": 4,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 94371,
+     "cachedRead": 61952,
+     "cacheWrite": 0,
+     "output": 680,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "clarify",
+     "reply": "What time should the Fall product update post go live on November 2?",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "What time should the Fall product update post go live on November 2?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": "content",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}}}"
+        }
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4305,
+     "ms": 4305,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "b1c8b0cba374",
+       "latencyMs": 4006,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12314,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 125,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "10am",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M15.A07",
+      "M32.A04",
+      "M26.A09",
+      "M13.A04",
+      "M24.A04",
+      "M15.A06",
+      "M46.A07",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M13.A07"
+     ],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T15:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T10:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4575,
+     "ms": 4575,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "921ba3831da9",
+       "latencyMs": 4213,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12919,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 138,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 8880,
+    "firstReplyMs": 4305,
+    "plannerMs": 8219,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 25233,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 263,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,856 @@
+{
+ "summary": {
+  "label": "luna-fix3-target",
+  "planner": "codex-cli",
+  "model": "gpt-6-luna",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "47a370239d5c",
+  "tier": "strong",
+  "scenarios": 1,
+  "repeat": 3,
+  "runs": 3,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 100,
+  "allPass": 1,
+  "measured": 1,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 11386,
+   "p95": 13775
+  },
+  "firstReplyMs": {
+   "p50": 11381,
+   "p95": 13772
+  },
+  "plannerRoundsPerRun": 2.67,
+  "callsPerRun": 3.7,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 20712
+ },
+ "runs": [
+  {
+   "id": "cov-funnel-reorder-and-remove",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "In the Webinar Signup funnel, remove the Landing step and then put Thank You before Registration",
+     "status": "done",
+     "reply": "Done: Remove funnel step (Webinar Signup).\nDone: Reorder funnel steps (Webinar Signup).",
+     "offered": [
+      "M36.A03",
+      "M16.A06",
+      "M24.A08",
+      "M36.A09",
+      "M36.A07",
+      "M24.A07",
+      "M36.A05",
+      "M37.A09",
+      "M36.A06",
+      "M36.A04",
+      "M37.A10",
+      "M37.A07",
+      "M36.A01",
+      "M36.A02",
+      "M36.A08",
+      "M05.A03",
+      "M35.A03",
+      "M01.A03"
+     ],
+     "planned": [
+      "M36.A06",
+      "M36.A05"
+     ],
+     "calls": [
+      {
+       "action": "M36.A02",
+       "args": {
+        "funnelId": "fn_1"
+       }
+      },
+      {
+       "action": "M36.A06",
+       "args": {
+        "funnelId": "fn_1",
+        "stepId": "fs_1"
+       }
+      },
+      {
+       "action": "M36.A05",
+       "args": {
+        "funnelId": "fn_1",
+        "stepIds": [
+         "fs_3",
+         "fs_2"
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M36.A02",
+          "argsJson": "{\"funnelId\":{\"$lookup\":{\"entity\":\"funnel\",\"name\":\"Webinar Signup\"}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M36.A06",
+          "M36.A05"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M36.A06",
+          "argsJson": "{\"funnelId\":\"$lookup_1.id\",\"stepId\":\"fs_1\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M36.A05",
+          "argsJson": "{\"funnelId\":\"$lookup_1.id\",\"stepIds\":[\"fs_3\",\"fs_2\"]}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M36.A06",
+          "M36.A05"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 9228,
+     "ms": 9234,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "f95bf7f8e8d5",
+       "latencyMs": 5317,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11640,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 122,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "a53cae6660c6",
+       "latencyMs": 3733,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11886,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 165,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "836775926c4c9ad7",
+       "targetsHash": "96c7c4c88aeb2ba6",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M36.A06",
+         "name": "Remove funnel step",
+         "args": {
+          "funnelId": "fn_1",
+          "stepId": "fs_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 9234,
+    "firstReplyMs": 9228,
+    "plannerMs": 9050,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 3,
+    "clarifications": 0,
+    "usage": {
+     "input": 23526,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 287,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-funnel-reorder-and-remove",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "In the Webinar Signup funnel, remove the Landing step and then put Thank You before Registration",
+     "status": "done",
+     "reply": "Done: Remove funnel step (Webinar Signup).\nDone: Reorder funnel steps (Webinar Signup).",
+     "offered": [
+      "M36.A03",
+      "M16.A06",
+      "M24.A08",
+      "M36.A09",
+      "M36.A07",
+      "M24.A07",
+      "M36.A05",
+      "M37.A09",
+      "M36.A06",
+      "M36.A04",
+      "M37.A10",
+      "M37.A07",
+      "M36.A01",
+      "M36.A02",
+      "M36.A08",
+      "M05.A03",
+      "M35.A03",
+      "M01.A03"
+     ],
+     "planned": [
+      "M36.A06",
+      "M36.A05"
+     ],
+     "calls": [
+      {
+       "action": "M36.A02",
+       "args": {
+        "funnelId": "fn_1"
+       }
+      },
+      {
+       "action": "M36.A06",
+       "args": {
+        "funnelId": "fn_1",
+        "stepId": "fs_1"
+       }
+      },
+      {
+       "action": "M36.A05",
+       "args": {
+        "funnelId": "fn_1",
+        "stepIds": [
+         "fs_3",
+         "fs_2"
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "funnel",
+          "name": "Webinar Signup",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M36.A02",
+          "argsJson": "{\"funnelId\":\"$s1.id\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M36.A06",
+          "argsJson": "{\"funnelId\":\"$s1.id\",\"stepId\":\"$s2.steps[?name=Landing].id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M36.A06",
+          "M36.A05"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "funnel",
+          "name": "Webinar Signup",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M36.A02",
+          "argsJson": "{\"funnelId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M36.A06",
+          "M36.A05"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M36.A06",
+          "argsJson": "{\"funnelId\":\"$s1.id\",\"stepId\":\"fs_1\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M36.A05",
+          "argsJson": "{\"funnelId\":\"$s1.id\",\"stepIds\":[\"fs_3\",\"fs_2\"]}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M36.A06",
+          "M36.A05"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s3: \"$s2.steps[?name=Landing].id\" is not a valid $ref (forms: $s1.items, $s1.items[*].id, $item.id, $rr.userId, $prev.id)"
+     ],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 13772,
+     "ms": 13775,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "f95bf7f8e8d5",
+       "latencyMs": 5689,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11638,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 183,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "48571ed0527a",
+       "latencyMs": 3707,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 11885,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 137,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "6a2286e04049",
+       "latencyMs": 4211,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11882,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 163,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s3",
+       "planHash": "66f1ce2ad713b156",
+       "targetsHash": "96c7c4c88aeb2ba6",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M36.A06",
+         "name": "Remove funnel step",
+         "args": {
+          "funnelId": "fn_1",
+          "stepId": "fs_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 13775,
+    "firstReplyMs": 13772,
+    "plannerMs": 13607,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 3,
+    "clarifications": 0,
+    "usage": {
+     "input": 35405,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 483,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-funnel-reorder-and-remove",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "In the Webinar Signup funnel, remove the Landing step and then put Thank You before Registration",
+     "status": "done",
+     "reply": "Done: Remove funnel step (Webinar Signup).\nDone: Reorder funnel steps (Webinar Signup).",
+     "offered": [
+      "M36.A03",
+      "M16.A06",
+      "M24.A08",
+      "M36.A09",
+      "M36.A07",
+      "M24.A07",
+      "M36.A05",
+      "M37.A09",
+      "M36.A06",
+      "M36.A04",
+      "M37.A10",
+      "M37.A07",
+      "M36.A01",
+      "M36.A02",
+      "M36.A08",
+      "M05.A03",
+      "M35.A03",
+      "M01.A03"
+     ],
+     "planned": [
+      "M36.A02",
+      "M36.A06",
+      "M36.A05"
+     ],
+     "calls": [
+      {
+       "action": "M36.A02",
+       "args": {
+        "funnelId": "fn_1"
+       }
+      },
+      {
+       "action": "M36.A02",
+       "args": {
+        "funnelId": "fn_1"
+       }
+      },
+      {
+       "action": "M36.A02",
+       "args": {
+        "funnelId": "fn_1"
+       }
+      },
+      {
+       "action": "M36.A06",
+       "args": {
+        "funnelId": "fn_1",
+        "stepId": "fs_1"
+       }
+      },
+      {
+       "action": "M36.A05",
+       "args": {
+        "funnelId": "fn_1",
+        "stepIds": [
+         "fs_3",
+         "fs_2"
+        ]
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M36.A02",
+          "argsJson": "{\"funnelId\":{\"$lookup\":{\"entity\":\"funnel\",\"name\":\"Webinar Signup\"}}}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M36.A06",
+          "argsJson": "{\"funnelId\":\"$s1.id\",\"stepId\":\"$s1.steps[?name=Landing].id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M36.A06",
+          "M36.A05"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M36.A02",
+          "argsJson": "{\"funnelId\":{\"$lookup\":{\"entity\":\"funnel\",\"name\":\"Webinar Signup\"}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M36.A06",
+          "M36.A05"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after reads",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M36.A06",
+          "argsJson": "{\"funnelId\":\"$s1.id\",\"stepId\":\"fs_1\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M36.A05",
+          "argsJson": "{\"funnelId\":\"$s2.id\",\"stepIds\":[\"fs_3\",\"fs_2\"]}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M36.A06",
+          "M36.A05"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s2: \"$s1.steps[?name=Landing].id\" is not a valid $ref (forms: $s1.items, $s1.items[*].id, $item.id, $rr.userId, $prev.id)"
+     ],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 11381,
+     "ms": 11386,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "f95bf7f8e8d5",
+       "latencyMs": 4060,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11636,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 168,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "ae96cbe09884",
+       "latencyMs": 3391,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 11872,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 122,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after reads",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "a53cae6660c6",
+       "latencyMs": 3810,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11882,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 163,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "1ce116903d38cea2",
+       "targetsHash": "96c7c4c88aeb2ba6",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M36.A06",
+         "name": "Remove funnel step",
+         "args": {
+          "funnelId": "fn_1",
+          "stepId": "fs_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 11386,
+    "firstReplyMs": 11381,
+    "plannerMs": 11261,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 5,
+    "clarifications": 0,
+    "usage": {
+     "input": 35390,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 453,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  }
+ ]
+}

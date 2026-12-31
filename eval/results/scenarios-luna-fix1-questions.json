@@ -1,0 +1,4443 @@
+{
+ "summary": {
+  "label": "luna-fix1-questions",
+  "planner": "codex-cli",
+  "model": "gpt-6-luna",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "81c0f9d82cb4",
+  "tier": "strong",
+  "scenarios": 22,
+  "repeat": 1,
+  "runs": 22,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 100,
+  "allPass": 22,
+  "measured": 22,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 10393,
+   "p95": 17905
+  },
+  "firstReplyMs": {
+   "p50": 10106,
+   "p95": 17905
+  },
+  "plannerRoundsPerRun": 2.23,
+  "callsPerRun": 2.3,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 127896
+ },
+ "runs": [
+  {
+   "id": "q-appointment-noshow",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Did Jo Reyes show up for the discovery call?",
+     "status": "done",
+     "reply": "No. Jo Reyes was marked as a no-show for the discovery call.\nFound 1 appointment: Discovery call with Jo Reyes: attendees Jo Reyes (kind lead), start at 2026-10-18T16:00:00.000Z, end at 2026-10-18T16:30:00.000Z, status no_show, person name Jo Reyes, host name Aisha Bello.",
+     "offered": [
+      "M21.A09",
+      "M50.A03",
+      "M07.A01",
+      "M03.A07",
+      "M06.A09",
+      "M21.A07",
+      "M06.A03",
+      "M01.A08",
+      "M24.A10",
+      "M21.A05",
+      "M11.A10",
+      "M21.A01",
+      "M21.A03",
+      "M32.A09",
+      "M03.A01",
+      "M03.A02",
+      "M03.A03",
+      "M21.A10",
+      "M09.A03",
+      "M06.A01",
+      "M11.A08",
+      "M47.A07",
+      "M04.A03",
+      "M28.A03",
+      "M11.A02"
+     ],
+     "planned": [
+      "M21.A03"
+     ],
+     "calls": [
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_45",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_45",
+        "status": "any"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M21.A03",
+          "argsJson": "{\"leadId\":{\"$lookup\":{\"entity\":\"lead\",\"name\":\"Jo Reyes\"}},\"status\":\"any\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M21.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "No. Jo Reyes was marked as a no-show for the discovery call.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M21.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 11849,
+     "ms": 11849,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "36381818c50c",
+       "latencyMs": 4835,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14472,
+        "cachedRead": 3328,
+        "cacheWrite": 0,
+        "output": 119,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "28be1497dc98",
+       "latencyMs": 6978,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14778,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 89,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 11849,
+    "firstReplyMs": 11849,
+    "plannerMs": 11813,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 29250,
+     "cachedRead": 9344,
+     "cacheWrite": 0,
+     "output": 208,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-appointments-booked",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Does Aisha Bello have any appointments booked?",
+     "status": "done",
+     "reply": "Yes. Aisha Bello is hosting one booked appointment: Quarterly review - Ben Brown on October 27, 2026.\nFound 1 appointment: Quarterly review - Ben Brown: attendees Ben Brown (kind contact), start at 2026-10-27T16:00:00.000Z, end at 2026-10-27T17:00:00.000Z, status booked, person name Ben Brown, host name Aisha Bello.",
+     "offered": [
+      "M21.A03",
+      "M21.A01",
+      "M21.A05",
+      "M21.A07",
+      "M21.A02",
+      "M21.A06",
+      "M23.A01",
+      "M20.A01",
+      "M24.A06",
+      "M22.A10",
+      "M20.A10",
+      "M23.A09",
+      "M24.A01",
+      "M22.A07",
+      "M22.A08",
+      "M48.A02",
+      "M48.A03",
+      "M24.A03",
+      "M06.A03",
+      "M06.A01",
+      "M22.A09",
+      "M06.A10",
+      "M30.A09",
+      "M32.A09",
+      "M24.A07",
+      "M03.A03",
+      "M21.A04",
+      "M20.A08"
+     ],
+     "planned": [
+      "M21.A03",
+      "M48.A03",
+      "M21.A03"
+     ],
+     "calls": [
+      {
+       "action": "M48.A03",
+       "args": {
+        "query": "Aisha Bello"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "hostId": "us_5",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "query": "Aisha Bello"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "hostId": "us_5",
+        "status": "booked"
+       }
+      }
+     ],
+     "plannerRounds": 5,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "user",
+          "name": "Aisha Bello",
+          "whereJson": null
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M21.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "user",
+          "name": "Aisha Bello",
+          "whereJson": null
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M21.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M21.A03",
+          "argsJson": "{\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Aisha Bello\"}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M21.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M48.A03",
+          "argsJson": "{\"query\":\"Aisha Bello\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M21.A03",
+          "argsJson": "{\"hostId\":\"$s1.items[*].id\",\"status\":\"booked\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Yes. Aisha Bello is hosting one booked appointment: Quarterly review - Ben Brown on October 27, 2026.",
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "the plan only finds records and calls no action; add the actions that do what was asked, or look to read what you need first"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 24538,
+     "ms": 24538,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "556795626bad",
+       "latencyMs": 4353,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13558,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 100,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "f170181227f0",
+       "latencyMs": 5361,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 13705,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 100,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "4a5ff857fc3d",
+       "latencyMs": 5893,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13646,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 115,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "ba5e2036ff63",
+       "latencyMs": 4206,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13713,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 137,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "66dd52bfe410",
+       "latencyMs": 4566,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14047,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 94,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 24538,
+    "firstReplyMs": 24538,
+    "plannerMs": 24379,
+    "plannerRounds": 5,
+    "modelCalls": 5,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 68669,
+     "cachedRead": 30080,
+     "cacheWrite": 0,
+     "output": 546,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-campaign-live",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Is the Holiday Offer campaign live yet?",
+     "status": "done",
+     "reply": "No. The Holiday Offer campaign is still in draft, so it isn’t live yet.\nHoliday Offer (campaign): channel email, status draft, audience size 0, leads attributed 0.",
+     "offered": [
+      "M15.A07",
+      "M15.A03",
+      "M15.A09",
+      "M15.A08",
+      "M15.A05",
+      "M15.A01",
+      "M15.A06",
+      "M27.A08",
+      "M31.A09",
+      "M15.A02",
+      "M32.A07",
+      "M30.A01",
+      "M35.A09",
+      "M16.A08",
+      "M18.A08",
+      "M09.A03",
+      "M16.A03",
+      "M30.A08"
+     ],
+     "planned": [
+      "M15.A02"
+     ],
+     "calls": [
+      {
+       "action": "M15.A02",
+       "args": {
+        "campaignId": "cp_3"
+       }
+      },
+      {
+       "action": "M15.A02",
+       "args": {
+        "campaignId": "cp_3"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M15.A02",
+          "argsJson": "{\"campaignId\":{\"$lookup\":{\"entity\":\"campaign\",\"name\":\"Holiday Offer\"}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M15.A02"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "No. The Holiday Offer campaign is still in draft, so it isn’t live yet.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M15.A02"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 9230,
+     "ms": 9230,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "2f64f59e88e0",
+       "latencyMs": 5037,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11894,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 114,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "632820b77cf7",
+       "latencyMs": 4095,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12081,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 92,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 9230,
+    "firstReplyMs": 9230,
+    "plannerMs": 9132,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 23975,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 206,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-conversations-unread",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many unread conversations are there?",
+     "status": "done",
+     "reply": "11\nFound 11 conversations matching unread true: Sarah Johnson (open), Priya Haddad (open), Lena Haddad (open), Femi Schmidt (open), Dev Larsen (open) and 6 more.",
+     "offered": [
+      "M11.A05",
+      "M11.A02",
+      "M11.A04",
+      "M11.A09",
+      "M11.A07",
+      "M11.A10",
+      "M09.A07",
+      "M08.A10",
+      "M12.A09",
+      "M36.A10",
+      "M28.A10",
+      "M36.A08",
+      "M13.A09",
+      "M25.A10",
+      "M11.A06",
+      "M12.A07",
+      "M13.A07",
+      "M07.A03",
+      "M03.A03",
+      "M48.A03"
+     ],
+     "planned": [
+      "M11.A02"
+     ],
+     "calls": [
+      {
+       "action": "M11.A02",
+       "args": {
+        "unread": true
+       }
+      },
+      {
+       "action": "M11.A02",
+       "args": {
+        "unread": true
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M11.A02",
+          "argsJson": "{\"unread\":true}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M11.A02"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "11",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M11.A02"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 13426,
+     "ms": 13426,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "9fa84c79a06b",
+       "latencyMs": 8864,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 25237,
+        "cachedRead": 12032,
+        "cacheWrite": 0,
+        "output": 139,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "12c0974ac813",
+       "latencyMs": 4487,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14357,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 76,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 13426,
+    "firstReplyMs": 13426,
+    "plannerMs": 13351,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 39594,
+     "cachedRead": 18048,
+     "cacheWrite": 0,
+     "output": 215,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-deals-won",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Has Aisha Bello won any deals?",
+     "status": "done",
+     "reply": "No, Aisha Bello hasn’t won any deals.\nNo opportunities found matching status won.",
+     "offered": [
+      "M04.A08",
+      "M04.A03",
+      "M04.A02",
+      "M04.A05",
+      "M04.A01",
+      "M04.A09",
+      "M03.A10",
+      "M31.A09",
+      "M27.A03",
+      "M09.A06",
+      "M31.A10",
+      "M31.A08",
+      "M24.A09",
+      "M05.A05",
+      "M04.A10",
+      "M48.A02",
+      "M48.A03",
+      "M27.A09",
+      "M03.A03",
+      "M03.A02"
+     ],
+     "planned": [
+      "M04.A03"
+     ],
+     "calls": [
+      {
+       "action": "M04.A03",
+       "args": {
+        "ownerId": "us_5",
+        "status": "won"
+       }
+      },
+      {
+       "action": "M04.A03",
+       "args": {
+        "ownerId": "us_5",
+        "status": "won"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M04.A03",
+          "argsJson": "{\"status\":\"won\",\"query\":\"Aisha Bello\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M04.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "user",
+          "name": "Aisha Bello",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M04.A03",
+          "argsJson": "{\"status\":\"won\",\"ownerId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M04.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "No, Aisha Bello hasn’t won any deals.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M04.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "s1: Aisha Bello is a staff user; resolve them and pass ownerId instead of searching M04.A03's text for their name"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 17905,
+     "ms": 17905,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "c9524964e9b1",
+       "latencyMs": 5428,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12494,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 108,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "6b82b1783c2d",
+       "latencyMs": 7946,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 12649,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 134,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "81a9ab31c8f7",
+       "latencyMs": 4217,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12601,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 85,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 17905,
+    "firstReplyMs": 17905,
+    "plannerMs": 17591,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 37744,
+     "cachedRead": 18048,
+     "cacheWrite": 0,
+     "output": 327,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-followup-only-review",
+   "category": "followup",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Show Elodie Mercer's review",
+     "status": "done",
+     "reply": "Found 1 review: Elodie Mercer: rating 2, body The wait was too long..",
+     "offered": [
+      "M45.A07",
+      "M45.A06",
+      "M45.A02",
+      "M45.A05",
+      "M45.A09",
+      "M45.A01",
+      "M09.A06",
+      "M28.A08",
+      "M41.A04",
+      "M21.A09",
+      "M13.A02",
+      "M30.A10",
+      "M45.A08",
+      "M45.A04",
+      "M45.A10",
+      "M01.A02",
+      "M01.A03",
+      "M13.A07"
+     ],
+     "planned": [
+      "M45.A06"
+     ],
+     "calls": [
+      {
+       "action": "M45.A06",
+       "args": {
+        "contactId": "ct_35"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M45.A06",
+          "argsJson": "{\"contactId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M45.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4940,
+     "ms": 4940,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "6ba4cf992785",
+       "latencyMs": 4901,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11541,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 130,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "Is that the only review she's left?",
+     "status": "done",
+     "reply": "Yes. Elodie Mercer has left one review: “The wait was too long.”\nFound 1 review: Elodie Mercer: rating 2, body The wait was too long..",
+     "offered": [
+      "M45.A02",
+      "M45.A07",
+      "M45.A06",
+      "M45.A05",
+      "M45.A04",
+      "M45.A10",
+      "M30.A10",
+      "M50.A07",
+      "M13.A02",
+      "M14.A09",
+      "M09.A06",
+      "M45.A08",
+      "M45.A09",
+      "M45.A03",
+      "M45.A01",
+      "M13.A07"
+     ],
+     "planned": [
+      "M45.A06"
+     ],
+     "calls": [
+      {
+       "action": "M45.A06",
+       "args": {
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M45.A06",
+       "args": {
+        "contactId": "ct_35"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M45.A06",
+          "argsJson": "{\"contactId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M45.A06",
+          "argsJson": "{\"contactId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M45.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Yes. Elodie Mercer has left one review: “The wait was too long.”",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M45.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 12220,
+     "ms": 12220,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "ce83a528d8fb",
+       "latencyMs": 4060,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10970,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 125,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "566d4289e063",
+       "latencyMs": 4089,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11141,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 106,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "fae3d98cfe2b",
+       "latencyMs": 4034,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11193,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 92,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 17160,
+    "firstReplyMs": 4940,
+    "plannerMs": 17084,
+    "plannerRounds": 4,
+    "modelCalls": 4,
+    "calls": 3,
+    "clarifications": 0,
+    "usage": {
+     "input": 44845,
+     "cachedRead": 24064,
+     "cacheWrite": 0,
+     "output": 453,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-invoice-owes",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Does Elena Costa owe us anything?",
+     "status": "done",
+     "reply": "Yes. Elena Costa has one open invoice, INV-1002, with $297 still due; it is due November 15, 2026.\nFound 1 invoice: Elena Costa: number INV-1002, status open, total 297, amount paid 0, amount due 297, currency USD.",
+     "offered": [
+      "M28.A10",
+      "M28.A02",
+      "M07.A06",
+      "M34.A08",
+      "M21.A10",
+      "M08.A09",
+      "M21.A09",
+      "M34.A01",
+      "M29.A01",
+      "M30.A04",
+      "M11.A03",
+      "M14.A01",
+      "M13.A02",
+      "M23.A07",
+      "M26.A06",
+      "M01.A02",
+      "M01.A03",
+      "M28.A03",
+      "M27.A02",
+      "M32.A02",
+      "M30.A02",
+      "M30.A10",
+      "M31.A02",
+      "M07.A03",
+      "M11.A02",
+      "M13.A07"
+     ],
+     "planned": [
+      "M01.A02",
+      "M28.A03"
+     ],
+     "calls": [
+      {
+       "action": "M01.A02",
+       "args": {
+        "contactId": "ct_2"
+       }
+      },
+      {
+       "action": "M28.A03",
+       "args": {
+        "contactId": "ct_2",
+        "status": "open"
+       }
+      },
+      {
+       "action": "M01.A02",
+       "args": {
+        "contactId": "ct_2"
+       }
+      },
+      {
+       "action": "M28.A03",
+       "args": {
+        "contactId": "ct_2",
+        "status": "open"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M01.A02",
+          "argsJson": "{\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Elena Costa\"}}}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M28.A03",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"status\":\"open\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M28.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Yes. Elena Costa has one open invoice, INV-1002, with $297 still due; it is due November 15, 2026.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M28.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8472,
+     "ms": 8472,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "e68bbaf99f54",
+       "latencyMs": 4583,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13638,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 149,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "e6362da9f5d8",
+       "latencyMs": 3839,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14079,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 105,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 8472,
+    "firstReplyMs": 8472,
+    "plannerMs": 8422,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 27717,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 254,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-invoice-paid",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Has Rosa Ito paid her invoice?",
+     "status": "done",
+     "reply": "Yes. Rosa Ito’s invoice INV-1001 is paid in full.\nFound 1 invoice: Rosa Ito: number INV-1001, status paid, total 1200, amount paid 1200, amount due 0, currency USD.",
+     "offered": [
+      "M29.A04",
+      "M28.A02",
+      "M28.A07",
+      "M28.A09",
+      "M28.A01",
+      "M29.A07",
+      "M29.A02",
+      "M28.A08",
+      "M29.A01",
+      "M30.A10",
+      "M28.A04",
+      "M27.A10",
+      "M29.A05",
+      "M29.A09",
+      "M32.A09",
+      "M01.A02",
+      "M01.A03",
+      "M33.A01",
+      "M33.A09",
+      "M27.A02",
+      "M32.A02",
+      "M30.A02",
+      "M31.A02",
+      "M27.A08",
+      "M32.A08",
+      "M28.A03",
+      "M29.A06",
+      "M33.A03"
+     ],
+     "planned": [
+      "M28.A03"
+     ],
+     "calls": [
+      {
+       "action": "M28.A03",
+       "args": {
+        "query": "Rosa Ito"
+       }
+      },
+      {
+       "action": "M28.A03",
+       "args": {
+        "query": "Rosa Ito"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M28.A03",
+          "argsJson": "{\"query\":\"Rosa Ito\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M28.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Yes. Rosa Ito’s invoice INV-1001 is paid in full.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M28.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 9974,
+     "ms": 9974,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "963089c99032",
+       "latencyMs": 5089,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14520,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 104,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "d0817a43aa68",
+       "latencyMs": 4833,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14772,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 89,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 9974,
+    "firstReplyMs": 9974,
+    "plannerMs": 9922,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 29292,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 193,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-invoices-open-count",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many open invoices are there?",
+     "status": "done",
+     "reply": "6 open invoices.\nFound 6 invoices matching status open: Elena Costa (open), Ana Ruiz (open), Marcus Lee (open), Marco Patel (open), Yusuf Silva (open) and 1 more.",
+     "offered": [
+      "M28.A07",
+      "M28.A03",
+      "M28.A02",
+      "M29.A07",
+      "M28.A08",
+      "M28.A09",
+      "M28.A10",
+      "M27.A10",
+      "M32.A01",
+      "M29.A08",
+      "M29.A01",
+      "M13.A01",
+      "M27.A02",
+      "M32.A08",
+      "M29.A05",
+      "M27.A08",
+      "M27.A03",
+      "M32.A03",
+      "M30.A03",
+      "M31.A03",
+      "M32.A02",
+      "M30.A02",
+      "M30.A10",
+      "M31.A02",
+      "M29.A06"
+     ],
+     "planned": [
+      "M28.A03"
+     ],
+     "calls": [
+      {
+       "action": "M28.A03",
+       "args": {
+        "status": "open"
+       }
+      },
+      {
+       "action": "M28.A03",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M28.A03",
+          "argsJson": "{\"status\":\"open\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M28.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "6 open invoices.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M28.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 10106,
+     "ms": 10106,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "3168ac08c609",
+       "latencyMs": 4892,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14016,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 102,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "61658d894787",
+       "latencyMs": 5173,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 30388,
+        "cachedRead": 20992,
+        "cacheWrite": 0,
+        "output": 92,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 10106,
+    "firstReplyMs": 10106,
+    "plannerMs": 10065,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 44404,
+     "cachedRead": 27008,
+     "cacheWrite": 0,
+     "output": 194,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-leads-count",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many leads are qualified?",
+     "status": "done",
+     "reply": "9 leads are qualified.\nFound 9 leads matching status qualified: Hiro Reyes (qualified), Ben Nguyen (qualified), Victor Kim (qualified), Tara Silva (qualified), Lena Nguyen (qualified) and 4 more.",
+     "offered": [
+      "M03.A07",
+      "M03.A10",
+      "M03.A02",
+      "M03.A09",
+      "M03.A06",
+      "M03.A04",
+      "M04.A01",
+      "M15.A02",
+      "M09.A07",
+      "M08.A10",
+      "M22.A07",
+      "M25.A10",
+      "M03.A03",
+      "M03.A05",
+      "M03.A08",
+      "M27.A10",
+      "M01.A02",
+      "M02.A02",
+      "M04.A02",
+      "M47.A02"
+     ],
+     "planned": [
+      "M03.A03"
+     ],
+     "calls": [
+      {
+       "action": "M03.A03",
+       "args": {
+        "status": "qualified"
+       }
+      },
+      {
+       "action": "M03.A03",
+       "args": {
+        "status": "qualified"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M03.A03",
+          "argsJson": "{\"status\":\"qualified\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M03.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "9 leads are qualified.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M03.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 9543,
+     "ms": 9543,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "7105e3500439",
+       "latencyMs": 3924,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13160,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 102,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "07e5ae456e50",
+       "latencyMs": 5592,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14673,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 79,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 9543,
+    "firstReplyMs": 9543,
+    "plannerMs": 9516,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 27833,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 181,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-listing-not-question",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "List open tickets",
+     "status": "done",
+     "reply": "Found 3 tickets matching status open: Workspace login (open), Mailbox delivery (open), Portal export fails (open).",
+     "offered": [
+      "M47.A03",
+      "M47.A09",
+      "M47.A02",
+      "M47.A01",
+      "M47.A07",
+      "M47.A05",
+      "M46.A07",
+      "M22.A09",
+      "M04.A03",
+      "M24.A08",
+      "M20.A03",
+      "M23.A03",
+      "M24.A06",
+      "M46.A02",
+      "M09.A02",
+      "M03.A03",
+      "M06.A03",
+      "M46.A03",
+      "M02.A06",
+      "M03.A02",
+      "M06.A02",
+      "M48.A03",
+      "M01.A03"
+     ],
+     "planned": [
+      "M47.A03"
+     ],
+     "calls": [
+      {
+       "action": "M47.A03",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M47.A03",
+          "argsJson": "{\"status\":\"open\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M47.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4405,
+     "ms": 4405,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "844d14f2ce1f",
+       "latencyMs": 4335,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13969,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 102,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4405,
+    "firstReplyMs": 4405,
+    "plannerMs": 4335,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 13969,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 102,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-listing-yelp",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Is Harbor Optics listed on Yelp?",
+     "status": "done",
+     "reply": "No, Harbor Optics did not appear in the Yelp listing search.\nNo listings found matching query Harbor Optics, directory Yelp.",
+     "offered": [
+      "M46.A03",
+      "M46.A02",
+      "M46.A01",
+      "M46.A10",
+      "M46.A05",
+      "M46.A04",
+      "M46.A07",
+      "M46.A09",
+      "M46.A08",
+      "M46.A06",
+      "M35.A03",
+      "M23.A03",
+      "M45.A04",
+      "M33.A03",
+      "M39.A08",
+      "M02.A03",
+      "M47.A03",
+      "M02.A02",
+      "M47.A02",
+      "M02.A01"
+     ],
+     "planned": [
+      "M46.A03"
+     ],
+     "calls": [
+      {
+       "action": "M46.A03",
+       "args": {
+        "query": "Harbor Optics",
+        "directory": "Yelp"
+       }
+      },
+      {
+       "action": "M46.A03",
+       "args": {
+        "query": "Harbor Optics",
+        "directory": "Yelp"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M46.A03",
+          "argsJson": "{\"query\":\"Harbor Optics\",\"directory\":\"Yelp\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M46.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "No, Harbor Optics did not appear in the Yelp listing search.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M46.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8894,
+     "ms": 8897,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "95a6cec848ce",
+       "latencyMs": 4930,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13185,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 110,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "45d8e1a5e2bc",
+       "latencyMs": 3852,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13268,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 88,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 8897,
+    "firstReplyMs": 8894,
+    "plannerMs": 8782,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 26453,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 198,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-note-pinned",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Is there a pinned note on Ana Ruiz?",
+     "status": "done",
+     "reply": "Yes, Ana Ruiz has a pinned note: “Key account: renewal is due in March. Always loop in Raj.”\nFound 1 note: body Key account: renewal is due in March. Always loop in Raj., pinned true.",
+     "offered": [
+      "M07.A09",
+      "M07.A08",
+      "M07.A02",
+      "M07.A03",
+      "M43.A09",
+      "M07.A04",
+      "M07.A01",
+      "M47.A07",
+      "M43.A10",
+      "M43.A07",
+      "M28.A10",
+      "M24.A10",
+      "M11.A05",
+      "M07.A10",
+      "M07.A05",
+      "M01.A02",
+      "M01.A03",
+      "M06.A02",
+      "M11.A02"
+     ],
+     "planned": [
+      "M07.A03"
+     ],
+     "calls": [
+      {
+       "action": "M07.A03",
+       "args": {
+        "recordType": "contact",
+        "recordId": "ct_3",
+        "pinned": true
+       }
+      },
+      {
+       "action": "M07.A03",
+       "args": {
+        "recordType": "contact",
+        "recordId": "ct_3",
+        "pinned": true
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Ana Ruiz",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M07.A03",
+          "argsJson": "{\"recordType\":\"contact\",\"recordId\":\"$s1.id\",\"pinned\":true}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M07.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Yes, Ana Ruiz has a pinned note: “Key account: renewal is due in March. Always loop in Raj.”",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M07.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 15741,
+     "ms": 15741,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "60073a506d24",
+       "latencyMs": 8170,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 35857,
+        "cachedRead": 29440,
+        "cacheWrite": 0,
+        "output": 170,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "0bd87ba0a41e",
+       "latencyMs": 7246,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12006,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 99,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 15741,
+    "firstReplyMs": 15741,
+    "plannerMs": 15416,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 47863,
+     "cachedRead": 35456,
+     "cacheWrite": 0,
+     "output": 269,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-payment-failed",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Did Yusuf Silva's payment go through?",
+     "status": "done",
+     "reply": "No. Yusuf Silva’s payment was declined by the issuing bank.\nFound 1 payment: Yusuf Silva: amount 900, currency USD, method card, status failed, unallocated 0.",
+     "offered": [
+      "M29.A04",
+      "M29.A05",
+      "M29.A06",
+      "M29.A02",
+      "M33.A10",
+      "M29.A01",
+      "M29.A07",
+      "M33.A01",
+      "M33.A08",
+      "M33.A06",
+      "M33.A09",
+      "M18.A08",
+      "M33.A04",
+      "M04.A09",
+      "M28.A08",
+      "M01.A02",
+      "M01.A03",
+      "M30.A03",
+      "M33.A03",
+      "M28.A03"
+     ],
+     "planned": [
+      "M29.A06"
+     ],
+     "calls": [
+      {
+       "action": "M29.A06",
+       "args": {
+        "contactId": "ct_5"
+       }
+      },
+      {
+       "action": "M29.A06",
+       "args": {
+        "contactId": "ct_5"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Yusuf Silva",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M29.A06",
+          "argsJson": "{\"contactId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M29.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "No. Yusuf Silva’s payment was declined by the issuing bank.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M29.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 8208,
+     "ms": 8208,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "3e5007df8498",
+       "latencyMs": 4439,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12337,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 130,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "829f16d92f84",
+       "latencyMs": 3733,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12586,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 87,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 8208,
+    "firstReplyMs": 8208,
+    "plannerMs": 8172,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 24923,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 217,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-review-replied",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Has anyone replied to Nisha Khatri's review?",
+     "status": "done",
+     "reply": "No. Nisha Khatri’s review has no published response.\nFound 1 review: Nisha Khatri: rating 5, body Helpful staff and a smooth appointment..",
+     "offered": [
+      "M45.A09",
+      "M45.A02",
+      "M45.A08",
+      "M45.A07",
+      "M45.A01",
+      "M45.A06",
+      "M47.A08",
+      "M43.A08",
+      "M11.A10",
+      "M30.A10",
+      "M13.A02",
+      "M13.A09",
+      "M12.A09",
+      "M15.A10",
+      "M45.A04",
+      "M01.A02",
+      "M01.A03",
+      "M13.A07"
+     ],
+     "planned": [
+      "M45.A06"
+     ],
+     "calls": [
+      {
+       "action": "M45.A06",
+       "args": {
+        "contactId": "ct_37"
+       }
+      },
+      {
+       "action": "M45.A06",
+       "args": {
+        "contactId": "ct_37"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Nisha Khatri",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M45.A06",
+          "argsJson": "{\"contactId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "No. Nisha Khatri’s review has no published response.",
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 9005,
+     "ms": 9005,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "e582dbc22598",
+       "latencyMs": 4383,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11876,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 127,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "df4071ee74df",
+       "latencyMs": 4585,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12059,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 83,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 9005,
+    "firstReplyMs": 9005,
+    "plannerMs": 8968,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 23935,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 210,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-review-request-sent",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Has Elodie Mercer's review request been sent?",
+     "status": "done",
+     "reply": "No. Elodie Mercer’s review request is still a draft.\nFound 1 review_request: Elodie Mercer: status draft, subject How was your visit?, body Please tell us about your experience..",
+     "offered": [
+      "M45.A02",
+      "M45.A04",
+      "M45.A01",
+      "M45.A05",
+      "M45.A03",
+      "M45.A07",
+      "M28.A08",
+      "M29.A01",
+      "M13.A02",
+      "M19.A05",
+      "M33.A01",
+      "M33.A07",
+      "M33.A03",
+      "M33.A02",
+      "M33.A08",
+      "M01.A02",
+      "M01.A03",
+      "M45.A06",
+      "M13.A07",
+      "M29.A06"
+     ],
+     "planned": [
+      "M45.A04"
+     ],
+     "calls": [
+      {
+       "action": "M45.A04",
+       "args": {
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M45.A04",
+       "args": {
+        "contactId": "ct_35"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M45.A04",
+          "argsJson": "{\"contactId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "No. Elodie Mercer’s review request is still a draft.",
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 10723,
+     "ms": 10723,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "7ed6f2998f72",
+       "latencyMs": 6462,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12236,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 125,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "b8aae17eabec",
+       "latencyMs": 4060,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12423,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 82,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 10723,
+    "firstReplyMs": 10723,
+    "plannerMs": 10522,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 24659,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 207,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-tasks-count",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many open tasks does Tom Becker have?",
+     "status": "done",
+     "reply": "5\nFound 5 tasks matching status open: Call back Kofi Haddad (open), Check in with Marco Brown (open), Call back Dev Ruiz (open), Send proposal to Zoe Costa (open), Prepare demo for Zoe Costa (open).",
+     "offered": [
+      "M06.A03",
+      "M06.A05",
+      "M06.A04",
+      "M06.A02",
+      "M06.A09",
+      "M06.A10",
+      "M49.A09",
+      "M49.A08",
+      "M09.A07",
+      "M41.A07",
+      "M07.A01",
+      "M02.A02",
+      "M15.A02",
+      "M24.A02",
+      "M08.A10",
+      "M48.A02",
+      "M48.A03",
+      "M07.A03",
+      "M47.A03",
+      "M21.A03",
+      "M03.A05",
+      "M04.A06",
+      "M47.A04",
+      "M21.A06",
+      "M07.A04",
+      "M01.A03",
+      "M03.A03",
+      "M04.A03"
+     ],
+     "planned": [
+      "M06.A03"
+     ],
+     "calls": [
+      {
+       "action": "M06.A03",
+       "args": {
+        "assigneeId": "us_4",
+        "status": "open"
+       }
+      },
+      {
+       "action": "M06.A03",
+       "args": {
+        "assigneeId": "us_4",
+        "status": "open"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "user",
+          "name": "Tom Becker",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M06.A03",
+          "argsJson": "{\"assigneeId\":\"$s1.id\",\"status\":\"open\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M06.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "5",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M06.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 9718,
+     "ms": 9718,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "fc302ace6092",
+       "latencyMs": 5132,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13886,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 134,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "178252088a8e",
+       "latencyMs": 4500,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14510,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 76,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 9718,
+    "firstReplyMs": 9718,
+    "plannerMs": 9632,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 28396,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 210,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-tasks-high",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Does Aisha Bello have any high priority tasks?",
+     "status": "done",
+     "reply": "Yes. Aisha Bello has one high-priority task: “Call back Kofi Haddad.”\nFound 1 task: Call back Kofi Haddad: due date 2026-10-21, priority high, status open.",
+     "offered": [
+      "M06.A07",
+      "M47.A05",
+      "M06.A03",
+      "M06.A02",
+      "M06.A01",
+      "M07.A01",
+      "M06.A10",
+      "M06.A09",
+      "M09.A06",
+      "M28.A03",
+      "M28.A10",
+      "M11.A02",
+      "M06.A04",
+      "M06.A08",
+      "M06.A05",
+      "M48.A02",
+      "M48.A03",
+      "M07.A03",
+      "M47.A03",
+      "M21.A03",
+      "M01.A03",
+      "M03.A03",
+      "M04.A03"
+     ],
+     "planned": [
+      "M06.A03"
+     ],
+     "calls": [
+      {
+       "action": "M06.A03",
+       "args": {
+        "assigneeId": "us_5",
+        "priority": "high"
+       }
+      },
+      {
+       "action": "M06.A03",
+       "args": {
+        "assigneeId": "us_5",
+        "priority": "high"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "user",
+          "name": "Aisha Bello",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M06.A03",
+          "argsJson": "{\"assigneeId\":\"$s1.id\",\"priority\":\"high\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M06.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Yes. Aisha Bello has one high-priority task: “Call back Kofi Haddad.”",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M06.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 10393,
+     "ms": 10393,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "eb5256324cc4",
+       "latencyMs": 5651,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 27507,
+        "cachedRead": 19456,
+        "cacheWrite": 0,
+        "output": 151,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "9176c628ca2e",
+       "latencyMs": 4697,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13855,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 95,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 10393,
+    "firstReplyMs": 10393,
+    "plannerMs": 10348,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 41362,
+     "cachedRead": 25472,
+     "cacheWrite": 0,
+     "output": 246,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-team-member",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Is Dan Ortiz on the Sales team?",
+     "status": "done",
+     "reply": "Yes, Dan Ortiz is on the Sales team.\nFound 1 team: Sales: description Inbound and outbound sales, strategy round_robin, status active, member names Raj Iyer, Lucia Gomez, Tom Becker, Aisha Bello, Dan Ortiz.\nNo users found matching query Dan Ortiz.",
+     "offered": [
+      "M49.A03",
+      "M49.A01",
+      "M49.A04",
+      "M05.A01",
+      "M49.A06",
+      "M49.A02",
+      "M04.A01",
+      "M49.A05",
+      "M49.A08",
+      "M03.A05",
+      "M48.A03",
+      "M48.A07",
+      "M49.A10",
+      "M03.A10",
+      "M04.A08",
+      "M05.A04",
+      "M35.A04",
+      "M09.A04"
+     ],
+     "planned": [
+      "M49.A03",
+      "M48.A03"
+     ],
+     "calls": [
+      {
+       "action": "M49.A03",
+       "args": {
+        "query": "Sales"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "query": "Dan Ortiz"
+       }
+      },
+      {
+       "action": "M49.A03",
+       "args": {
+        "query": "Sales"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "query": "Dan Ortiz"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M49.A03",
+          "argsJson": "{\"query\":\"Sales\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M48.A03",
+          "argsJson": "{\"query\":\"Dan Ortiz\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Yes, Dan Ortiz is on the Sales team.",
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 9693,
+     "ms": 9693,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "528986a572c0",
+       "latencyMs": 5149,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11517,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 124,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "f1641c3e6102",
+       "latencyMs": 4512,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11712,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 79,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 9693,
+    "firstReplyMs": 9693,
+    "plannerMs": 9661,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 23229,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 203,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-team-size",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many people are on the Support team?",
+     "status": "done",
+     "reply": "2 people are on the Support team: Noah Park and Eva Rossi.\nFound 1 team: Support: description Customer support, strategy least_busy, status active, member names Noah Park, Eva Rossi.",
+     "offered": [
+      "M49.A03",
+      "M47.A01",
+      "M49.A01",
+      "M49.A09",
+      "M49.A05",
+      "M49.A10",
+      "M48.A03",
+      "M49.A07",
+      "M49.A02",
+      "M47.A07",
+      "M24.A05",
+      "M47.A03",
+      "M47.A02",
+      "M47.A10",
+      "M09.A07",
+      "M03.A01",
+      "M06.A01"
+     ],
+     "planned": [
+      "M49.A03"
+     ],
+     "calls": [
+      {
+       "action": "M49.A03",
+       "args": {
+        "query": "Support"
+       }
+      },
+      {
+       "action": "M49.A03",
+       "args": {
+        "query": "Support"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M49.A03",
+          "argsJson": "{\"query\":\"Support\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M49.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "2 people are on the Support team: Noah Park and Eva Rossi.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M49.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 11085,
+     "ms": 11085,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "3d93b50cd6f7",
+       "latencyMs": 5015,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11658,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 102,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "5b6da95fa4b8",
+       "latencyMs": 5840,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11864,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 88,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 11085,
+    "firstReplyMs": 11085,
+    "plannerMs": 10855,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 23522,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 190,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-tickets-count",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many open tickets does Noah Park have?",
+     "status": "done",
+     "reply": "3. Noah Park has three open tickets: “Workspace login,” “Mailbox delivery,” and “Portal export fails.”\nFound 3 tickets matching status open: Workspace login (open), Mailbox delivery (open), Portal export fails (open).",
+     "offered": [
+      "M47.A09",
+      "M47.A01",
+      "M47.A03",
+      "M47.A07",
+      "M47.A04",
+      "M47.A02",
+      "M22.A09",
+      "M24.A02",
+      "M24.A05",
+      "M22.A08",
+      "M24.A01",
+      "M02.A02",
+      "M15.A02",
+      "M08.A10",
+      "M25.A10",
+      "M48.A02",
+      "M48.A03",
+      "M02.A06",
+      "M03.A01",
+      "M06.A01",
+      "M03.A03",
+      "M06.A03",
+      "M46.A03",
+      "M01.A03"
+     ],
+     "planned": [
+      "M47.A03"
+     ],
+     "calls": [
+      {
+       "action": "M47.A03",
+       "args": {
+        "ownerId": "us_6",
+        "status": "open"
+       }
+      },
+      {
+       "action": "M47.A03",
+       "args": {
+        "ownerId": "us_6",
+        "status": "open"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M47.A03",
+          "argsJson": "{\"ownerId\":{\"$lookup\":{\"entity\":\"user\",\"name\":\"Noah Park\"}},\"status\":\"open\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M47.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "3. Noah Park has three open tickets: “Workspace login,” “Mailbox delivery,” and “Portal export fails.”",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M47.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 14719,
+     "ms": 14719,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "3984e6016902",
+       "latencyMs": 5444,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13774,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 120,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "0400c852c8b8",
+       "latencyMs": 9218,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14267,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 98,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 14719,
+    "firstReplyMs": 14719,
+    "plannerMs": 14662,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 28041,
+     "cachedRead": 12032,
+     "cacheWrite": 0,
+     "output": 218,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "q-tickets-high",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Are there any high priority tickets open?",
+     "status": "done",
+     "reply": "Yes—there is one high-priority open ticket: Workspace login (Nisha Khatri).\nFound 1 ticket: Workspace login: body Please investigate this issue., requester email nisha@cedar.example, priority high, status open, person name Nisha Khatri.",
+     "offered": [
+      "M47.A05",
+      "M47.A03",
+      "M06.A07",
+      "M47.A01",
+      "M47.A10",
+      "M47.A02",
+      "M47.A06",
+      "M24.A08",
+      "M47.A09",
+      "M47.A08",
+      "M47.A07",
+      "M47.A04",
+      "M03.A03",
+      "M06.A03",
+      "M46.A03",
+      "M48.A03"
+     ],
+     "planned": [
+      "M47.A03"
+     ],
+     "calls": [
+      {
+       "action": "M47.A03",
+       "args": {
+        "priority": "high",
+        "status": "open"
+       }
+      },
+      {
+       "action": "M47.A03",
+       "args": {
+        "priority": "high",
+        "status": "open"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M47.A03",
+          "argsJson": "{\"priority\":\"high\",\"status\":\"open\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M47.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "Yes—there is one high-priority open ticket: Workspace login (Nisha Khatri).",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M47.A03"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 10626,
+     "ms": 10626,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "af80f32e5828",
+       "latencyMs": 5688,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12510,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 106,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "5e41c0ce9246",
+       "latencyMs": 4856,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12725,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 95,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 10626,
+    "firstReplyMs": 10626,
+    "plannerMs": 10544,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 25235,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 201,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  }
+ ]
+}

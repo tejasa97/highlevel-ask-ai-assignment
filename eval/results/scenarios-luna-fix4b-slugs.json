@@ -1,0 +1,2322 @@
+{
+ "summary": {
+  "label": "luna-fix4b-slugs",
+  "planner": "codex-cli",
+  "model": "gpt-6-luna",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "205b14557826",
+  "tier": "strong",
+  "scenarios": 14,
+  "repeat": 1,
+  "runs": 14,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 100,
+  "allPass": 14,
+  "measured": 14,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 4310,
+   "p95": 15674
+  },
+  "firstReplyMs": {
+   "p50": 4306,
+   "p95": 15674
+  },
+  "plannerRoundsPerRun": 1.21,
+  "callsPerRun": 1.5,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 42938
+ },
+ "runs": [
+  {
+   "id": "cov-booking-page-confirmation-message",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Set the confirmation message on the Book a Demo page to: Thanks, we'll see you soon!",
+     "status": "done",
+     "reply": "Done: Set booking confirmation message (Book a Demo).",
+     "offered": [
+      "M23.A07",
+      "M23.A02",
+      "M23.A08",
+      "M23.A06",
+      "M14.A09",
+      "M37.A09",
+      "M37.A08",
+      "M13.A02",
+      "M36.A07",
+      "M24.A09",
+      "M21.A01",
+      "M15.A05",
+      "M21.A10",
+      "M13.A04",
+      "M23.A04",
+      "M37.A02",
+      "M20.A02",
+      "M13.A07"
+     ],
+     "planned": [
+      "M23.A07"
+     ],
+     "calls": [
+      {
+       "action": "M23.A07",
+       "args": {
+        "bookingPageId": "bkp_1",
+        "confirmationMessage": "Thanks, we'll see you soon!"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M23.A07",
+          "argsJson": "{\"bookingPageId\":{\"$lookup\":{\"entity\":\"booking_page\",\"name\":\"Book a Demo\"}},\"confirmationMessage\":\"Thanks, we'll see you soon!\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M23.A07"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3712,
+     "ms": 3712,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "60a541f99cea",
+       "latencyMs": 3653,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11849,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 129,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 3712,
+    "firstReplyMs": 3712,
+    "plannerMs": 3653,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 11849,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 129,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-booking-page-create",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create a booking page titled Book a Demo with the slug book-a-demo",
+     "status": "done",
+     "reply": "Done: Create booking page (Book a Demo).",
+     "offered": [
+      "M23.A01",
+      "M23.A04",
+      "M23.A03",
+      "M23.A02",
+      "M23.A09",
+      "M37.A01",
+      "M23.A08",
+      "M35.A05",
+      "M20.A01",
+      "M37.A04",
+      "M21.A01",
+      "M37.A03",
+      "M37.A02",
+      "M22.A07",
+      "M22.A08",
+      "M20.A04",
+      "M20.A03"
+     ],
+     "planned": [
+      "M23.A01"
+     ],
+     "calls": [
+      {
+       "action": "M23.A01",
+       "args": {
+        "title": "Book a Demo",
+        "slug": "book-a-demo"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M23.A01",
+          "argsJson": "{\"title\":\"Book a Demo\",\"slug\":\"book-a-demo\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M23.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4073,
+     "ms": 4073,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "e9069cd862e6",
+       "latencyMs": 3844,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11584,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 110,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4073,
+    "firstReplyMs": 4073,
+    "plannerMs": 3844,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 11584,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 110,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-booking-page-create-then-publish",
+   "category": "followup",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create a booking page called Strategy Call",
+     "status": "done",
+     "reply": "Done: Create booking page (Strategy Call).",
+     "offered": [
+      "M23.A01",
+      "M21.A01",
+      "M23.A09",
+      "M23.A03",
+      "M23.A02",
+      "M23.A05",
+      "M23.A04",
+      "M20.A01",
+      "M22.A07",
+      "M22.A08",
+      "M07.A01",
+      "M37.A01",
+      "M24.A01",
+      "M21.A05",
+      "M35.A05",
+      "M06.A01",
+      "M22.A09",
+      "M24.A06",
+      "M20.A09",
+      "M37.A09",
+      "M35.A09",
+      "M03.A03",
+      "M48.A03",
+      "M20.A03"
+     ],
+     "planned": [
+      "M23.A01"
+     ],
+     "calls": [
+      {
+       "action": "M23.A01",
+       "args": {
+        "title": "Strategy Call"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M23.A01",
+          "argsJson": "{\"title\":\"Strategy Call\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M23.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 6975,
+     "ms": 6975,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "382cb07bea77",
+       "latencyMs": 6720,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13042,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 103,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "Link the Demo Calls calendar to it and publish it",
+     "status": "done",
+     "reply": "Done: Link calendar to booking page (Strategy Call), already done earlier.\nDone: Publish booking page (Strategy Call).",
+     "offered": [
+      "M23.A05",
+      "M38.A09",
+      "M20.A03",
+      "M37.A09",
+      "M23.A09",
+      "M23.A01",
+      "M20.A09",
+      "M20.A10",
+      "M36.A07",
+      "M23.A02",
+      "M20.A01",
+      "M20.A04",
+      "M23.A10",
+      "M22.A08",
+      "M23.A04",
+      "M23.A08",
+      "M23.A06",
+      "M23.A07",
+      "M20.A02",
+      "M35.A09",
+      "M40.A09",
+      "M23.A03"
+     ],
+     "planned": [
+      "M23.A05",
+      "M23.A09"
+     ],
+     "calls": [
+      {
+       "action": "M23.A05",
+       "args": {
+        "bookingPageId": "bkp_1",
+        "calendarId": "cal_1"
+       }
+      },
+      {
+       "action": "M23.A09",
+       "args": {
+        "bookingPageId": "bkp_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "booking_page",
+          "name": "Strategy Call",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "calendar",
+          "name": "Demo Calls",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M23.A05",
+          "argsJson": "{\"bookingPageId\":\"$s1.id\",\"calendarId\":\"$s2.id\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M23.A09",
+          "argsJson": "{\"bookingPageId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M23.A05",
+          "M23.A09"
+         ],
+         "destination": "booking_page"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 4461,
+     "ms": 4481,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "d5b3ac7f9992",
+       "latencyMs": 4165,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12183,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 200,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s4",
+       "planHash": "db2680282f8ad1d8",
+       "targetsHash": "0d4635463b32c5d8",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M23.A09",
+         "name": "Publish booking page",
+         "args": {
+          "bookingPageId": "bkp_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 11456,
+    "firstReplyMs": 6975,
+    "plannerMs": 10885,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 3,
+    "clarifications": 0,
+    "usage": {
+     "input": 25225,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 303,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-booking-page-link-and-publish",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Link the Demo Calls calendar to the Book a Demo page and publish it",
+     "status": "done",
+     "reply": "Done: Link calendar to booking page (Book a Demo), already done earlier.\nDone: Publish booking page (Book a Demo).",
+     "offered": [
+      "M23.A05",
+      "M38.A09",
+      "M23.A09",
+      "M37.A09",
+      "M36.A07",
+      "M37.A07",
+      "M37.A05",
+      "M36.A09",
+      "M23.A10",
+      "M23.A01",
+      "M23.A04",
+      "M23.A02",
+      "M20.A09",
+      "M20.A10",
+      "M35.A09",
+      "M20.A02",
+      "M20.A03",
+      "M40.A09"
+     ],
+     "planned": [
+      "M23.A05",
+      "M23.A09"
+     ],
+     "calls": [
+      {
+       "action": "M23.A05",
+       "args": {
+        "bookingPageId": "bkp_1",
+        "calendarId": "cal_1"
+       }
+      },
+      {
+       "action": "M23.A09",
+       "args": {
+        "bookingPageId": "bkp_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "booking_page",
+          "name": "Book a Demo",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M23.A05",
+          "argsJson": "{\"bookingPageId\":\"$s1.id\",\"calendarId\":{\"$lookup\":{\"entity\":\"calendar\",\"name\":\"Demo Calls\"}}}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M23.A09",
+          "argsJson": "{\"bookingPageId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M23.A05",
+          "M23.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 4455,
+     "ms": 4458,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "41f50ce20940",
+       "latencyMs": 4408,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11520,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 184,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s3",
+       "planHash": "e3eff62bd7ff9ffb",
+       "targetsHash": "0d4635463b32c5d8",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M23.A09",
+         "name": "Publish booking page",
+         "args": {
+          "bookingPageId": "bkp_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4458,
+    "firstReplyMs": 4455,
+    "plannerMs": 4408,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 11520,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 184,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-booking-page-publish-without-calendar",
+   "category": "failure",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Publish the Book a Demo booking page",
+     "status": "failed",
+     "reply": "Couldn't publish booking page: Link a public, active calendar before publishing.",
+     "offered": [
+      "M23.A09",
+      "M23.A10",
+      "M23.A01",
+      "M23.A05",
+      "M23.A03",
+      "M23.A04",
+      "M37.A09",
+      "M37.A01",
+      "M37.A07",
+      "M36.A07",
+      "M37.A05",
+      "M36.A09",
+      "M20.A09",
+      "M35.A09",
+      "M37.A10",
+      "M35.A10",
+      "M20.A01",
+      "M20.A03"
+     ],
+     "planned": [
+      "M23.A09"
+     ],
+     "calls": [
+      {
+       "action": "M23.A09",
+       "args": {
+        "bookingPageId": "bkp_1"
+       },
+       "error": "CONFLICT: Link a public, active calendar before publishing"
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M23.A09",
+          "argsJson": "{\"bookingPageId\":{\"$lookup\":{\"entity\":\"booking_page\",\"name\":\"Book a Demo\"}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M23.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 4266,
+     "ms": 4293,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "650ed5c0ffc0",
+       "latencyMs": 4040,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11718,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 117,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s1",
+       "planHash": "d74552e747a97f28",
+       "targetsHash": "0d4635463b32c5d8",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M23.A09",
+         "name": "Publish booking page",
+         "args": {
+          "bookingPageId": "bkp_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4293,
+    "firstReplyMs": 4266,
+    "plannerMs": 4040,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 11718,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 117,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-media-delete-in-use",
+   "category": "failure",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Delete hero.jpg",
+     "status": "failed",
+     "reply": "Couldn't delete unreferenced asset: This asset is used by 1 record. Remove it from 1 record first.",
+     "offered": [
+      "M39.A10",
+      "M07.A05",
+      "M09.A10",
+      "M16.A06",
+      "M08.A05",
+      "M05.A09",
+      "M22.A04",
+      "M05.A05",
+      "M10.A10",
+      "M07.A07",
+      "M39.A07",
+      "M39.A08",
+      "M36.A06",
+      "M43.A10",
+      "M14.A05",
+      "M37.A01",
+      "M38.A01",
+      "M07.A03"
+     ],
+     "planned": [
+      "M39.A10"
+     ],
+     "calls": [
+      {
+       "action": "M39.A10",
+       "args": {
+        "assetId": "md_1"
+       },
+       "error": "CONFLICT: This asset is used by 1 record. Remove it from 1 record first"
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "media_asset",
+          "name": "hero.jpg",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M39.A10",
+          "argsJson": "{\"assetId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M39.A10"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 3556,
+     "ms": 3558,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "873bfa7726a9",
+       "latencyMs": 3514,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11278,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 130,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "22ecdfd04d89eb88",
+       "targetsHash": "d7d008840a25267d",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M39.A10",
+         "name": "Delete unreferenced asset",
+         "args": {
+          "assetId": "md_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 3558,
+    "firstReplyMs": 3556,
+    "plannerMs": 3514,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 11278,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 130,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-website-build",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create a website called Acme Landing with two pages, Home and Pricing, and make Home the home page",
+     "status": "done",
+     "reply": "Done: Create website (Acme Landing).\nDone: Add website page (Acme Landing).\nDone: Add website page (Acme Landing).\nDone: Set website home page (Acme Landing).",
+     "offered": [
+      "M35.A05",
+      "M35.A06",
+      "M26.A03",
+      "M37.A01",
+      "M35.A01",
+      "M35.A09",
+      "M37.A08",
+      "M37.A09",
+      "M37.A02",
+      "M35.A10",
+      "M37.A03",
+      "M37.A05",
+      "M36.A07",
+      "M26.A01",
+      "M23.A01",
+      "M38.A01",
+      "M25.A03",
+      "M44.A03"
+     ],
+     "planned": [
+      "M35.A01",
+      "M35.A05",
+      "M35.A05",
+      "M35.A06"
+     ],
+     "calls": [
+      {
+       "action": "M35.A01",
+       "args": {
+        "name": "Acme Landing"
+       }
+      },
+      {
+       "action": "M35.A05",
+       "args": {
+        "websiteId": "ws_1",
+        "title": "Home"
+       }
+      },
+      {
+       "action": "M35.A05",
+       "args": {
+        "websiteId": "ws_1",
+        "title": "Pricing"
+       }
+      },
+      {
+       "action": "M35.A06",
+       "args": {
+        "websiteId": "ws_1",
+        "pageId": "pg_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M35.A01",
+          "argsJson": "{\"name\":\"Acme Landing\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M35.A05",
+          "argsJson": "{\"websiteId\":\"$s1.id\",\"title\":\"Home\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M35.A05",
+          "argsJson": "{\"websiteId\":\"$s1.id\",\"title\":\"Pricing\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M35.A06",
+          "argsJson": "{\"websiteId\":\"$s1.id\",\"pageId\":\"$s2.pages[-1].id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M35.A01",
+          "M35.A05",
+          "M35.A05",
+          "M35.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4303,
+     "ms": 4303,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "1c4e7661cb43",
+       "latencyMs": 4233,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11935,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 229,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4303,
+    "firstReplyMs": 4303,
+    "plannerMs": 4233,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 11935,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 229,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-website-publish-without-home",
+   "category": "failure",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Publish the Acme Landing website",
+     "status": "failed",
+     "reply": "Couldn't publish website: Set a home page before publishing this website.",
+     "offered": [
+      "M35.A09",
+      "M37.A09",
+      "M37.A01",
+      "M37.A02",
+      "M35.A10",
+      "M36.A07",
+      "M37.A10",
+      "M35.A01",
+      "M37.A07",
+      "M37.A04",
+      "M36.A09",
+      "M35.A05",
+      "M40.A09",
+      "M23.A09",
+      "M35.A06",
+      "M35.A02",
+      "M35.A03",
+      "M38.A09",
+      "M18.A08",
+      "M46.A09",
+      "M19.A07",
+      "M41.A09",
+      "M39.A10",
+      "M36.A01",
+      "M18.A01",
+      "M23.A01",
+      "M38.A01",
+      "M18.A03"
+     ],
+     "planned": [
+      "M35.A09"
+     ],
+     "calls": [
+      {
+       "action": "M35.A09",
+       "args": {
+        "websiteId": "ws_1"
+       },
+       "error": "CONFLICT: Set a home page before publishing this website"
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "website",
+          "name": "Acme Landing",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M35.A09",
+          "argsJson": "{\"websiteId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M35.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 4063,
+     "ms": 4065,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "2ece9c78d581",
+       "latencyMs": 3865,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 13457,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 130,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "52fc54a5c584fe11",
+       "targetsHash": "33928d23d06f9a51",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M35.A09",
+         "name": "Publish website",
+         "args": {
+          "websiteId": "ws_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4065,
+    "firstReplyMs": 4063,
+    "plannerMs": 3865,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 13457,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 130,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-website-seo-defaults",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Set the default SEO title for Acme Landing to Acme | Home of better widgets",
+     "status": "done",
+     "reply": "Done: Set site SEO defaults (Acme Landing).",
+     "offered": [
+      "M35.A08",
+      "M37.A08",
+      "M38.A07",
+      "M37.A01",
+      "M37.A02",
+      "M37.A04",
+      "M37.A03",
+      "M37.A09",
+      "M36.A07",
+      "M39.A05",
+      "M05.A07",
+      "M35.A06",
+      "M35.A02",
+      "M26.A09",
+      "M04.A05",
+      "M35.A03",
+      "M04.A02",
+      "M04.A03"
+     ],
+     "planned": [
+      "M35.A08"
+     ],
+     "calls": [
+      {
+       "action": "M35.A08",
+       "args": {
+        "websiteId": "ws_1",
+        "title": "Acme | Home of better widgets"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M35.A08",
+          "argsJson": "{\"websiteId\":{\"$lookup\":{\"entity\":\"website\",\"name\":\"Acme Landing\"}},\"title\":\"Acme | Home of better widgets\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M35.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 5102,
+     "ms": 5102,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "a53e11bc1b67",
+       "latencyMs": 4979,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11733,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 126,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 5102,
+    "firstReplyMs": 5102,
+    "plannerMs": 4979,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 11733,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 126,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-website-unpublish",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Take the Acme Landing website offline",
+     "status": "done",
+     "reply": "Done: Unpublish website (Acme Landing).",
+     "offered": [
+      "M35.A10",
+      "M37.A10",
+      "M35.A09",
+      "M23.A10",
+      "M38.A10",
+      "M37.A01",
+      "M37.A09",
+      "M37.A02",
+      "M37.A03",
+      "M36.A07",
+      "M35.A01",
+      "M37.A04",
+      "M35.A05",
+      "M35.A06",
+      "M35.A03",
+      "M35.A02",
+      "M41.A10",
+      "M36.A09",
+      "M38.A09",
+      "M18.A08",
+      "M23.A09",
+      "M46.A09"
+     ],
+     "planned": [
+      "M35.A10"
+     ],
+     "calls": [
+      {
+       "action": "M35.A10",
+       "args": {
+        "websiteId": "ws_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M35.A10",
+          "argsJson": "{\"websiteId\":{\"$lookup\":{\"entity\":\"website\",\"name\":\"Acme Landing\"}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M35.A10"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 4306,
+     "ms": 4310,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "6f26e5068163",
+       "latencyMs": 4227,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12457,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 115,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s1",
+       "planHash": "7e69938f2877cfb5",
+       "targetsHash": "4a74f08d6c4df3c3",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M35.A10",
+         "name": "Unpublish website",
+         "args": {
+          "websiteId": "ws_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4310,
+    "firstReplyMs": 4306,
+    "plannerMs": 4227,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 12457,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 115,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-booking-confirmation",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "On the Book a demo page, set the confirmation message to: Thanks! Check your inbox for the invite.",
+     "status": "done",
+     "reply": "Done: Set booking confirmation message (Book a demo).",
+     "offered": [
+      "M23.A03",
+      "M23.A07",
+      "M48.A01",
+      "M23.A10",
+      "M12.A04",
+      "M24.A10",
+      "M23.A08",
+      "M23.A06",
+      "M23.A02",
+      "M13.A02",
+      "M24.A06",
+      "M37.A08",
+      "M13.A07",
+      "M45.A02",
+      "M21.A07",
+      "M20.A03",
+      "M37.A03",
+      "M01.A01",
+      "M49.A05",
+      "M12.A07",
+      "M45.A04"
+     ],
+     "planned": [
+      "M23.A07"
+     ],
+     "calls": [
+      {
+       "action": "M23.A07",
+       "args": {
+        "bookingPageId": "bkp_1",
+        "confirmationMessage": "Thanks! Check your inbox for the invite."
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M23.A07",
+          "argsJson": "{\"bookingPageId\":{\"$lookup\":{\"entity\":\"booking_page\",\"name\":\"Book a demo\"}},\"confirmationMessage\":\"Thanks! Check your inbox for the invite.\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M23.A07"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4159,
+     "ms": 4160,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "1f90dfd84d56",
+       "latencyMs": 3972,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12634,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 130,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4160,
+    "firstReplyMs": 4159,
+    "plannerMs": 3972,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 12634,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 130,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-landing-seo",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Set the SEO title on the Webinar signup page to \"Free Growth Webinar\" and the description to \"Join us live on November 5\"",
+     "status": "done",
+     "reply": "Done: Set page SEO metadata (Webinar signup).",
+     "offered": [
+      "M37.A08",
+      "M44.A04",
+      "M35.A08",
+      "M31.A04",
+      "M38.A07",
+      "M23.A04",
+      "M37.A04",
+      "M37.A01",
+      "M35.A06",
+      "M23.A08",
+      "M23.A06",
+      "M06.A04",
+      "M40.A04",
+      "M36.A07",
+      "M37.A09",
+      "M15.A02",
+      "M15.A03",
+      "M08.A02",
+      "M30.A04"
+     ],
+     "planned": [
+      "M37.A08"
+     ],
+     "calls": [
+      {
+       "action": "M37.A08",
+       "args": {
+        "landingPageId": "lp_1",
+        "title": "Free Growth Webinar",
+        "description": "Join us live on November 5"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M37.A08",
+          "argsJson": "{\"landingPageId\":{\"$lookup\":{\"entity\":\"landing_page\",\"name\":\"Webinar signup page\"}},\"title\":\"Free Growth Webinar\",\"description\":\"Join us live on November 5\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M37.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 5097,
+     "ms": 5097,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "2292541aa6c2",
+       "latencyMs": 4962,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11810,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 135,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 5097,
+    "firstReplyMs": 5097,
+    "plannerMs": 4962,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 11810,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 135,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06"
+     ],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M15.A03",
+       "args": {
+        "query": "Fall",
+        "limit": 10
+       }
+      },
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T14:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M15.A03",
+          "argsJson": "{\"query\":\"Fall\",\"limit\":10}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after reads",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "I found the Fall Webinar Series campaign, but no blog post named “Fall product update.” Which post should I schedule?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": "identity",
+        "lookup": {
+         "entity": "blog_post",
+         "name": "Fall product update",
+         "whereJson": null
+        },
+        "missing": {
+         "action": "M38.A08",
+         "argument": "postId",
+         "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}}}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after identity check",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T09:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 15674,
+     "ms": 15674,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "b1c8b0cba374",
+       "latencyMs": 6210,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12316,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 105,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after reads",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "b3db2e1b0d75",
+       "latencyMs": 4173,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12550,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 148,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after identity check",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "61c737c9b72c",
+       "latencyMs": 5159,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 25399,
+        "cachedRead": 18432,
+        "cacheWrite": 0,
+        "output": 153,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 15674,
+    "firstReplyMs": 15674,
+    "plannerMs": 15542,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 50265,
+     "cachedRead": 30464,
+     "cacheWrite": 0,
+     "output": 406,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "w1-landing-page-publish",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Publish the Webinar signup landing page",
+     "status": "done",
+     "reply": "Done: Publish landing page (Webinar signup).",
+     "offered": [
+      "M37.A09",
+      "M37.A01",
+      "M36.A07",
+      "M37.A07",
+      "M37.A10",
+      "M37.A05",
+      "M37.A02",
+      "M36.A09",
+      "M35.A09",
+      "M23.A09",
+      "M40.A09",
+      "M36.A01",
+      "M36.A04",
+      "M42.A01",
+      "M35.A06",
+      "M15.A02",
+      "M15.A03",
+      "M08.A02",
+      "M18.A08",
+      "M38.A09",
+      "M19.A07",
+      "M41.A09",
+      "M46.A09",
+      "M39.A10",
+      "M35.A05",
+      "M18.A01",
+      "M23.A01",
+      "M35.A01",
+      "M38.A01",
+      "M23.A05",
+      "M18.A03",
+      "M37.A03"
+     ],
+     "planned": [
+      "M37.A09"
+     ],
+     "calls": [
+      {
+       "action": "M37.A09",
+       "args": {
+        "landingPageId": "lp_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "landing_page",
+          "name": "Webinar signup landing page",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M37.A09",
+          "argsJson": "{\"landingPageId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M37.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 4585,
+     "ms": 4610,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "7d0e8b09bebf",
+       "promptHash": "09771237df6c",
+       "latencyMs": 4464,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14130,
+        "cachedRead": 6016,
+        "cacheWrite": 0,
+        "output": 134,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "a0c6aaef24d91c99",
+       "targetsHash": "0a0a5a6b434ea447",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M37.A09",
+         "name": "Publish landing page",
+         "args": {
+          "landingPageId": "lp_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4610,
+    "firstReplyMs": 4585,
+    "plannerMs": 4464,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 14130,
+     "cachedRead": 6016,
+     "cacheWrite": 0,
+     "output": 134,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  }
+ ]
+}

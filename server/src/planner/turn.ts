@@ -13,7 +13,7 @@ import { repairBlock, SYSTEM, userBlock } from "./prompt.js";
 import { SUBMIT_PLAN_SCHEMA, SubmitPlan } from "./submit-plan.js";
 import { type PlanResult, type Planner, PlannerError, type Tier } from "./types.js";
 import { emptyTargets, outcomeErrors, type Outcome, selectionReadback } from "./contracts.js";
-import { assessClarification, namesField } from "./clarification.js";
+import { assessClarification, namesField, SAYS_WHEN } from "./clarification.js";
 
 // The planning half of a turn, shared by the dev server and the CLI:
 //   retrieve a shortlist → prompt → plan, with at most two search_tools rounds (a second retrieval for what the
@@ -286,6 +286,7 @@ async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: Tur
   let lookPlan: CompiledPlan | undefined;
   let looks = 0;
   let lookClosed = false;
+  let verdictAsked = false;
   const runLook = async (plan: CompiledPlan, steps: Step[]) => {
     looks++;
     lookPlan = plan;
@@ -415,8 +416,15 @@ async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: Tur
     if (d.type === "look") {
       // Reads only, run now; a write waits for the real plan (and its approval). A bad look is repaired like a plan.
       // Asked for a verdict, a model may want to look again: the reads it has are the answer, so they run as the plan.
+      // A yes/no question is first asked once for its Yes or No, which the reads can't say on their own.
       // Not for a message that also tells: a second look's own read outcome describes that look, not the request.
-      if (looked !== undefined && lookPlan && outcome?.effect === "read" && !readOnlyIntentError(input.message, lookPlan, offered, registry).length) return { kind: "plan", plan: lookPlan, carry: carryOf(lookPlan, registry) };
+      if (looked !== undefined && lookPlan && outcome?.effect === "read" && !readOnlyIntentError(input.message, lookPlan, offered, registry).length) {
+        if (verdictAsked || !isYesNo(input.message)) return { kind: "plan", plan: lookPlan, carry: carryOf(lookPlan, registry) };
+        verdictAsked = true;
+        user = `${prompt()}\n${ANSWER_FROM_LOOKED}`;
+        reply = await call(user, "answer after second look");
+        continue;
+      }
       if (deps.look && looks >= LOOKS_MAX && !lookClosed) {
         // One plain nudge, so asking for a third look doesn't spend the one repair.
         lookClosed = true;
@@ -512,6 +520,7 @@ async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: Tur
               ...duplicateCreates(compiled.plan, named, input.message, (entity, name) => !!store && (registry.resolver(entity)?.(store, name) ?? []).some((c) => !c.inactive && squash(c.name) === name)),
               ...staffInQuery(compiled.plan, named),
               ...unfilledNamedFields(compiled.plan, input.message),
+              ...inventedTimes(compiled.plan, [input.message, input.answering, input.context].filter(Boolean).join("\n")),
               // Asked once, a remake stands, unless the reply since said it would change those records instead.
               ...remakes(compiled.plan, input, remadeChecked ? remakeAnswer ?? null : undefined),
               ...repeatsEmpty(compiled.plan, input.failed, registry),
@@ -548,6 +557,15 @@ async function planTurnUnguarded(input: TurnInput, deps: TurnDeps, emit: (e: Tur
       emit({ type: "compile.errors", data: { errors } });
       user = prompt();
       reply = await call(repairBlock(user, reply.json, errors), "repair empty target");
+      continue;
+    }
+    // A change planned as only the reads it needs first is the look those errors ask for: run it, then plan again with
+    // what it found, rather than spend the repair on a reply labelled plan instead of look. Once looked, it is repaired.
+    if (compiled.ok && outcome?.effect === "change" && outcome.actions.length && readsOnly(compiled.plan) && deps.look && looked === undefined && errors.every((e) => PREREQUISITES_ONLY.test(e))) {
+      await runLook(compiled.plan, withLookSteps(d, lookSteps).steps ?? []);
+      restate = true;
+      user = prompt();
+      reply = await call(user, "plan after reads");
       continue;
     }
     emit({ type: "compile.errors", data: { errors } });
@@ -748,6 +766,12 @@ export const isQuestion = (message: string) => {
   return /^(is|isn't|are|aren't|was|wasn't|were|does|doesn't|do|don't|did|didn't|has|hasn't|have|haven't|had|can|could|will|would|should|how many|how much|which|who|whose|any)\b/i.test(m);
 };
 
+/** "Is that the only one?", "has Ana got any tasks?": answered Yes or No, which a list of records doesn't say. */
+const isYesNo = (message: string) => isQuestion(message) && /^(is|isn't|are|aren't|was|wasn't|were|does|doesn't|do|don't|did|didn't|has|hasn't|have|haven't|had)\b/i.test(message.trim());
+
+/** The outcome errors a plan of prerequisite reads gets, and no others. */
+const PREREQUISITES_ONLY = /^(requested operation \S+ is missing; prerequisite reads|the requested outcome changes records, but this plan only reads)/;
+
 const readsOnly = (plan: CompiledPlan) => plan.steps.every((s) => callsOf(s).every((a) => a.risk === "read"));
 
 const ANSWER_FROM_LOOKED = "The reads in <looked> ran. Reply type answer to the question in <message>: start with the verdict (Yes, No, or the number), one or two sentences, records by name, never ids. Keep outcome.";
@@ -793,6 +817,23 @@ export function unfilledNamedFields(plan: CompiledPlan, message: string): string
     for (const [key, schema] of Object.entries(properties)) {
       if (required.has(key) || args[key] !== undefined && args[key] !== "" || !["string", "number", "integer"].includes(schema.type as string)) continue;
       if (namesField(message, key)) errors.push(`${s.id}: ${action.id} leaves out ${key}, which the message says comes with it; set it from the message, or if the message doesn't give it, reply clarify asking for ${key}; never invent it`);
+    }
+  }
+  return errors;
+}
+
+/**
+ * "Schedule the post for November 2" gives a day, not an hour: a publish or send time the conversation doesn't name is
+ * asked for, not picked. A time taken from an earlier step's result is the record's own, so only typed values count.
+ */
+export function inventedTimes(plan: CompiledPlan, said: string): string[] {
+  if (SAYS_WHEN.test(said)) return [];
+  const errors: string[] = [];
+  for (const s of plan.steps) {
+    const calls = s.kind === "action" ? [s.call] : s.kind === "forEach" ? s.calls : [];
+    for (const { action, args } of calls) for (const key of action.timeOfDay ?? []) {
+      const v = args[key];
+      if (typeof v === "string" && !v.startsWith("$") && !v.includes("{{$")) errors.push(`${s.id}: ${action.id} sets ${key} to ${v}, but the user gave no time of day; reply clarify asking what time (missing ${action.id} ${key}), never pick one`);
     }
   }
   return errors;
