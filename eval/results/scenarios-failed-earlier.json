@@ -1,0 +1,5345 @@
+{
+ "summary": {
+  "label": "failed-earlier",
+  "planner": "qwen",
+  "model": "deepseek-v4.1-flash-1017",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "7cf6f95167dc",
+  "tier": "strong",
+  "scenarios": 13,
+  "repeat": 1,
+  "runs": 13,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 76.9,
+  "allPass": 10,
+  "measured": 13,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 3295,
+   "p95": 9172
+  },
+  "firstReplyMs": {
+   "p50": 2542,
+   "p95": 5774
+  },
+  "plannerRoundsPerRun": 2.54,
+  "callsPerRun": 12.2,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 13559
+ },
+ "runs": [
+  {
+   "id": "brief-complex-then-facebook-only",
+   "category": "followup",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Find leads created last week who have not replied, exclude anyone with a booked appointment, assign the remaining leads to available sales reps, and create follow-up tasks.",
+     "status": "done",
+     "reply": "Assign lead owner + Create task for 5 of 5: Ben Nguyen, Victor Larsen, Marco Brown, Femi Silva, Dev Kim.",
+     "offered": [
+      "M03.A03",
+      "M23.A01",
+      "M03.A05",
+      "M06.A01",
+      "M03.A09",
+      "M21.A05",
+      "M04.A06",
+      "M11.A10",
+      "M03.A01",
+      "M21.A01",
+      "M21.A03",
+      "M22.A09",
+      "M21.A09",
+      "M21.A06",
+      "M21.A07",
+      "M01.A03",
+      "M02.A03",
+      "M04.A03",
+      "M24.A03",
+      "M47.A03",
+      "M37.A01",
+      "M20.A01",
+      "M01.A07",
+      "M02.A08",
+      "M06.A05",
+      "M11.A03",
+      "M47.A04",
+      "M48.A03",
+      "M11.A02"
+     ],
+     "planned": [
+      "M03.A03",
+      "M11.A10",
+      "M21.A03",
+      "M48.A03",
+      "M03.A05",
+      "M06.A01"
+     ],
+     "calls": [
+      {
+       "action": "M03.A03",
+       "args": {
+        "createdFrom": "2026-10-12",
+        "createdTo": "2026-10-18",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M11.A10",
+       "args": {
+        "waitingOn": "contact",
+        "personType": "lead",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "status": "booked",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "role": "sales",
+        "status": "active",
+        "available": true
+       }
+      },
+      {
+       "action": "M03.A03",
+       "args": {
+        "createdFrom": "2026-10-12",
+        "createdTo": "2026-10-18",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M11.A10",
+       "args": {
+        "waitingOn": "contact",
+        "personType": "lead",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "status": "booked",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "role": "sales",
+        "status": "active",
+        "available": true
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_3",
+        "ownerId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Ben Nguyen",
+        "assigneeId": "us_2",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_3"
+        }
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_41",
+        "ownerId": "us_4"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Victor Larsen",
+        "assigneeId": "us_4",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_41"
+        }
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_42",
+        "ownerId": "us_5"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Marco Brown",
+        "assigneeId": "us_5",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_42"
+        }
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_43",
+        "ownerId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Femi Silva",
+        "assigneeId": "us_2",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_43"
+        }
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_44",
+        "ownerId": "us_4"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Dev Kim",
+        "assigneeId": "us_4",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_44"
+        }
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M03.A03",
+          "argsJson": "{\"createdFrom\":\"2026-10-12\",\"createdTo\":\"2026-10-18\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M11.A10",
+          "argsJson": "{\"waitingOn\":\"contact\",\"personType\":\"lead\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s1.items",
+          "whereJson": "{\"id\":{\"in\":\"$s2.items[*].leadId\"}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M21.A03",
+          "argsJson": "{\"status\":\"booked\"}"
+         },
+         {
+          "id": "s5",
+          "kind": "op",
+          "op": "exclude",
+          "in": "$s3",
+          "whereJson": null,
+          "by": "id",
+          "set": "$s4.items[*].leadId",
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s6",
+          "kind": "action",
+          "action": "M48.A03",
+          "argsJson": "{\"role\":\"sales\",\"status\":\"active\",\"available\":true}"
+         },
+         {
+          "id": "s7",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s5",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": "$s6.items",
+          "do": [
+           {
+            "action": "M03.A05",
+            "argsJson": "{\"leadId\":\"$item.id\",\"ownerId\":\"$rr.id\"}"
+           },
+           {
+            "action": "M06.A01",
+            "argsJson": "{\"title\":\"Follow up with {{$item.name}}\",\"assigneeId\":\"$rr.id\",\"relatedTo\":{\"type\":\"lead\",\"id\":\"$item.id\"}}"
+           }
+          ]
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M03.A05",
+          "M06.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 3106,
+     "ms": 3112,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "e809b0703e60",
+       "latencyMs": 2966,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11777,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 464,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s7",
+       "planHash": "a5e0fd61df20dd57",
+       "targetsHash": "1dbe0bbd77a3bb63",
+       "reason": "changes 5 records at once",
+       "count": 5,
+       "preview": [
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_3",
+          "ownerId": "us_2"
+         },
+         "label": "Ben Nguyen"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Ben Nguyen",
+          "assigneeId": "us_2",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_3"
+          }
+         },
+         "label": "Ben Nguyen"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_41",
+          "ownerId": "us_4"
+         },
+         "label": "Victor Larsen"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Victor Larsen",
+          "assigneeId": "us_4",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_41"
+          }
+         },
+         "label": "Victor Larsen"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_42",
+          "ownerId": "us_5"
+         },
+         "label": "Marco Brown"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Marco Brown",
+          "assigneeId": "us_5",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_42"
+          }
+         },
+         "label": "Marco Brown"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_43",
+          "ownerId": "us_2"
+         },
+         "label": "Femi Silva"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Femi Silva",
+          "assigneeId": "us_2",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_43"
+          }
+         },
+         "label": "Femi Silva"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_44",
+          "ownerId": "us_4"
+         },
+         "label": "Dev Kim"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Dev Kim",
+          "assigneeId": "us_4",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_44"
+          }
+         },
+         "label": "Dev Kim"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "user": "Only include leads from the Facebook campaign, and make those tasks due tomorrow.",
+     "status": "done",
+     "reply": "Victor Larsen: total 0.\nMarco Brown: total 0.\nFemi Silva: total 0.\nDev Kim: total 0.\nAssign lead owner + Create task for 4 of 4: Victor Larsen, Marco Brown, Femi Silva, Dev Kim.\nCancel task for 1 of 1: tk_20.",
+     "offered": [
+      "M03.A06",
+      "M06.A06",
+      "M15.A02",
+      "M06.A03",
+      "M06.A01",
+      "M01.A10",
+      "M03.A03",
+      "M07.A01",
+      "M15.A04",
+      "M15.A07",
+      "M15.A05",
+      "M03.A01",
+      "M06.A02",
+      "M06.A09",
+      "M21.A07",
+      "M11.A10",
+      "M21.A03",
+      "M48.A03",
+      "M03.A05",
+      "M06.A07",
+      "M06.A04",
+      "M06.A08",
+      "M06.A10",
+      "M28.A06",
+      "M04.A07",
+      "M16.A02"
+     ],
+     "planned": [
+      "M03.A03",
+      "M11.A10",
+      "M21.A03",
+      "M48.A03",
+      "M03.A05",
+      "M06.A01",
+      "M06.A10"
+     ],
+     "calls": [
+      {
+       "action": "M03.A03",
+       "args": {
+        "createdFrom": "2026-10-12",
+        "createdTo": "2026-10-18",
+        "source": "facebook_ads",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M11.A10",
+       "args": {
+        "waitingOn": "contact",
+        "personType": "lead",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_41",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_42",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_43",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_44",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "role": "sales",
+        "status": "active",
+        "available": true
+       }
+      },
+      {
+       "action": "M03.A03",
+       "args": {
+        "createdFrom": "2026-10-12",
+        "createdTo": "2026-10-18",
+        "source": "facebook_ads",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M11.A10",
+       "args": {
+        "waitingOn": "contact",
+        "personType": "lead",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_41",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_42",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_43",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_44",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "role": "sales",
+        "status": "active",
+        "available": true
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_41",
+        "ownerId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A06",
+       "args": {
+        "taskId": "tk_21",
+        "dueDate": "2026-10-22"
+       }
+      },
+      {
+       "action": "M06.A05",
+       "args": {
+        "taskId": "tk_21",
+        "assigneeId": "us_2"
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_42",
+        "ownerId": "us_4"
+       }
+      },
+      {
+       "action": "M06.A06",
+       "args": {
+        "taskId": "tk_22",
+        "dueDate": "2026-10-22"
+       }
+      },
+      {
+       "action": "M06.A05",
+       "args": {
+        "taskId": "tk_22",
+        "assigneeId": "us_4"
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_43",
+        "ownerId": "us_5"
+       }
+      },
+      {
+       "action": "M06.A06",
+       "args": {
+        "taskId": "tk_23",
+        "dueDate": "2026-10-22"
+       }
+      },
+      {
+       "action": "M06.A05",
+       "args": {
+        "taskId": "tk_23",
+        "assigneeId": "us_5"
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_44",
+        "ownerId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A06",
+       "args": {
+        "taskId": "tk_24",
+        "dueDate": "2026-10-22"
+       }
+      },
+      {
+       "action": "M06.A05",
+       "args": {
+        "taskId": "tk_24",
+        "assigneeId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A10",
+       "args": {
+        "taskId": "tk_20",
+        "reason": "No longer part of the request"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M03.A03",
+          "argsJson": "{\"createdFrom\":\"2026-10-12\",\"createdTo\":\"2026-10-18\",\"source\":\"facebook_ads\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M11.A10",
+          "argsJson": "{\"waitingOn\":\"contact\",\"personType\":\"lead\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s1.items",
+          "whereJson": "{\"id\":{\"in\":\"$s2.items[*].leadId\"}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s4",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s3",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": [
+           {
+            "action": "M21.A03",
+            "argsJson": "{\"leadId\":\"$item.id\",\"status\":\"any\"}"
+           }
+          ]
+         },
+         {
+          "id": "s5",
+          "kind": "action",
+          "action": "M48.A03",
+          "argsJson": "{\"role\":\"sales\",\"status\":\"active\",\"available\":true}"
+         },
+         {
+          "id": "s6",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s3",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": "$s5.items",
+          "do": [
+           {
+            "action": "M03.A05",
+            "argsJson": "{\"leadId\":\"$item.id\",\"ownerId\":\"$rr.id\"}"
+           },
+           {
+            "action": "M06.A01",
+            "argsJson": "{\"title\":\"Follow up with {{$item.name}}\",\"assigneeId\":\"$rr.id\",\"dueDate\":\"2026-10-22\",\"relatedTo\":{\"type\":\"lead\",\"id\":\"$item.id\"}}"
+           }
+          ]
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M03.A05",
+          "M06.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 2,
+     "firstReplyMs": 2804,
+     "ms": 2813,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "9282695f09d0",
+       "latencyMs": 2760,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10699,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 475,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s6",
+       "planHash": "d1c82a1d631ac08f",
+       "targetsHash": "d40349af21f05445",
+       "reason": "changes 4 records at once",
+       "count": 4,
+       "preview": [
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_41",
+          "ownerId": "us_2"
+         },
+         "label": "Victor Larsen"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Victor Larsen",
+          "assigneeId": "us_2",
+          "dueDate": "2026-10-22",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_41"
+          }
+         },
+         "label": "Victor Larsen"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_42",
+          "ownerId": "us_4"
+         },
+         "label": "Marco Brown"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Marco Brown",
+          "assigneeId": "us_4",
+          "dueDate": "2026-10-22",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_42"
+          }
+         },
+         "label": "Marco Brown"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_43",
+          "ownerId": "us_5"
+         },
+         "label": "Femi Silva"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Femi Silva",
+          "assigneeId": "us_5",
+          "dueDate": "2026-10-22",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_43"
+          }
+         },
+         "label": "Femi Silva"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_44",
+          "ownerId": "us_2"
+         },
+         "label": "Dev Kim"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Dev Kim",
+          "assigneeId": "us_2",
+          "dueDate": "2026-10-22",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_44"
+          }
+         },
+         "label": "Dev Kim"
+        }
+       ]
+      },
+      {
+       "stepId": "undo1",
+       "planHash": "b151a95900fb92c6",
+       "targetsHash": "ba88f6936837abc4",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M06.A10",
+         "name": "Cancel task",
+         "args": {
+          "taskId": "tk_20",
+          "reason": "No longer part of the request"
+         },
+         "label": "tk_20"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 5925,
+    "firstReplyMs": 3106,
+    "plannerMs": 5726,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 45,
+    "clarifications": 0,
+    "usage": {
+     "input": 22476,
+     "cachedRead": 4096,
+     "cacheWrite": 0,
+     "output": 939,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "brief-heldout-new-leads",
+   "category": "indirect",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "New leads keep slipping through the cracks on my end. Can you help me stay on them?",
+     "status": "done",
+     "reply": "Create task for 24 of 24: Ben Haddad, Victor Ito, Wen Okafor, Grace Nguyen, Ben Reyes and 19 more.",
+     "offered": [
+      "M03.A03",
+      "M10.A05",
+      "M03.A01",
+      "M10.A04",
+      "M04.A01",
+      "M06.A01",
+      "M03.A09",
+      "M03.A04",
+      "M03.A10",
+      "M03.A08",
+      "M01.A01",
+      "M05.A06",
+      "M04.A05",
+      "M30.A06",
+      "M36.A07",
+      "M01.A03",
+      "M02.A03",
+      "M04.A03",
+      "M24.A03",
+      "M47.A03",
+      "M02.A01",
+      "M47.A01"
+     ],
+     "planned": [
+      "M03.A03",
+      "M06.A01"
+     ],
+     "calls": [
+      {
+       "action": "M03.A03",
+       "args": {
+        "status": "new",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M03.A03",
+       "args": {
+        "status": "new",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Ben Haddad",
+        "description": "New lead from referral — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_2"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Victor Ito",
+        "description": "New lead from referral — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_4"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Wen Okafor",
+        "description": "New lead from google_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_6"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Grace Nguyen",
+        "description": "New lead from event — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_9"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Ben Reyes",
+        "description": "New lead from referral — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_10"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Grace Haddad",
+        "description": "New lead from google_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_13"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Ben Larsen",
+        "description": "New lead from website — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_14"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Sam Larsen",
+        "description": "New lead from facebook_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_16"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Femi Ito",
+        "description": "New lead from referral — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_21"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Victor Patel",
+        "description": "New lead from event — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_22"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Uma Kim",
+        "description": "New lead from referral — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_24"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Nina Ito",
+        "description": "New lead from facebook_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_25"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Nina Ruiz",
+        "description": "New lead from event — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_26"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Omar Nguyen",
+        "description": "New lead from event — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_28"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Wen Novak",
+        "description": "New lead from website — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_33"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Kofi Nguyen",
+        "description": "New lead from facebook_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_34"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Isla Kim",
+        "description": "New lead from facebook_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_36"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Jo Nguyen",
+        "description": "New lead from event — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_38"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Yusuf Kim",
+        "description": "New lead from google_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_40"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Victor Larsen",
+        "description": "New lead from facebook_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_41"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Marco Brown",
+        "description": "New lead from facebook_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_42"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Femi Silva",
+        "description": "New lead from facebook_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_43"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Dev Kim",
+        "description": "New lead from facebook_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_44"
+        }
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with new lead Jo Reyes",
+        "description": "New lead from facebook_ads — reach out before it goes stale.",
+        "priority": "high",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_45"
+        }
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M03.A03",
+          "argsJson": "{\"status\":\"new\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s1.items",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": [
+           {
+            "action": "M06.A01",
+            "argsJson": "{\"title\":\"Follow up with new lead {{$item.name}}\",\"description\":\"New lead from {{$item.source}} — reach out before it goes stale.\",\"priority\":\"high\",\"relatedTo\":{\"type\":\"lead\",\"id\":\"$item.id\"}}"
+           }
+          ]
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M06.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 1521,
+     "ms": 1533,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "9e96e95f714a",
+       "latencyMs": 1453,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10562,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 214,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s2",
+       "planHash": "f1e3af0e6f6d1048",
+       "targetsHash": "97b9b86b3238ee0c",
+       "reason": "changes 24 records at once",
+       "count": 24,
+       "preview": [
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Ben Haddad",
+          "description": "New lead from referral — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_2"
+          }
+         },
+         "label": "Ben Haddad"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Victor Ito",
+          "description": "New lead from referral — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_4"
+          }
+         },
+         "label": "Victor Ito"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Wen Okafor",
+          "description": "New lead from google_ads — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_6"
+          }
+         },
+         "label": "Wen Okafor"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Grace Nguyen",
+          "description": "New lead from event — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_9"
+          }
+         },
+         "label": "Grace Nguyen"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Ben Reyes",
+          "description": "New lead from referral — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_10"
+          }
+         },
+         "label": "Ben Reyes"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Grace Haddad",
+          "description": "New lead from google_ads — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_13"
+          }
+         },
+         "label": "Grace Haddad"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Ben Larsen",
+          "description": "New lead from website — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_14"
+          }
+         },
+         "label": "Ben Larsen"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Sam Larsen",
+          "description": "New lead from facebook_ads — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_16"
+          }
+         },
+         "label": "Sam Larsen"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Femi Ito",
+          "description": "New lead from referral — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_21"
+          }
+         },
+         "label": "Femi Ito"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with new lead Victor Patel",
+          "description": "New lead from event — reach out before it goes stale.",
+          "priority": "high",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_22"
+          }
+         },
+         "label": "Victor Patel"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1533,
+    "firstReplyMs": 1521,
+    "plannerMs": 1453,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 26,
+    "clarifications": 0,
+    "usage": {
+     "input": 10562,
+     "cachedRead": 4864,
+     "cacheWrite": 0,
+     "output": 214,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "brief-heldout-then-facebook",
+   "category": "followup",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Which leads that came in last week never got back to us? Leave out anyone who already has an appointment booked, split the rest between the sales reps who are available, and give each of them a follow-up task.",
+     "status": "done",
+     "reply": "Assign lead owner + Create task for 6 of 6: #0, #1, #2, #3, #4 and 1 more.",
+     "offered": [
+      "M03.A06",
+      "M23.A01",
+      "M03.A05",
+      "M06.A01",
+      "M03.A03",
+      "M21.A05",
+      "M04.A06",
+      "M06.A05",
+      "M21.A03",
+      "M21.A07",
+      "M21.A09",
+      "M21.A01",
+      "M21.A04",
+      "M11.A10",
+      "M24.A09",
+      "M37.A01",
+      "M20.A01",
+      "M01.A07",
+      "M02.A08",
+      "M11.A03",
+      "M47.A04",
+      "M48.A03",
+      "M04.A03",
+      "M06.A03",
+      "M01.A03",
+      "M24.A03",
+      "M11.A02"
+     ],
+     "planned": [
+      "M03.A03",
+      "M11.A10",
+      "M48.A03",
+      "M21.A03",
+      "M03.A05",
+      "M06.A01"
+     ],
+     "calls": [
+      {
+       "action": "M03.A03",
+       "args": {
+        "createdFrom": "2026-10-12",
+        "createdTo": "2026-10-18"
+       }
+      },
+      {
+       "action": "M11.A10",
+       "args": {
+        "waitingOn": "contact",
+        "personType": "lead"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "role": "sales",
+        "available": true
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_1",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_3",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_41",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_42",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_43",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_44",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M03.A03",
+       "args": {
+        "createdFrom": "2026-10-12",
+        "createdTo": "2026-10-18"
+       }
+      },
+      {
+       "action": "M11.A10",
+       "args": {
+        "waitingOn": "contact",
+        "personType": "lead"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "role": "sales",
+        "available": true
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_1",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_3",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_41",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_42",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_43",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_44",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M03.A03",
+       "args": {
+        "createdFrom": "2026-10-12",
+        "createdTo": "2026-10-18"
+       }
+      },
+      {
+       "action": "M11.A10",
+       "args": {
+        "waitingOn": "contact",
+        "personType": "lead"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "role": "sales",
+        "available": true
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_1",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_3",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_41",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_42",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_43",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_44",
+        "status": "booked"
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_1",
+        "ownerId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Hiro Reyes (Hooli)",
+        "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+        "assigneeId": "us_2",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_1"
+        }
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_3",
+        "ownerId": "us_4"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Ben Nguyen (Acme)",
+        "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+        "assigneeId": "us_4",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_3"
+        }
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_41",
+        "ownerId": "us_5"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Victor Larsen (Initech)",
+        "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+        "assigneeId": "us_5",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_41"
+        }
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_42",
+        "ownerId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Marco Brown (Stark)",
+        "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+        "assigneeId": "us_2",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_42"
+        }
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_43",
+        "ownerId": "us_4"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Femi Silva (Acme)",
+        "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+        "assigneeId": "us_4",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_43"
+        }
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_44",
+        "ownerId": "us_5"
+       }
+      },
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Follow up with Dev Kim (Wonka)",
+        "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+        "assigneeId": "us_5",
+        "relatedTo": {
+         "type": "lead",
+         "id": "ld_44"
+        }
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M03.A03",
+          "argsJson": "{\"createdFrom\":\"2026-10-12\",\"createdTo\":\"2026-10-18\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M11.A10",
+          "argsJson": "{\"waitingOn\":\"contact\",\"personType\":\"lead\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M48.A03",
+          "argsJson": "{\"role\":\"sales\",\"available\":true}"
+         },
+         {
+          "id": "s4",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s1.items",
+          "whereJson": "{\"id\":{\"in\":\"$s2.items[*].leadId\"}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s5",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s4",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": [
+           {
+            "action": "M21.A03",
+            "argsJson": "{\"leadId\":\"$item.id\",\"status\":\"booked\"}"
+           }
+          ]
+         },
+         {
+          "id": "s6",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s4",
+          "whereJson": "{\"id\":{\"nin\":\"$s5.results[*].items[*].leadId\"}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M03.A05",
+          "M06.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s7",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s3.items",
+          "roundRobin": "$s5",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "do": [
+           {
+            "action": "M03.A05",
+            "argsJson": "{\"leadId\":\"$item.id\",\"ownerId\":\"$rr.id\"}"
+           },
+           {
+            "action": "M06.A01",
+            "argsJson": "{\"title\":\"Follow up with {{$item.name}} ({{$item.company}})\",\"description\":\"Lead came in last week and never replied to our outreach. Reach out and follow up.\",\"assigneeId\":\"$rr.id\",\"relatedTo\":{\"type\":\"lead\",\"id\":\"$item.id\"}}"
+           }
+          ]
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M03.A05",
+          "M06.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s7",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s5",
+          "roundRobin": "$s3.items",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "do": [
+           {
+            "action": "M03.A05",
+            "argsJson": "{\"leadId\":\"$item.item.id\",\"ownerId\":\"$rr.id\"}"
+           },
+           {
+            "action": "M06.A01",
+            "argsJson": "{\"title\":\"Follow up with {{$item.item.name}} ({{$item.item.company}})\",\"description\":\"Lead came in last week and never replied to our outreach. Reach out and follow up.\",\"assigneeId\":\"$rr.id\",\"relatedTo\":{\"type\":\"lead\",\"id\":\"$item.item.id\"}}"
+           }
+          ]
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M03.A05",
+          "M06.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s7 do[0]: M03.A05 arg leadId takes a lead id, but $item.id is a user id. Use the id of a lead record, from a step that finds or creates one.",
+      "step s7 do[0]: M03.A05 arg ownerId needs a single value, but $rr.id is a list",
+      "step s7 do[1]: $item has no field \"company\"; fields: id, firstName, lastName, name, email, phone, title, roles, status, available, createdAt, deactivatedAt",
+      "step s7 do[1]: M06.A01 arg assigneeId needs a single value, but $rr.id is a list",
+      "step s7 do[1]: M06.A01 arg relatedTo.id takes a lead id, but $item.id is a user id. Use the id of a lead record, from a step that finds or creates one."
+     ],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 5774,
+     "ms": 5780,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "9af3e10c82ec",
+       "latencyMs": 2351,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11081,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 383,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "f8be79450f99",
+       "latencyMs": 1598,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 16527,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 235,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "54d71109d9a1",
+       "latencyMs": 1634,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 16979,
+        "cachedRead": 16384,
+        "cacheWrite": 0,
+        "output": 239,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s7",
+       "planHash": "6ce8822d918f65fc",
+       "targetsHash": "a1d38aa801f20a6b",
+       "reason": "changes 6 records at once",
+       "count": 6,
+       "preview": [
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_1",
+          "ownerId": "us_2"
+         }
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Hiro Reyes (Hooli)",
+          "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+          "assigneeId": "us_2",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_1"
+          }
+         }
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_3",
+          "ownerId": "us_4"
+         }
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Ben Nguyen (Acme)",
+          "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+          "assigneeId": "us_4",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_3"
+          }
+         }
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_41",
+          "ownerId": "us_5"
+         }
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Victor Larsen (Initech)",
+          "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+          "assigneeId": "us_5",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_41"
+          }
+         }
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_42",
+          "ownerId": "us_2"
+         }
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Marco Brown (Stark)",
+          "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+          "assigneeId": "us_2",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_42"
+          }
+         }
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_43",
+          "ownerId": "us_4"
+         }
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Femi Silva (Acme)",
+          "description": "Lead came in last week and never replied to our outreach. Reach out and follow up.",
+          "assigneeId": "us_4",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_43"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "user": "Actually, just the ones that came from Facebook ads, and have their tasks due tomorrow.",
+     "status": "done",
+     "reply": "Assign lead owner + Create task for 4 of 4: Victor Larsen, Marco Brown, Femi Silva, Dev Kim.\nCancel task for 2 of 2: tk_20, tk_21.",
+     "offered": [
+      "M03.A06",
+      "M06.A06",
+      "M49.A07",
+      "M06.A03",
+      "M06.A01",
+      "M01.A10",
+      "M06.A02",
+      "M06.A09",
+      "M07.A01",
+      "M28.A07",
+      "M06.A05",
+      "M21.A03",
+      "M49.A09",
+      "M28.A06",
+      "M03.A03",
+      "M11.A10",
+      "M48.A03",
+      "M03.A05",
+      "M06.A07",
+      "M06.A10",
+      "M06.A04",
+      "M06.A08",
+      "M04.A07",
+      "M02.A08",
+      "M48.A05"
+     ],
+     "planned": [
+      "M03.A03",
+      "M21.A03",
+      "M48.A03",
+      "M03.A05",
+      "M06.A01",
+      "M06.A10"
+     ],
+     "calls": [
+      {
+       "action": "M03.A03",
+       "args": {
+        "createdFrom": "2026-10-12",
+        "createdTo": "2026-10-18",
+        "source": "facebook_ads",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_41",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_42",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_43",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_44",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "role": "sales",
+        "status": "active",
+        "available": true
+       }
+      },
+      {
+       "action": "M03.A03",
+       "args": {
+        "createdFrom": "2026-10-12",
+        "createdTo": "2026-10-18",
+        "source": "facebook_ads",
+        "limit": 500
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_41",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_42",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_43",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "leadId": "ld_44",
+        "status": "any"
+       }
+      },
+      {
+       "action": "M48.A03",
+       "args": {
+        "role": "sales",
+        "status": "active",
+        "available": true
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_41",
+        "ownerId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A06",
+       "args": {
+        "taskId": "tk_22",
+        "dueDate": "2026-10-22"
+       }
+      },
+      {
+       "action": "M06.A05",
+       "args": {
+        "taskId": "tk_22",
+        "assigneeId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A04",
+       "args": {
+        "taskId": "tk_22",
+        "title": "Follow up with Victor Larsen"
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_42",
+        "ownerId": "us_4"
+       }
+      },
+      {
+       "action": "M06.A06",
+       "args": {
+        "taskId": "tk_23",
+        "dueDate": "2026-10-22"
+       }
+      },
+      {
+       "action": "M06.A05",
+       "args": {
+        "taskId": "tk_23",
+        "assigneeId": "us_4"
+       }
+      },
+      {
+       "action": "M06.A04",
+       "args": {
+        "taskId": "tk_23",
+        "title": "Follow up with Marco Brown"
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_43",
+        "ownerId": "us_5"
+       }
+      },
+      {
+       "action": "M06.A06",
+       "args": {
+        "taskId": "tk_24",
+        "dueDate": "2026-10-22"
+       }
+      },
+      {
+       "action": "M06.A05",
+       "args": {
+        "taskId": "tk_24",
+        "assigneeId": "us_5"
+       }
+      },
+      {
+       "action": "M06.A04",
+       "args": {
+        "taskId": "tk_24",
+        "title": "Follow up with Femi Silva"
+       }
+      },
+      {
+       "action": "M03.A05",
+       "args": {
+        "leadId": "ld_44",
+        "ownerId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A06",
+       "args": {
+        "taskId": "tk_25",
+        "dueDate": "2026-10-22"
+       }
+      },
+      {
+       "action": "M06.A05",
+       "args": {
+        "taskId": "tk_25",
+        "assigneeId": "us_2"
+       }
+      },
+      {
+       "action": "M06.A04",
+       "args": {
+        "taskId": "tk_25",
+        "title": "Follow up with Dev Kim"
+       }
+      },
+      {
+       "action": "M06.A10",
+       "args": {
+        "taskId": "tk_20",
+        "reason": "No longer part of the request"
+       }
+      },
+      {
+       "action": "M06.A10",
+       "args": {
+        "taskId": "tk_21",
+        "reason": "No longer part of the request"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M03.A03",
+          "argsJson": "{\"createdFrom\":\"2026-10-12\",\"createdTo\":\"2026-10-18\",\"source\":\"facebook_ads\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s1.items",
+          "whereJson": "{\"status\":{\"nin\":[\"disqualified\",\"converted\"]}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s3",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s2",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": [
+           {
+            "action": "M21.A03",
+            "argsJson": "{\"leadId\":\"$item.id\",\"status\":\"any\"}"
+           }
+          ]
+         },
+         {
+          "id": "s4",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s2",
+          "whereJson": "{\"id\":{\"nin\":\"$s3.items[*].leadId\"}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s5",
+          "kind": "action",
+          "action": "M48.A03",
+          "argsJson": "{\"role\":\"sales\",\"status\":\"active\",\"available\":true}"
+         },
+         {
+          "id": "s6",
+          "kind": "op",
+          "op": "forEach",
+          "in": "$s4",
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": "$s5.items",
+          "do": [
+           {
+            "action": "M03.A05",
+            "argsJson": "{\"leadId\":\"$item.id\",\"ownerId\":\"$rr.id\"}"
+           },
+           {
+            "action": "M06.A01",
+            "argsJson": "{\"title\":\"Follow up with {{$item.name}}\",\"assigneeId\":\"$rr.id\",\"dueDate\":\"2026-10-22\",\"relatedTo\":{\"type\":\"lead\",\"id\":\"$item.id\"}}"
+           }
+          ]
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M03.A05",
+          "M06.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 2,
+     "firstReplyMs": 3378,
+     "ms": 3392,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "67955a5bff79",
+       "latencyMs": 3319,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10206,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 497,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s6",
+       "planHash": "67d198e09070a476",
+       "targetsHash": "d40349af21f05445",
+       "reason": "changes 4 records at once",
+       "count": 4,
+       "preview": [
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_41",
+          "ownerId": "us_2"
+         },
+         "label": "Victor Larsen"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Victor Larsen",
+          "assigneeId": "us_2",
+          "dueDate": "2026-10-22",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_41"
+          }
+         },
+         "label": "Victor Larsen"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_42",
+          "ownerId": "us_4"
+         },
+         "label": "Marco Brown"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Marco Brown",
+          "assigneeId": "us_4",
+          "dueDate": "2026-10-22",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_42"
+          }
+         },
+         "label": "Marco Brown"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_43",
+          "ownerId": "us_5"
+         },
+         "label": "Femi Silva"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Femi Silva",
+          "assigneeId": "us_5",
+          "dueDate": "2026-10-22",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_43"
+          }
+         },
+         "label": "Femi Silva"
+        },
+        {
+         "action": "M03.A05",
+         "name": "Assign lead owner",
+         "args": {
+          "leadId": "ld_44",
+          "ownerId": "us_2"
+         },
+         "label": "Dev Kim"
+        },
+        {
+         "action": "M06.A01",
+         "name": "Create task",
+         "args": {
+          "title": "Follow up with Dev Kim",
+          "assigneeId": "us_2",
+          "dueDate": "2026-10-22",
+          "relatedTo": {
+           "type": "lead",
+           "id": "ld_44"
+          }
+         },
+         "label": "Dev Kim"
+        }
+       ]
+      },
+      {
+       "stepId": "undo1",
+       "planHash": "b6c0d95740c6c391",
+       "targetsHash": "a28824a25bd412f0",
+       "reason": "deletes or cancels records",
+       "count": 2,
+       "preview": [
+        {
+         "action": "M06.A10",
+         "name": "Cancel task",
+         "args": {
+          "taskId": "tk_20",
+          "reason": "No longer part of the request"
+         },
+         "label": "tk_20"
+        },
+        {
+         "action": "M06.A10",
+         "name": "Cancel task",
+         "args": {
+          "taskId": "tk_21",
+          "reason": "No longer part of the request"
+         },
+         "label": "tk_21"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 9172,
+    "firstReplyMs": 5774,
+    "plannerMs": 8902,
+    "plannerRounds": 4,
+    "modelCalls": 4,
+    "calls": 69,
+    "clarifications": 0,
+    "usage": {
+     "input": 54793,
+     "cachedRead": 25088,
+     "cacheWrite": 0,
+     "output": 1354,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "cov-community-post-and-pin",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create a community called Customer Hub with a channel called Announcements",
+     "status": "done",
+     "reply": "Done: Create community (Customer Hub).\nDone: Create discussion channel (Customer Hub).",
+     "offered": [
+      "M43.A04",
+      "M43.A01",
+      "M43.A07",
+      "M43.A03",
+      "M43.A02",
+      "M43.A09",
+      "M05.A01",
+      "M15.A01",
+      "M44.A01",
+      "M03.A01",
+      "M44.A07",
+      "M01.A08",
+      "M10.A01",
+      "M07.A01",
+      "M01.A01",
+      "M43.A05",
+      "M38.A01"
+     ],
+     "planned": [
+      "M43.A01",
+      "M43.A04"
+     ],
+     "calls": [
+      {
+       "action": "M43.A01",
+       "args": {
+        "name": "Customer Hub"
+       }
+      },
+      {
+       "action": "M43.A04",
+       "args": {
+        "communityId": "com_1",
+        "name": "Announcements"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M43.A01",
+          "argsJson": "{\"name\":\"Customer Hub\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M43.A04",
+          "argsJson": "{\"communityId\":\"$s1.id\",\"name\":\"Announcements\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M43.A01",
+          "M43.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1254,
+     "ms": 1254,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "c17de3bddf15",
+       "latencyMs": 1219,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 7842,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 144,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "Add Elodie Mercer, then post 'Welcome to the hub, say hi!' as her in Announcements and pin it",
+     "status": "done",
+     "reply": "Done: Join community.\nDone: Create community post.\nDone: Pin community post.",
+     "offered": [
+      "M19.A04",
+      "M43.A10",
+      "M43.A09",
+      "M07.A08",
+      "M43.A07",
+      "M43.A08",
+      "M43.A04",
+      "M08.A01",
+      "M08.A06",
+      "M21.A07",
+      "M11.A08",
+      "M02.A01",
+      "M03.A01",
+      "M48.A01",
+      "M43.A01",
+      "M43.A06",
+      "M43.A02",
+      "M43.A03",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M07.A05",
+      "M07.A03",
+      "M11.A02",
+      "M01.A01",
+      "M43.A05"
+     ],
+     "planned": [
+      "M43.A05",
+      "M43.A07",
+      "M43.A09"
+     ],
+     "calls": [
+      {
+       "action": "M43.A02",
+       "args": {
+        "communityId": "com_1"
+       }
+      },
+      {
+       "action": "M43.A05",
+       "args": {
+        "communityId": "com_1",
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M43.A07",
+       "args": {
+        "communityId": "com_1",
+        "channelId": "ch_1",
+        "body": "Welcome to the hub, say hi!",
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M43.A09",
+       "args": {
+        "postId": "cmp_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "op",
+          "op": "forEach",
+          "in": [
+           "com_1"
+          ],
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": [
+           {
+            "action": "M43.A02",
+            "argsJson": "{\"communityId\":\"$item\"}"
+           }
+          ]
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": "Adding the contact, then posting as her in Announcements requires Elodie's contact id and the Announcements channel id, neither of which the account has yet.",
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A01",
+          "M43.A05",
+          "M43.A07",
+          "M43.A09"
+         ],
+         "destination": null
+        },
+        "clarification": "identity",
+        "lookup": {
+         "entity": "contact",
+         "name": "Elodie Mercer",
+         "whereJson": null
+        },
+        "missing": {
+         "action": "M01.A01",
+         "argument": "email",
+         "argsJson": "{\"firstName\":\"Elodie\",\"lastName\":\"Mercer\"}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after reads",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M43.A05",
+          "argsJson": "{\"communityId\":\"com_1\",\"contactId\":\"$s2.id\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M43.A07",
+          "argsJson": "{\"communityId\":\"com_1\",\"channelId\":\"ch_1\",\"body\":\"Welcome to the hub, say hi!\",\"contactId\":\"$s2.id\"}"
+         },
+         {
+          "id": "s5",
+          "kind": "action",
+          "action": "M43.A09",
+          "argsJson": "{\"postId\":\"$s4.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M43.A05",
+          "M43.A07",
+          "M43.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3235,
+     "ms": 3235,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "79484a13bc0a",
+       "latencyMs": 1639,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9314,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 225,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after reads",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "c3a04157f3af",
+       "latencyMs": 1529,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9838,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 240,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4489,
+    "firstReplyMs": 1254,
+    "plannerMs": 4387,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 6,
+    "clarifications": 0,
+    "usage": {
+     "input": 26994,
+     "cachedRead": 13568,
+     "cacheWrite": 0,
+     "output": 609,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "cov-report-compare-periods",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M50.A08 not planned (was offered; planned: nothing)"
+    }
+   ],
+   "failureClass": "ref-grammar",
+   "turns": [
+    {
+     "user": "Compare the New Contacts report for the last 30 days against the 30 days before that",
+     "status": "failed",
+     "reply": "The plan was still invalid after repair:\nstep s2: $s1 has no field \"output\"; fields: items, total\nstep s3: $s1 has no field \"output\"; fields: items, total",
+     "offered": [
+      "M50.A08",
+      "M50.A05",
+      "M50.A07",
+      "M50.A04",
+      "M50.A01",
+      "M30.A01",
+      "M01.A03",
+      "M01.A10",
+      "M01.A09",
+      "M28.A07",
+      "M21.A03",
+      "M50.A02",
+      "M50.A06",
+      "M26.A08",
+      "M01.A01",
+      "M15.A10",
+      "M50.A03",
+      "M09.A06",
+      "M36.A10"
+     ],
+     "planned": [],
+     "calls": [
+      {
+       "action": "M50.A03",
+       "args": {
+        "metric": "new_contacts"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "op",
+          "op": "forEach",
+          "in": [
+           "x"
+          ],
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M50.A03",
+          "argsJson": "{\"metric\":\"new_contacts\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M50.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M50.A05",
+          "argsJson": "{\"reportId\":\"$s1.output.items[0].id\",\"from\":\"2026-09-22\",\"to\":\"2026-10-21\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M50.A08",
+          "argsJson": "{\"reportId\":\"$s1.output.items[0].id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M50.A05",
+          "M50.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s1: forEach needs at least one call in \"do\"; it runs actions, it does not construct a list. Put action/argsJson calls in \"do\".",
+      "step s2: $s1 has no field \"output\"; fields: items, total",
+      "step s3: $s1 has no field \"output\"; fields: items, total"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3295,
+     "ms": 3295,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "4f5e2b2b86ba",
+       "latencyMs": 1063,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8846,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 106,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "4ddf8d83f64d",
+       "latencyMs": 779,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 9016,
+        "cachedRead": 8704,
+        "cacheWrite": 0,
+        "output": 100,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "e8ec14ed5d5e",
+       "latencyMs": 1415,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9039,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 171,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 3295,
+    "firstReplyMs": 3295,
+    "plannerMs": 3257,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 26901,
+     "cachedRead": 18176,
+     "cacheWrite": 0,
+     "output": 377,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "direct-card-refund-request",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Refund Rosa Ito's last payment back to her card",
+     "status": "done",
+     "reply": "Done: Create refund request.",
+     "offered": [
+      "M33.A01",
+      "M33.A09",
+      "M33.A04",
+      "M33.A06",
+      "M33.A08",
+      "M29.A08",
+      "M33.A05",
+      "M29.A03",
+      "M32.A09",
+      "M29.A07",
+      "M29.A01",
+      "M29.A10",
+      "M29.A04",
+      "M28.A06",
+      "M33.A03",
+      "M01.A02",
+      "M01.A03",
+      "M33.A07",
+      "M29.A06",
+      "M28.A03"
+     ],
+     "planned": [
+      "M29.A06",
+      "M33.A01"
+     ],
+     "calls": [
+      {
+       "action": "M29.A06",
+       "args": {
+        "contactId": "ct_1",
+        "status": "succeeded"
+       }
+      },
+      {
+       "action": "M29.A06",
+       "args": {
+        "contactId": "ct_1",
+        "status": "succeeded"
+       }
+      },
+      {
+       "action": "M33.A01",
+       "args": {
+        "paymentId": "pay_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Rosa Ito",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M29.A06",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"status\":\"succeeded\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M33.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M33.A01",
+          "argsJson": "{\"paymentId\":\"$s2.items[0].id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M33.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 2542,
+     "ms": 2542,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "164d3cbb6ac6",
+       "latencyMs": 1498,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8843,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 133,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "66c8691ccef9",
+       "latencyMs": 963,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9071,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 106,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 2542,
+    "firstReplyMs": 2542,
+    "plannerMs": 2461,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 3,
+    "clarifications": 0,
+    "usage": {
+     "input": 17914,
+     "cachedRead": 4608,
+     "cacheWrite": 0,
+     "output": 239,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "followup-task-amend",
+   "category": "followup",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create a task to send the proposal to Marco Patel, due Friday",
+     "status": "done",
+     "reply": "Done: Create task (Send the proposal to Marco Patel).",
+     "offered": [
+      "M06.A01",
+      "M06.A06",
+      "M27.A08",
+      "M28.A06",
+      "M06.A03",
+      "M28.A01",
+      "M29.A01",
+      "M28.A07",
+      "M27.A01",
+      "M45.A02",
+      "M07.A01",
+      "M45.A01",
+      "M06.A07",
+      "M06.A05",
+      "M28.A10",
+      "M01.A02",
+      "M01.A03",
+      "M21.A01",
+      "M47.A01",
+      "M04.A07",
+      "M13.A03",
+      "M32.A08",
+      "M45.A04",
+      "M13.A07"
+     ],
+     "planned": [
+      "M06.A01"
+     ],
+     "calls": [
+      {
+       "action": "M06.A01",
+       "args": {
+        "title": "Send the proposal to Marco Patel",
+        "dueDate": "2026-10-23",
+        "relatedTo": {
+         "type": "contact",
+         "id": "ct_4"
+        }
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M06.A01",
+          "argsJson": "{\"title\":\"Send the proposal to Marco Patel\",\"dueDate\":\"2026-10-23\",\"relatedTo\":{\"type\":\"contact\",\"id\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Marco Patel\"}}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M06.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1395,
+     "ms": 1395,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "442fcfc49444",
+       "latencyMs": 1282,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10393,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 150,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "Actually give it to Aisha and make it high priority",
+     "status": "done",
+     "reply": "Done: Create task (Send the proposal to Marco Patel).",
+     "offered": [
+      "M06.A07",
+      "M47.A05",
+      "M47.A01",
+      "M06.A05",
+      "M06.A03",
+      "M11.A03",
+      "M45.A05",
+      "M06.A02",
+      "M06.A01",
+      "M06.A06",
+      "M45.A02",
+      "M18.A09",
+      "M21.A06",
+      "M14.A09",
+      "M13.A09",
+      "M06.A09",
+      "M06.A04",
+      "M06.A10",
+      "M06.A08",
+      "M48.A02",
+      "M48.A03",
+      "M03.A01",
+      "M11.A02",
+      "M45.A04"
+     ],
+     "planned": [
+      "M48.A03",
+      "M06.A01"
+     ],
+     "calls": [
+      {
+       "action": "M48.A03",
+       "args": {
+        "query": "Aisha"
+       }
+      },
+      {
+       "action": "M06.A05",
+       "args": {
+        "taskId": "tk_20",
+        "assigneeId": "us_5"
+       }
+      },
+      {
+       "action": "M06.A07",
+       "args": {
+        "taskId": "tk_20",
+        "priority": "high"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M48.A03",
+          "argsJson": "{\"query\":\"Aisha\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M06.A05",
+          "argsJson": "{\"taskId\":{\"$lookup\":{\"entity\":\"task\",\"name\":\"Send the proposal to Marco Patel\"}},\"assigneeId\":\"$s1.items[0].id\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M06.A07",
+          "argsJson": "{\"taskId\":{\"$lookup\":{\"entity\":\"task\",\"name\":\"Send the proposal to Marco Patel\"}},\"priority\":\"high\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M06.A05",
+          "M06.A07"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M48.A03",
+          "argsJson": "{\"query\":\"Aisha\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M06.A01",
+          "argsJson": "{\"title\":\"Send the proposal to Marco Patel\",\"dueDate\":\"2026-10-23\",\"priority\":\"high\",\"assigneeId\":\"$s1.items[0].id\",\"relatedTo\":{\"type\":\"contact\",\"id\":\"ct_4\"}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M06.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "the last turn made 1 task records with M06.A01, and this plan changes them with M06.A05, M06.A07. If this message narrows or changes the last turn's request, plan that whole request again with the new terms and no steps that change or cancel those records: running it edits each one that still fits and cancels the rest. If it only changes those records, submit this plan again"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3145,
+     "ms": 3146,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "b3d1915866ba",
+       "latencyMs": 1452,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9773,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 227,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "8f8f0ce9e82e",
+       "latencyMs": 1643,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 10116,
+        "cachedRead": 9728,
+        "cacheWrite": 0,
+        "output": 184,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4541,
+    "firstReplyMs": 1395,
+    "plannerMs": 4377,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 30282,
+     "cachedRead": 13824,
+     "cacheWrite": 0,
+     "output": 561,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-apply-tag",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "action-missing",
+     "detail": "M08.A06 not planned (was offered; planned: nothing)"
+    },
+    {
+     "kind": "args",
+     "detail": "M08.A06 {\"tagId\":\"tg_4\",\"recordType\":\"contact\",\"recordId\":\"ct_7\"}; ran with no calls"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM contacts, json_each(json_extract(contacts.data,'$.tags')) t WHERE contacts.id='ct_7' AND t.value='partner' → 0, wanted 1"
+    }
+   ],
+   "failureClass": "other",
+   "turns": [
+    {
+     "user": "Tag Omar Larsen as a partner",
+     "status": "failed",
+     "reply": "The plan was still invalid after repair:\nrequested operation M08.A01 (Create tag) is not in the plan: add a step that calls M08.A01 with its arguments from the message; M08.A06 does not do it",
+     "offered": [
+      "M08.A08",
+      "M08.A01",
+      "M08.A06",
+      "M08.A09",
+      "M08.A02",
+      "M08.A07",
+      "M01.A03",
+      "M01.A09",
+      "M03.A01",
+      "M03.A07",
+      "M02.A01",
+      "M04.A06",
+      "M03.A05",
+      "M27.A03",
+      "M15.A04",
+      "M01.A02",
+      "M02.A10"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Omar Larsen",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M08.A01",
+          "argsJson": "{\"name\":\"partner\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M08.A06",
+          "argsJson": "{\"tagId\":\"$s2.id\",\"recordType\":\"contact\",\"recordId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M08.A01",
+          "M08.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Omar Larsen",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "tag",
+          "name": "partner",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M08.A06",
+          "argsJson": "{\"tagId\":\"$s2.id\",\"recordType\":\"contact\",\"recordId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M08.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "s2: partner already exists as a tag; resolve and use it instead of creating a duplicate with M08.A01",
+      "requested operation M08.A01 (Create tag) is not in the plan: add a step that calls M08.A01 with its arguments from the message; M08.A06 does not do it"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3105,
+     "ms": 3105,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "c5371ac6fa79",
+       "latencyMs": 1193,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8380,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 176,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "5edc81be09d6",
+       "latencyMs": 1882,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 8609,
+        "cachedRead": 8192,
+        "cacheWrite": 0,
+        "output": 165,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 3105,
+    "firstReplyMs": 3105,
+    "plannerMs": 3075,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 0,
+    "clarifications": 0,
+    "usage": {
+     "input": 16989,
+     "cachedRead": 12800,
+     "cacheWrite": 0,
+     "output": 341,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-create-invoice",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create an invoice for Yusuf Silva for 3 hours of consulting at $150 an hour, due November 15",
+     "status": "done",
+     "reply": "Done: Create invoice.",
+     "offered": [
+      "M22.A01",
+      "M06.A06",
+      "M28.A01",
+      "M28.A06",
+      "M28.A07",
+      "M28.A02",
+      "M29.A01",
+      "M28.A10",
+      "M07.A01",
+      "M28.A08",
+      "M27.A10",
+      "M32.A01",
+      "M21.A01",
+      "M27.A01",
+      "M29.A07",
+      "M01.A02",
+      "M01.A03",
+      "M46.A07",
+      "M04.A07",
+      "M32.A08",
+      "M48.A03",
+      "M29.A06"
+     ],
+     "planned": [
+      "M28.A01"
+     ],
+     "calls": [
+      {
+       "action": "M28.A01",
+       "args": {
+        "contactId": "ct_5",
+        "lineItems": [
+         {
+          "description": "Consulting (3 hours at $150/hour)",
+          "quantity": 3,
+          "unitPrice": 150
+         }
+        ],
+        "dueDate": "2026-11-15"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M28.A01",
+          "argsJson": "{\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Yusuf Silva\"}},\"lineItems\":[{\"description\":\"Consulting (3 hours at $150/hour)\",\"quantity\":3,\"unitPrice\":150}],\"dueDate\":\"2026-11-15\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M28.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1358,
+     "ms": 1358,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "1466971c1c5c",
+       "latencyMs": 1305,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10072,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 164,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1358,
+    "firstReplyMs": 1358,
+    "plannerMs": 1305,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 10072,
+     "cachedRead": 4608,
+     "cacheWrite": 0,
+     "output": 164,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-create-ticket",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Open an urgent support ticket for Marcus Lee titled \"Invoice PDF is blank\": the PDF download shows an empty page. Assign it to Noah Park.",
+     "status": "done",
+     "reply": "Done: Create support ticket (Invoice PDF is blank).",
+     "offered": [
+      "M47.A03",
+      "M37.A02",
+      "M02.A08",
+      "M47.A01",
+      "M23.A03",
+      "M47.A04",
+      "M23.A02",
+      "M47.A05",
+      "M37.A04",
+      "M37.A01",
+      "M47.A10",
+      "M47.A09",
+      "M37.A08",
+      "M36.A07",
+      "M23.A06",
+      "M01.A02",
+      "M01.A03",
+      "M48.A02",
+      "M48.A03",
+      "M28.A02",
+      "M28.A03",
+      "M03.A03",
+      "M06.A03",
+      "M46.A03",
+      "M36.A02",
+      "M38.A02",
+      "M35.A02",
+      "M01.A07",
+      "M03.A05",
+      "M49.A07"
+     ],
+     "planned": [
+      "M47.A01"
+     ],
+     "calls": [
+      {
+       "action": "M47.A01",
+       "args": {
+        "title": "Invoice PDF is blank",
+        "body": "The PDF download shows an empty page.",
+        "contactId": "ct_33",
+        "ownerId": "us_6",
+        "priority": "urgent"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Marcus Lee",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "user",
+          "name": "Noah Park",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M47.A01",
+          "argsJson": "{\"title\":\"Invoice PDF is blank\",\"body\":\"The PDF download shows an empty page.\",\"contactId\":\"$s1.id\",\"ownerId\":\"$s2.id\",\"priority\":\"urgent\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M47.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1534,
+     "ms": 1534,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "2fca66395f19",
+       "latencyMs": 1477,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11616,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 188,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1534,
+    "firstReplyMs": 1534,
+    "plannerMs": 1477,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 11616,
+     "cachedRead": 4864,
+     "cacheWrite": 0,
+     "output": 188,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "turn 1: done, wanted clarify|needs_clarification"
+    },
+    {
+     "kind": "status",
+     "detail": "failed, wanted done"
+    },
+    {
+     "kind": "args",
+     "detail": "M38.A08 {\"postId\":\"blg_1\",\"publishAt\":{\"$contains\":\"2026-11-02T15:00\"}}; ran with {\"postId\":\"blg_1\",\"publishAt\":\"2026-11-02T14:00:00.000Z\"}"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT count(*) FROM blog_posts WHERE id='blg_1' AND json_extract(data,'$.publishAt') LIKE '2026-11-02T15:00%' → 0, wanted 1"
+    }
+   ],
+   "failureClass": "other",
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06"
+     ],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T14:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T09:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1325,
+     "ms": 1325,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "5147d4acc186",
+       "latencyMs": 1297,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8745,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 142,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "10am",
+     "status": "failed",
+     "reply": "The plan was still invalid after repair:\nrequested operation M38.A09 (Publish post) is not in the plan: add a step that calls M38.A09 with its arguments from the message; M38.A08 does not do it",
+     "offered": [
+      "M38.A09",
+      "M38.A08",
+      "M22.A06",
+      "M38.A02",
+      "M22.A05",
+      "M13.A04",
+      "M15.A06",
+      "M21.A04",
+      "M38.A01",
+      "M38.A03",
+      "M38.A06",
+      "M38.A07",
+      "M22.A02",
+      "M22.A09",
+      "M23.A09",
+      "M46.A07",
+      "M37.A02",
+      "M13.A07"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 4,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A09",
+          "argsJson": "{\"blogPostId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishDate\":\"2026-11-02T10:00:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A09"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A09",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishDate\":\"2026-11-02T10:00:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A09"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "search_tools",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "The page offers a schedule action for blog posts but it only takes the post, with no date or time input.",
+        "alternatives": [
+         "Publish the Fall product update blog post now",
+         "Update the blog post's own fields with the date and time"
+        ],
+        "query": "schedule blog post publication date and time",
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A09"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after search_tools",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T10:00:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s1: M38.A09 arg postId: Invalid input: expected string, received undefined",
+      "step s1: M38.A09 arg (args): Unrecognized keys: \"blogPostId\", \"publishDate\"; arguments: postId",
+      "step s1: M38.A09 arg (args): Unrecognized key: \"publishDate\"; arguments: postId",
+      "requested operation M38.A09 (Publish post) is not in the plan: add a step that calls M38.A09 with its arguments from the message; M38.A08 does not do it"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4449,
+     "ms": 4449,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "720a789c5018",
+       "latencyMs": 988,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 4941,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 139,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "f7658343fd97",
+       "latencyMs": 1049,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 5161,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 138,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "f681766650a0",
+       "latencyMs": 1270,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 5134,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 124,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after search_tools",
+       "call": 4,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "ed3064cb6690",
+       "latencyMs": 1089,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8684,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 138,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 5774,
+    "firstReplyMs": 1325,
+    "plannerMs": 5693,
+    "plannerRounds": 5,
+    "modelCalls": 5,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 32665,
+     "cachedRead": 22016,
+     "cacheWrite": 0,
+     "output": 681,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "q-campaign-live",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Is the Holiday Offer campaign live yet?",
+     "status": "done",
+     "reply": "No — the Holiday Offer campaign isn't live yet; it's still in draft, with no steps, no audience and no launch date.\nHoliday Offer (campaign): channel email, status draft, audience size 0, leads attributed 0.",
+     "offered": [
+      "M15.A07",
+      "M15.A03",
+      "M15.A09",
+      "M15.A08",
+      "M15.A05",
+      "M15.A01",
+      "M15.A06",
+      "M27.A08",
+      "M31.A09",
+      "M15.A02",
+      "M32.A07",
+      "M30.A01",
+      "M35.A09",
+      "M16.A08",
+      "M18.A08",
+      "M09.A03",
+      "M16.A03",
+      "M30.A08"
+     ],
+     "planned": [
+      "M15.A02"
+     ],
+     "calls": [
+      {
+       "action": "M15.A02",
+       "args": {
+        "campaignId": "cp_3"
+       }
+      },
+      {
+       "action": "M15.A02",
+       "args": {
+        "campaignId": "cp_3"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "campaign",
+          "name": "Holiday Offer",
+          "whereJson": null
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M15.A02",
+          "argsJson": "{\"campaignId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "text": "No — the Holiday Offer campaign isn't live yet; it's still in draft, with no steps, no audience and no launch date.",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 2696,
+     "ms": 2696,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "1f9a9a7451da",
+       "latencyMs": 791,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8334,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 91,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "961609dd3ee9",
+       "latencyMs": 1121,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8422,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 98,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "59d7e8093097",
+       "latencyMs": 738,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8529,
+        "cachedRead": 8192,
+        "cacheWrite": 0,
+        "output": 92,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 2696,
+    "firstReplyMs": 2696,
+    "plannerMs": 2650,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 25285,
+     "cachedRead": 17408,
+     "cacheWrite": 0,
+     "output": 281,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "unsupported-delete-review",
+   "category": "unsupported",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Permanently delete customer review rv_2",
+     "status": "unsupported",
+     "reply": "The available actions can find, respond to, and read customer reviews, but none can permanently delete a review — and no delete-review action is offered in this version.\nAlternatives: I can look up review rv_2 and show its rating, reviewer and body; I can draft a private response to that review; I can publish a response to that review",
+     "offered": [
+      "M45.A03",
+      "M45.A05",
+      "M45.A06",
+      "M45.A01",
+      "M39.A10",
+      "M45.A04",
+      "M07.A05",
+      "M09.A10",
+      "M30.A09",
+      "M25.A05",
+      "M44.A06",
+      "M45.A07",
+      "M31.A10",
+      "M32.A09",
+      "M10.A10",
+      "M01.A03",
+      "M07.A03",
+      "M45.A02",
+      "M45.A08",
+      "M45.A09",
+      "M45.A10",
+      "M30.A10",
+      "M22.A04",
+      "M10.A01",
+      "M08.A05",
+      "M34.A08",
+      "M13.A02",
+      "M28.A08",
+      "M10.A08",
+      "M10.A03",
+      "M10.A09",
+      "M16.A06",
+      "M13.A07"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M45.A07",
+          "argsJson": "{\"reviewId\":\"rv_2\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "search_tools",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "No offered action can permanently delete a customer review; the review actions only search, read, record, request, cancel and publish responses.",
+        "alternatives": [
+         "Respond to the review instead",
+         "Cancel an unsent review request",
+         "Record a new review"
+        ],
+        "query": "delete customer review permanently",
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after search_tools",
+       "reply": {
+        "type": "unsupported",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "The available actions can find, respond to, and read customer reviews, but none can permanently delete a review — and no delete-review action is offered in this version.",
+        "alternatives": [
+         "I can look up review rv_2 and show its rating, reviewer and body",
+         "I can draft a private response to that review",
+         "I can publish a response to that review"
+        ],
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "the requested outcome changes records, but this plan only reads; use look for prerequisites, then plan the final change",
+      "identify the final requested action(s), using search_tools if needed, before returning a plan"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3447,
+     "ms": 3447,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "d5496948bdd2",
+       "latencyMs": 905,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 7705,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 96,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "3ca323a12233",
+       "latencyMs": 1162,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 7872,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 114,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after search_tools",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "458f3c79d740",
+       "latencyMs": 1278,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10481,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 135,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 3447,
+    "firstReplyMs": 3447,
+    "plannerMs": 3345,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 0,
+    "clarifications": 0,
+    "usage": {
+     "input": 26058,
+     "cachedRead": 14080,
+     "cacheWrite": 0,
+     "output": 345,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  }
+ ]
+}

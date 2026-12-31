@@ -1,0 +1,747 @@
+{
+ "summary": {
+  "label": "blog-time-guards",
+  "planner": "qwen",
+  "model": "deepseek-v4.1-flash-1017",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "96be94979803",
+  "tier": "strong",
+  "scenarios": 4,
+  "repeat": 1,
+  "runs": 4,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 100,
+  "allPass": 4,
+  "measured": 4,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 148,
+   "p95": 198
+  },
+  "firstReplyMs": {
+   "p50": 148,
+   "p95": 198
+  },
+  "plannerRoundsPerRun": 1.5,
+  "callsPerRun": 1.5,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 321
+ },
+ "runs": [
+  {
+   "id": "direct-appointment-reschedule",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Push Sarah Johnson's Agency plan walkthrough to Monday, same time",
+     "status": "done",
+     "reply": "Done: Reschedule appointment (Agency plan walkthrough).",
+     "offered": [
+      "M44.A02",
+      "M22.A05",
+      "M44.A04",
+      "M22.A10",
+      "M21.A04",
+      "M12.A04",
+      "M38.A08",
+      "M38.A09",
+      "M15.A06",
+      "M06.A01",
+      "M50.A06",
+      "M07.A01",
+      "M28.A06",
+      "M22.A09",
+      "M26.A07",
+      "M21.A02",
+      "M21.A03",
+      "M26.A02",
+      "M40.A04",
+      "M30.A04",
+      "M31.A04",
+      "M12.A07"
+     ],
+     "planned": [
+      "M21.A03",
+      "M21.A04"
+     ],
+     "calls": [
+      {
+       "action": "M21.A03",
+       "args": {
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A03",
+       "args": {
+        "status": "any"
+       }
+      },
+      {
+       "action": "M21.A04",
+       "args": {
+        "appointmentId": "ap_1",
+        "date": "2026-10-26"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M21.A03",
+          "argsJson": "{\"status\":\"any\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s1.items",
+          "whereJson": "{\"title\":{\"contains\":\"Agency\"}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M21.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M21.A04",
+          "argsJson": "{\"appointmentId\":\"$s2.id\",\"date\":\"2026-10-26\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M21.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M21.A04",
+          "argsJson": "{\"appointmentId\":\"$s2[0].id\",\"date\":\"2026-10-26\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M21.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s3: $s2 is a list; use $s2[*].id for that field of every item"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 125,
+     "ms": 125,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "d42e36a777a0",
+       "latencyMs": 1717,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9227,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 152,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "feafe40ff91e",
+       "latencyMs": 939,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10720,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 114,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "ce497fcf6ac9",
+       "latencyMs": 907,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 10887,
+        "cachedRead": 10496,
+        "cacheWrite": 0,
+        "output": 117,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 125,
+    "firstReplyMs": 125,
+    "plannerMs": 3563,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 3,
+    "clarifications": 0,
+    "usage": {
+     "input": 30834,
+     "cachedRead": 15104,
+     "cacheWrite": 0,
+     "output": 383,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-book-appointment",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Book a 30 minute intro call for Kofi Brown with Raj Iyer on October 28 at 3pm",
+     "status": "done",
+     "reply": "Done: Create appointment (Intro call).",
+     "offered": [
+      "M22.A07",
+      "M21.A01",
+      "M20.A08",
+      "M20.A07",
+      "M23.A01",
+      "M22.A08",
+      "M21.A07",
+      "M22.A10",
+      "M07.A01",
+      "M24.A01",
+      "M23.A03",
+      "M46.A07",
+      "M23.A02",
+      "M15.A07",
+      "M21.A05",
+      "M01.A02",
+      "M01.A03",
+      "M48.A02",
+      "M48.A03",
+      "M06.A01",
+      "M20.A01",
+      "M22.A09",
+      "M24.A06",
+      "M03.A03"
+     ],
+     "planned": [
+      "M21.A01"
+     ],
+     "calls": [
+      {
+       "action": "M21.A01",
+       "args": {
+        "contactId": "ct_14",
+        "hostId": "us_2",
+        "title": "Intro call",
+        "startAt": "2026-10-28T19:00:00.000Z",
+        "durationMinutes": 30
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Kofi Brown",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "user",
+          "name": "Raj Iyer",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M21.A01",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"hostId\":\"$s2.id\",\"title\":\"Intro call\",\"startAt\":\"2026-10-28T15:00:00-04:00\",\"durationMinutes\":30}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M21.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 148,
+     "ms": 148,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "40166ddc8b91",
+       "latencyMs": 1416,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9755,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 194,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 148,
+    "firstReplyMs": 148,
+    "plannerMs": 1416,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 9755,
+     "cachedRead": 4864,
+     "cacheWrite": 0,
+     "output": 194,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-create-event",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create an event called Customer Summit on November 12 from 9am to 5pm at Harbor Hall, capacity 120",
+     "status": "done",
+     "reply": "Done: Create event (Customer Summit).",
+     "offered": [
+      "M10.A01",
+      "M24.A05",
+      "M24.A01",
+      "M49.A09",
+      "M24.A04",
+      "M03.A10",
+      "M01.A01",
+      "M21.A01",
+      "M03.A01",
+      "M24.A06",
+      "M47.A05",
+      "M05.A01",
+      "M04.A01",
+      "M24.A08",
+      "M22.A08",
+      "M18.A04",
+      "M20.A01"
+     ],
+     "planned": [
+      "M24.A01"
+     ],
+     "calls": [
+      {
+       "action": "M24.A01",
+       "args": {
+        "title": "Customer Summit",
+        "startsAt": "2026-11-12T14:00:00.000Z",
+        "endsAt": "2026-11-12T22:00:00.000Z",
+        "location": "Harbor Hall",
+        "capacity": 120
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M24.A01",
+          "argsJson": "{\"title\":\"Customer Summit\",\"startsAt\":\"2026-11-12T09:00:00-05:00\",\"endsAt\":\"2026-11-12T17:00:00-05:00\",\"location\":\"Harbor Hall\",\"capacity\":120}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M24.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 198,
+     "ms": 198,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "34749771fb6d",
+       "latencyMs": 1300,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8342,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 157,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 198,
+    "firstReplyMs": 198,
+    "plannerMs": 1300,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 8342,
+     "cachedRead": 4864,
+     "cacheWrite": 0,
+     "output": 157,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-schedule-sms",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Schedule a text to Ben Brown for tomorrow at 9am: \"Your demo is confirmed for Thursday at 2pm\"",
+     "status": "done",
+     "reply": "Done: Schedule SMS.",
+     "offered": [
+      "M12.A04",
+      "M12.A05",
+      "M12.A03",
+      "M12.A01",
+      "M38.A08",
+      "M23.A07",
+      "M22.A01",
+      "M15.A06",
+      "M22.A08",
+      "M22.A07",
+      "M46.A07",
+      "M15.A07",
+      "M12.A06",
+      "M21.A04",
+      "M12.A07",
+      "M01.A02",
+      "M01.A03",
+      "M13.A04",
+      "M13.A05",
+      "M13.A03",
+      "M47.A08",
+      "M03.A03",
+      "M13.A07"
+     ],
+     "planned": [
+      "M12.A04"
+     ],
+     "calls": [
+      {
+       "action": "M12.A04",
+       "args": {
+        "contactId": "ct_6",
+        "body": "Your demo is confirmed for Thursday at 2pm",
+        "sendAt": "2026-10-22T13:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M12.A04",
+          "argsJson": "{\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Ben Brown\"}},\"body\":\"Your demo is confirmed for Thursday at 2pm\",\"sendAt\":\"2026-10-22T09:00:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M12.A04"
+         ],
+         "destination": "sms"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 132,
+     "ms": 137,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "f9a795e400d8",
+       "latencyMs": 1950,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10671,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 150,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s1",
+       "planHash": "2d101512c58691a0",
+       "targetsHash": "976c00bfbae88348",
+       "reason": "sends something outside the account",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M12.A04",
+         "name": "Schedule SMS",
+         "args": {
+          "contactId": "ct_6",
+          "body": "Your demo is confirmed for Thursday at 2pm",
+          "sendAt": "2026-10-22T13:00:00.000Z"
+         }
+        }
+       ],
+       "identities": [
+        {
+         "entity": "contact",
+         "id": "ct_6",
+         "name": "Ben Brown",
+         "text": "Ben Brown",
+         "provenance": "exact-unique",
+         "matchReason": "exact-name",
+         "updatedAt": "2026-09-17T14:00:00.000Z",
+         "fingerprint": "9bffb21f5e20ce6f"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 137,
+    "firstReplyMs": 132,
+    "plannerMs": 1950,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 10671,
+     "cachedRead": 0,
+     "cacheWrite": 0,
+     "output": 150,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  }
+ ]
+}

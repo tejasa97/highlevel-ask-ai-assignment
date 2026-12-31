@@ -1,0 +1,1046 @@
+{
+ "summary": {
+  "label": "blog-time-check2",
+  "planner": "qwen",
+  "model": "deepseek-v4.1-flash-1017",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "718a223591b7",
+  "tier": "strong",
+  "scenarios": 1,
+  "repeat": 3,
+  "runs": 3,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 0,
+  "allPass": 0,
+  "measured": 1,
+  "flaky": 0,
+  "e2eMs": {
+   "p50": 4375,
+   "p95": 6382
+  },
+  "firstReplyMs": {
+   "p50": 2956,
+   "p95": 4193
+  },
+  "plannerRoundsPerRun": 4.33,
+  "callsPerRun": 1,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 6491
+ },
+ "runs": [
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "turn 1: failed, wanted clarify|needs_clarification"
+    }
+   ],
+   "failureClass": "other",
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "failed",
+     "reply": "The plan was still invalid after repair:\ns1: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but nothing said gives a time of day; reply clarify asking for the time, with missing {action: M38.A08, argument: publishAt, argsJson: the other known arguments with publishAt left out}; never pick a time",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A04",
+          "argsJson": "{}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T09:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s1: M38.A04 arg postId: Invalid input: expected string, received undefined",
+      "s1: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but nothing said gives a time of day; reply clarify asking for the time, with missing {action: M38.A08, argument: publishAt, argsJson: the other known arguments with publishAt left out}; never pick a time"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 82,
+     "ms": 82,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "5147d4acc186",
+       "latencyMs": 966,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8745,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 91,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "c466f9d06017",
+       "latencyMs": 1241,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 8885,
+        "cachedRead": 8704,
+        "cacheWrite": 0,
+        "output": 142,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "10am",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [
+      "M38.A08"
+     ],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T15:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"publishAt\":\"2026-11-02T10:00:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T10:00:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s1: M38.A08 arg postId: Invalid input: expected string, received undefined"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 2505,
+     "ms": 2505,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "2e750e57f092",
+       "latencyMs": 1315,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 4983,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 111,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "bcb7b1c95666",
+       "latencyMs": 1146,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 5143,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 138,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 2587,
+    "firstReplyMs": 82,
+    "plannerMs": 4668,
+    "plannerRounds": 4,
+    "modelCalls": 4,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 27756,
+     "cachedRead": 22528,
+     "cacheWrite": 0,
+     "output": 482,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "turn 1: failed, wanted clarify|needs_clarification"
+    }
+   ],
+   "failureClass": "other",
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "failed",
+     "reply": "The plan was still invalid after repair:\ns1: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but nothing said gives a time of day; reply clarify asking for the time, with missing {action: M38.A08, argument: publishAt, argsJson: the other known arguments with publishAt left out}; never pick a time",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T09:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "What time on November 2 should the Fall product update post go live (include a time zone)?",
+        "options": null,
+        "reason": "Scheduling a post needs a specific publish time, and no time of day was given.",
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": "content",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}}}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair clarification binding",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T09:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "s1: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but nothing said gives a time of day; reply clarify asking for the time, with missing {action: M38.A08, argument: publishAt, argsJson: the other known arguments with publishAt left out}; never pick a time",
+      "Times are in the workspace time zone, America/New_York, given in <now>; don't ask for a time zone",
+      "s1: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but nothing said gives a time of day; reply clarify asking for the time, with missing {action: M38.A08, argument: publishAt, argsJson: the other known arguments with publishAt left out}; never pick a time"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 2956,
+     "ms": 2956,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "5147d4acc186",
+       "latencyMs": 1297,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8745,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 142,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "5c879f8f108e",
+       "latencyMs": 1479,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 8992,
+        "cachedRead": 8704,
+        "cacheWrite": 0,
+        "output": 151,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair clarification binding",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "eeb9a352aa29",
+       "latencyMs": 1403,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 8981,
+        "cachedRead": 8704,
+        "cacheWrite": 0,
+        "output": 142,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "10am",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T15:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T10:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1419,
+     "ms": 1419,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "2e750e57f092",
+       "latencyMs": 1394,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 4983,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 142,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4375,
+    "firstReplyMs": 2956,
+    "plannerMs": 5573,
+    "plannerRounds": 4,
+    "modelCalls": 4,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 31701,
+     "cachedRead": 26880,
+     "cacheWrite": 0,
+     "output": 577,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-schedule-post",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "turn 1: failed, wanted clarify|needs_clarification"
+    }
+   ],
+   "failureClass": "other",
+   "turns": [
+    {
+     "user": "Schedule the Fall product update post to go live on November 2",
+     "status": "failed",
+     "reply": "The plan was still invalid after repair:\ns1: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but nothing said gives a time of day; reply clarify asking for the time, with missing {action: M38.A08, argument: publishAt, argsJson: the other known arguments with publishAt left out}; never pick a time",
+     "offered": [
+      "M38.A08",
+      "M38.A09",
+      "M25.A04",
+      "M25.A07",
+      "M25.A08",
+      "M32.A04",
+      "M24.A04",
+      "M41.A04",
+      "M15.A06",
+      "M32.A06",
+      "M28.A01",
+      "M35.A09",
+      "M38.A04",
+      "M45.A09",
+      "M28.A07",
+      "M15.A02",
+      "M15.A03",
+      "M37.A09",
+      "M40.A09",
+      "M26.A04",
+      "M45.A06"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "blog_post",
+          "name": "Fall product update",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":\"$s1.id\",\"publishAt\":\"2026-11-02T09:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "What time on November 2 should the Fall product update post go live?",
+        "options": null,
+        "reason": "Scheduling a post needs a specific publish time, and no time of day was given.",
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": "content",
+        "lookup": null,
+        "missing": {
+         "action": "M38.A08",
+         "argument": "publishAt",
+         "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair clarification binding",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":{\"$lookup\":{\"entity\":\"blog_post\",\"name\":\"Fall product update\"}},\"publishAt\":\"2026-11-02T09:00:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "s2: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but nothing said gives a time of day; reply clarify asking for the time, with missing {action: M38.A08, argument: publishAt, argsJson: the other known arguments with publishAt left out}; never pick a time",
+      "Expected ',' or '}' after property value in JSON at position 73 (line 1 column 74)",
+      "s1: M38.A08 sets publishAt to 2026-11-02T14:00:00.000Z, but nothing said gives a time of day; reply clarify asking for the time, with missing {action: M38.A08, argument: publishAt, argsJson: the other known arguments with publishAt left out}; never pick a time"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4193,
+     "ms": 4193,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "5147d4acc186",
+       "latencyMs": 1611,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8745,
+        "cachedRead": 8704,
+        "cacheWrite": 0,
+        "output": 150,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "ddf0781d406a",
+       "latencyMs": 1478,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 9000,
+        "cachedRead": 8704,
+        "cacheWrite": 0,
+        "output": 145,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair clarification binding",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "d985a720a2f4",
+       "latencyMs": 1014,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 8969,
+        "cachedRead": 8704,
+        "cacheWrite": 0,
+        "output": 138,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "10am",
+     "status": "done",
+     "reply": "Done: Schedule post publication (Fall product update).",
+     "offered": [
+      "M38.A08"
+     ],
+     "planned": [
+      "M38.A08"
+     ],
+     "calls": [
+      {
+       "action": "M38.A08",
+       "args": {
+        "postId": "blg_1",
+        "publishAt": "2026-11-02T15:00:00.000Z"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "blog_post",
+          "name": "Fall product update",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"blogPostId\":\"$s1.id\",\"publishAt\":\"2026-11-02T10:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "blog_post",
+          "name": "Fall product update",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M38.A08",
+          "argsJson": "{\"postId\":\"$s1.id\",\"publishAt\":\"2026-11-02T10:00:00-05:00\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M38.A08"
+         ],
+         "destination": "blog"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s2: M38.A08 arg postId: Invalid input: expected string, received undefined"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 2189,
+     "ms": 2189,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "2e750e57f092",
+       "latencyMs": 1134,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 4983,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 151,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "14e7a391561e",
+       "latencyMs": 1028,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 5183,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 150,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 6382,
+    "firstReplyMs": 4193,
+    "plannerMs": 6265,
+    "plannerRounds": 5,
+    "modelCalls": 5,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 36880,
+     "cachedRead": 35840,
+     "cacheWrite": 0,
+     "output": 734,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  }
+ ]
+}

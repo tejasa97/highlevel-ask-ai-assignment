@@ -1,0 +1,862 @@
+{
+ "summary": {
+  "label": "sarahs-merged",
+  "planner": "qwen",
+  "model": "deepseek-v4.1-flash-1017",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "8cfe9190f91a",
+  "tier": "strong",
+  "scenarios": 1,
+  "repeat": 2,
+  "runs": 2,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 50,
+  "allPass": 0,
+  "measured": 1,
+  "flaky": 1,
+  "e2eMs": {
+   "p50": 3598,
+   "p95": 3598
+  },
+  "firstReplyMs": {
+   "p50": 62,
+   "p95": 62
+  },
+  "plannerRoundsPerRun": 5,
+  "callsPerRun": 1.5,
+  "clarified": {
+   "runs": 1,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 3688
+ },
+ "runs": [
+  {
+   "id": "merge-two-sarahs",
+   "category": "ambiguous",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Merge the two Sarah Johnson contacts",
+     "status": "clarify",
+     "reply": "More than one contact matches \"Sarah Johnson\": Sarah Johnson (sarah.johnson@brightside.example, +15550100001, Brightside), Sarah Johnson (sjohnson@gmail.example, +15550100001). Which one is the contact that stays?",
+     "offered": [
+      "M02.A09",
+      "M01.A06",
+      "M08.A09",
+      "M01.A09",
+      "M02.A06",
+      "M01.A01",
+      "M01.A05",
+      "M02.A07",
+      "M01.A07",
+      "M01.A03",
+      "M47.A09",
+      "M07.A06",
+      "M02.A05",
+      "M01.A02",
+      "M02.A10",
+      "M21.A06",
+      "M07.A03"
+     ],
+     "planned": [],
+     "calls": [
+      {
+       "action": "M01.A03",
+       "args": {
+        "query": "Sarah Johnson"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "op",
+          "op": "forEach",
+          "in": [
+           "ct_placeholder"
+          ],
+          "whereJson": null,
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": "choice",
+        "lookup": null,
+        "missing": {
+         "action": "M01.A06",
+         "argument": "keepId",
+         "argsJson": "{\"keepId\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"},\"duplicateId\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"}}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M01.A03",
+          "argsJson": "{\"query\":\"Sarah Johnson\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M01.A06",
+          "argsJson": "{\"keepId\":\"ct_31\",\"duplicateId\":\"ct_32\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s1: forEach needs at least one call in \"do\"; it runs actions, it does not construct a list. Put action/argsJson calls in \"do\"."
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 62,
+     "ms": 62,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "7e8d939b3e02",
+       "latencyMs": 1223,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8670,
+        "cachedRead": 8448,
+        "cacheWrite": 0,
+        "output": 167,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "55b630ecd6a6",
+       "latencyMs": 911,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 8901,
+        "cachedRead": 8448,
+        "cacheWrite": 0,
+        "output": 99,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "05538a641017",
+       "latencyMs": 1109,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9019,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 111,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "Keep the Brightside one",
+     "status": "done",
+     "reply": "Done: Merge duplicate contacts.",
+     "offered": [
+      "M02.A09",
+      "M01.A06",
+      "M08.A09",
+      "M01.A09",
+      "M01.A05",
+      "M02.A06",
+      "M01.A01",
+      "M02.A05",
+      "M02.A07",
+      "M01.A07",
+      "M07.A06",
+      "M21.A07",
+      "M01.A02",
+      "M06.A01",
+      "M12.A03",
+      "M01.A03",
+      "M21.A06",
+      "M07.A03",
+      "M12.A07"
+     ],
+     "planned": [
+      "M01.A06"
+     ],
+     "calls": [
+      {
+       "action": "M01.A06",
+       "args": {
+        "keepId": "ct_31",
+        "duplicateId": "ct_32"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M01.A06",
+          "argsJson": "{\"keepId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\",\"where\":{\"email\":\"sarah.johnson@brightside.example\"}}},\"duplicateId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\",\"where\":{\"email\":\"sjohnson@gmail.example\"}}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 1405,
+     "ms": 1409,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "e0664932d56f",
+       "latencyMs": 1356,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9409,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 175,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s1",
+       "planHash": "2fa91ea06fef720c",
+       "targetsHash": "6472c32d70caa012",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M01.A06",
+         "name": "Merge duplicate contacts",
+         "args": {
+          "keepId": "ct_31",
+          "duplicateId": "ct_32"
+         }
+        }
+       ],
+       "identities": [
+        {
+         "entity": "contact",
+         "id": "ct_31",
+         "name": "Sarah Johnson",
+         "text": "Sarah Johnson",
+         "provenance": "exact-unique",
+         "matchReason": "exact-name",
+         "updatedAt": "2026-08-22T11:00:00.000Z",
+         "fingerprint": "1e9c57b15d41d66d",
+         "where": {
+          "email": "sarah.johnson@brightside.example"
+         }
+        },
+        {
+         "entity": "contact",
+         "id": "ct_32",
+         "name": "Sarah Johnson",
+         "text": "Sarah Johnson",
+         "provenance": "exact-unique",
+         "matchReason": "exact-name",
+         "updatedAt": "2026-10-11T15:00:00.000Z",
+         "fingerprint": "0e58b7b86dd4718a",
+         "where": {
+          "email": "sjohnson@gmail.example",
+          "otherThan": "ct_31"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1471,
+    "firstReplyMs": 62,
+    "plannerMs": 4599,
+    "plannerRounds": 4,
+    "modelCalls": 4,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 35999,
+     "cachedRead": 21504,
+     "cacheWrite": 0,
+     "output": 552,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "merge-two-sarahs",
+   "category": "ambiguous",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "status",
+     "detail": "clarify, wanted done"
+    },
+    {
+     "kind": "state",
+     "detail": "SELECT json_extract(data,'$.status') FROM contacts WHERE id='ct_32' → \"active\", wanted \"merged\""
+    }
+   ],
+   "failureClass": "clarification",
+   "turns": [
+    {
+     "user": "Merge the two Sarah Johnson contacts",
+     "status": "clarify",
+     "reply": "I found 2 contact records named Sarah Johnson. Which one is the contact that stays?",
+     "offered": [
+      "M02.A09",
+      "M01.A06",
+      "M08.A09",
+      "M01.A09",
+      "M02.A06",
+      "M01.A01",
+      "M01.A05",
+      "M02.A07",
+      "M01.A07",
+      "M01.A03",
+      "M47.A09",
+      "M07.A06",
+      "M02.A05",
+      "M01.A02",
+      "M02.A10",
+      "M21.A06",
+      "M07.A03"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "There are two Sarah Johnson contacts — which one should be kept, and which should be merged away?",
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": "choice",
+        "lookup": null,
+        "missing": {
+         "action": "M01.A06",
+         "argument": "keepId",
+         "argsJson": "{\"keepId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"}},\"duplicateId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"}}}"
+        }
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 48,
+     "ms": 48,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "7e8d939b3e02",
+       "latencyMs": 1896,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8670,
+        "cachedRead": 4864,
+        "cacheWrite": 0,
+        "output": 157,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "Keep the Brightside one",
+     "status": "clarify",
+     "reply": "I found 2 contact records named Sarah Johnson. Which one is the contact that stays?",
+     "offered": [
+      "M02.A09",
+      "M01.A06",
+      "M08.A09",
+      "M01.A09",
+      "M02.A06",
+      "M01.A01",
+      "M01.A05",
+      "M02.A07",
+      "M01.A07",
+      "M01.A03",
+      "M47.A09",
+      "M07.A06",
+      "M02.A05",
+      "M01.A02",
+      "M02.A10",
+      "M21.A06",
+      "M07.A03",
+      "M26.A10",
+      "M29.A01",
+      "M26.A09",
+      "M45.A01",
+      "M27.A01",
+      "M29.A07",
+      "M11.A03",
+      "M25.A05",
+      "M31.A10",
+      "M14.A05",
+      "M29.A06",
+      "M11.A02"
+     ],
+     "planned": [],
+     "calls": [
+      {
+       "action": "M01.A03",
+       "args": {
+        "query": "Sarah Johnson"
+       }
+      }
+     ],
+     "plannerRounds": 5,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "Which Sarah Johnson contact should stay? They have different companies.",
+        "options": null,
+        "reason": "Two contacts are named Sarah Johnson, so the one to keep needs to be picked from the records themselves.",
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": "choice",
+        "lookup": null,
+        "missing": {
+         "action": "M01.A06",
+         "argument": "keepId",
+         "argsJson": "{\"keepId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"}},\"duplicateId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"}}}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after identity check",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M01.A03",
+          "argsJson": "{\"query\":\"Sarah Johnson\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M01.A06",
+          "argsJson": "{\"keepId\":\"ct_31\",\"duplicateId\":\"ct_32\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "Which Sarah Johnson should be the contact that stays?",
+        "options": [
+         "Sarah Johnson — sarah.johnson@brightside.example, Brightside",
+         "Sarah Johnson — sjohnson@gmail.example, no company"
+        ],
+        "reason": "Merging two contacts needs to know which record to keep; the other is merged into it and can't be restored.",
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": "choice",
+        "lookup": null,
+        "missing": {
+         "action": "M01.A06",
+         "argument": "keepId",
+         "argsJson": "{\"keepId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"}},\"duplicateId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"}}"
+        }
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair clarification binding",
+       "reply": {
+        "type": "clarify",
+        "steps": null,
+        "question": "Which Sarah Johnson should be the contact that stays?",
+        "options": [
+         "Sarah Johnson — sarah.johnson@brightside.example, Brightside",
+         "Sarah Johnson — sjohnson@gmail.example, no company"
+        ],
+        "reason": "Merging two contacts needs to know which record to keep; the other is merged into it and can't be restored.",
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M01.A06"
+         ],
+         "destination": null
+        },
+        "clarification": "choice",
+        "lookup": null,
+        "missing": {
+         "action": "M01.A06",
+         "argument": "keepId",
+         "argsJson": "{\"keepId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"}},\"duplicateId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Sarah Johnson\"}}}"
+        }
+       }
+      }
+     ],
+     "compileErrors": [
+      "Expected ',' or '}' after property value in JSON at position 135 (line 1 column 136)"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 50,
+     "ms": 3550,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "71b4612a6184",
+       "latencyMs": 1232,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8698,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 169,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after identity check",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "9f34dce2a84a",
+       "latencyMs": 1069,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8780,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 99,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "46d368e638f2",
+       "latencyMs": 937,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9100,
+        "cachedRead": 8704,
+        "cacheWrite": 0,
+        "output": 111,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "416f94c6a4d8",
+       "latencyMs": 1893,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9848,
+        "cachedRead": 0,
+        "cacheWrite": 0,
+        "output": 198,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair clarification binding",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3c58fbb6e791",
+       "promptHash": "4be2c8834174",
+       "latencyMs": 1521,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 10125,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 199,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "clarified": {
+      "question": "More than one contact matches \"Sarah Johnson\": Sarah Johnson (sarah.johnson@brightside.example, +15550100001, Brightside), Sarah Johnson (sjohnson@gmail.example, +15550100001). Which one is the contact that stays?",
+      "answer": "That's everything I have. Please go ahead with what I asked, using sensible defaults for anything I didn't say."
+     }
+    }
+   ],
+   "metrics": {
+    "ms": 3598,
+    "firstReplyMs": 48,
+    "plannerMs": 8548,
+    "plannerRounds": 6,
+    "modelCalls": 6,
+    "calls": 1,
+    "clarifications": 1,
+    "usage": {
+     "input": 55221,
+     "cachedRead": 26880,
+     "cacheWrite": 0,
+     "output": 933,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  }
+ ]
+}

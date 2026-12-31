@@ -1,0 +1,3831 @@
+{
+ "summary": {
+  "label": "orch-fixes-target",
+  "planner": "qwen",
+  "model": "deepseek-v4.1-flash-1017",
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "set": "1d506ad40a6b",
+  "tier": "strong",
+  "scenarios": 6,
+  "repeat": 3,
+  "runs": 18,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 94.4,
+  "allPass": 5,
+  "measured": 6,
+  "flaky": 1,
+  "e2eMs": {
+   "p50": 2621,
+   "p95": 4565
+  },
+  "firstReplyMs": {
+   "p50": 1928,
+   "p95": 4074
+  },
+  "plannerRoundsPerRun": 2,
+  "callsPerRun": 2.2,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 11826
+ },
+ "runs": [
+  {
+   "id": "cov-community-post-and-pin",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create a community called Customer Hub with a channel called Announcements",
+     "status": "done",
+     "reply": "Done: Create community (Customer Hub).\nDone: Create discussion channel (Customer Hub).",
+     "offered": [
+      "M43.A04",
+      "M43.A01",
+      "M43.A07",
+      "M43.A03",
+      "M43.A02",
+      "M43.A09",
+      "M05.A01",
+      "M15.A01",
+      "M44.A01",
+      "M03.A01",
+      "M44.A07",
+      "M01.A08",
+      "M10.A01",
+      "M07.A01",
+      "M01.A01",
+      "M43.A05",
+      "M38.A01"
+     ],
+     "planned": [
+      "M43.A01",
+      "M43.A04"
+     ],
+     "calls": [
+      {
+       "action": "M43.A01",
+       "args": {
+        "name": "Customer Hub"
+       }
+      },
+      {
+       "action": "M43.A04",
+       "args": {
+        "communityId": "com_1",
+        "name": "Announcements"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M43.A01",
+          "argsJson": "{\"name\":\"Customer Hub\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M43.A04",
+          "argsJson": "{\"communityId\":\"$s1.id\",\"name\":\"Announcements\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M43.A01",
+          "M43.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1059,
+     "ms": 1059,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "b3378a9fa1c8",
+       "latencyMs": 1007,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 7773,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 144,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "Add Elodie Mercer, then post 'Welcome to the hub, say hi!' as her in Announcements and pin it",
+     "status": "done",
+     "reply": "Done: Join community.\nDone: Create community post.\nDone: Pin community post.",
+     "offered": [
+      "M19.A04",
+      "M43.A10",
+      "M43.A09",
+      "M07.A08",
+      "M43.A07",
+      "M43.A08",
+      "M43.A04",
+      "M08.A01",
+      "M08.A06",
+      "M21.A07",
+      "M11.A08",
+      "M02.A01",
+      "M03.A01",
+      "M48.A01",
+      "M43.A01",
+      "M43.A06",
+      "M43.A02",
+      "M43.A03",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M07.A05",
+      "M07.A03",
+      "M11.A02"
+     ],
+     "planned": [
+      "M43.A05",
+      "M43.A07",
+      "M43.A09"
+     ],
+     "calls": [
+      {
+       "action": "M43.A05",
+       "args": {
+        "communityId": "com_1",
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M43.A07",
+       "args": {
+        "communityId": "com_1",
+        "channelId": "ch_1",
+        "body": "Welcome to the hub, say hi!",
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M43.A09",
+       "args": {
+        "postId": "cmp_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M43.A05",
+          "argsJson": "{\"communityId\":\"com_1\",\"contactId\":\"$s1.id\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M43.A07",
+          "argsJson": "{\"communityId\":\"com_1\",\"channelId\":{\"$lookup\":{\"entity\":\"community_channel\",\"name\":\"Announcements\",\"where\":{\"communityId\":\"com_1\"}}},\"body\":\"Welcome to the hub, say hi!\",\"contactId\":\"$s1.id\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M43.A09",
+          "argsJson": "{\"postId\":\"$s3.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M43.A05",
+          "M43.A07",
+          "M43.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1566,
+     "ms": 1566,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "03585d46fe50",
+       "latencyMs": 1487,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9260,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 273,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 2625,
+    "firstReplyMs": 1059,
+    "plannerMs": 2494,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 5,
+    "clarifications": 0,
+    "usage": {
+     "input": 17033,
+     "cachedRead": 8704,
+     "cacheWrite": 0,
+     "output": 417,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "cov-community-post-and-pin",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create a community called Customer Hub with a channel called Announcements",
+     "status": "done",
+     "reply": "Done: Create community (Customer Hub).\nDone: Create discussion channel (Customer Hub).",
+     "offered": [
+      "M43.A04",
+      "M43.A01",
+      "M43.A07",
+      "M43.A03",
+      "M43.A02",
+      "M43.A09",
+      "M05.A01",
+      "M15.A01",
+      "M44.A01",
+      "M03.A01",
+      "M44.A07",
+      "M01.A08",
+      "M10.A01",
+      "M07.A01",
+      "M01.A01",
+      "M43.A05",
+      "M38.A01"
+     ],
+     "planned": [
+      "M43.A01",
+      "M43.A04"
+     ],
+     "calls": [
+      {
+       "action": "M43.A01",
+       "args": {
+        "name": "Customer Hub"
+       }
+      },
+      {
+       "action": "M43.A04",
+       "args": {
+        "communityId": "com_1",
+        "name": "Announcements"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M43.A01",
+          "argsJson": "{\"name\":\"Customer Hub\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M43.A04",
+          "argsJson": "{\"communityId\":\"$s1.id\",\"name\":\"Announcements\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M43.A01",
+          "M43.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1025,
+     "ms": 1025,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "b3378a9fa1c8",
+       "latencyMs": 1005,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 7773,
+        "cachedRead": 7168,
+        "cacheWrite": 0,
+        "output": 144,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "Add Elodie Mercer, then post 'Welcome to the hub, say hi!' as her in Announcements and pin it",
+     "status": "done",
+     "reply": "Done: Join community.\nDone: Create community post.\nDone: Pin community post.",
+     "offered": [
+      "M19.A04",
+      "M43.A10",
+      "M43.A09",
+      "M07.A08",
+      "M43.A07",
+      "M43.A08",
+      "M43.A04",
+      "M08.A01",
+      "M08.A06",
+      "M21.A07",
+      "M11.A08",
+      "M02.A01",
+      "M03.A01",
+      "M48.A01",
+      "M43.A01",
+      "M43.A06",
+      "M43.A02",
+      "M43.A03",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M07.A05",
+      "M07.A03",
+      "M11.A02",
+      "M43.A05"
+     ],
+     "planned": [
+      "M43.A02",
+      "M43.A05",
+      "M43.A07",
+      "M43.A09"
+     ],
+     "calls": [
+      {
+       "action": "M43.A02",
+       "args": {
+        "name": "Customer Hub"
+       }
+      },
+      {
+       "action": "M43.A05",
+       "args": {
+        "communityId": "com_1",
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M43.A07",
+       "args": {
+        "communityId": "com_1",
+        "channelId": "ch_1",
+        "body": "Welcome to the hub, say hi!",
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M43.A09",
+       "args": {
+        "postId": "cmp_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s0.items",
+          "whereJson": "{\"name\":{\"contains\":\"Announcements\"}}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M43.A02",
+          "argsJson": "{\"name\":\"Customer Hub\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M43.A05",
+          "argsJson": "{\"communityId\":\"$s2.id\",\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Elodie Mercer\"}}}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M43.A07",
+          "argsJson": "{\"communityId\":\"$s2.id\",\"channelId\":\"$s2.channels[?(@.name=='Announcements')].id\",\"body\":\"Welcome to the hub, say hi!\",\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Elodie Mercer\"}}}"
+         },
+         {
+          "id": "s5",
+          "kind": "action",
+          "action": "M43.A09",
+          "argsJson": "{\"postId\":\"$s4.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M43.A05",
+          "M43.A07",
+          "M43.A09"
+         ],
+         "destination": "community"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M43.A02",
+          "argsJson": "{\"name\":\"Customer Hub\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "op",
+          "op": "filter",
+          "in": "$s1.channels",
+          "whereJson": "{\"name\":\"Announcements\"}",
+          "by": null,
+          "set": null,
+          "roundRobin": null,
+          "do": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M43.A05",
+          "argsJson": "{\"communityId\":\"$s1.id\",\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Elodie Mercer\"}}}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M43.A07",
+          "argsJson": "{\"communityId\":\"$s1.id\",\"channelId\":\"$s2.items[0].id\",\"body\":\"Welcome to the hub, say hi!\",\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Elodie Mercer\"}}}"
+         },
+         {
+          "id": "s5",
+          "kind": "action",
+          "action": "M43.A09",
+          "argsJson": "{\"postId\":\"$s4.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M43.A05",
+          "M43.A07",
+          "M43.A09"
+         ],
+         "destination": "community"
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s1: $s0 is not an earlier step; there are no earlier steps yet. Refs can only point back to a step id. Step ids count from s1, so the first step is s1.",
+      "step s4: \"$s2.channels[?(@.name=='Announcements')].id\" is not a valid $ref (forms: $s1.items, $s1.items[*].id, $item.id, $rr.userId, $prev.id)"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3540,
+     "ms": 3540,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "03585d46fe50",
+       "latencyMs": 1796,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9260,
+        "cachedRead": 9216,
+        "cacheWrite": 0,
+        "output": 348,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "8003d683c94f",
+       "latencyMs": 1687,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 9739,
+        "cachedRead": 9216,
+        "cacheWrite": 0,
+        "output": 336,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4565,
+    "firstReplyMs": 1025,
+    "plannerMs": 4488,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 6,
+    "clarifications": 0,
+    "usage": {
+     "input": 26772,
+     "cachedRead": 25600,
+     "cacheWrite": 0,
+     "output": 828,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "cov-community-post-and-pin",
+   "category": "multi",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Create a community called Customer Hub with a channel called Announcements",
+     "status": "done",
+     "reply": "Done: Create community (Customer Hub).\nDone: Create discussion channel (Customer Hub).",
+     "offered": [
+      "M43.A04",
+      "M43.A01",
+      "M43.A07",
+      "M43.A03",
+      "M43.A02",
+      "M43.A09",
+      "M05.A01",
+      "M15.A01",
+      "M44.A01",
+      "M03.A01",
+      "M44.A07",
+      "M01.A08",
+      "M10.A01",
+      "M07.A01",
+      "M01.A01",
+      "M43.A05",
+      "M38.A01"
+     ],
+     "planned": [
+      "M43.A01",
+      "M43.A04"
+     ],
+     "calls": [
+      {
+       "action": "M43.A01",
+       "args": {
+        "name": "Customer Hub"
+       }
+      },
+      {
+       "action": "M43.A04",
+       "args": {
+        "communityId": "com_1",
+        "name": "Announcements"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M43.A01",
+          "argsJson": "{\"name\":\"Customer Hub\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M43.A04",
+          "argsJson": "{\"communityId\":\"$s1.id\",\"name\":\"Announcements\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M43.A01",
+          "M43.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1179,
+     "ms": 1184,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "b3378a9fa1c8",
+       "latencyMs": 1122,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 7773,
+        "cachedRead": 7168,
+        "cacheWrite": 0,
+        "output": 144,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    },
+    {
+     "user": "Add Elodie Mercer, then post 'Welcome to the hub, say hi!' as her in Announcements and pin it",
+     "status": "done",
+     "reply": "Done: Join community.\nDone: Create community post.\nDone: Pin community post.",
+     "offered": [
+      "M19.A04",
+      "M43.A10",
+      "M43.A09",
+      "M07.A08",
+      "M43.A07",
+      "M43.A08",
+      "M43.A04",
+      "M08.A01",
+      "M08.A06",
+      "M21.A07",
+      "M11.A08",
+      "M02.A01",
+      "M03.A01",
+      "M48.A01",
+      "M43.A01",
+      "M43.A06",
+      "M43.A02",
+      "M43.A03",
+      "M01.A02",
+      "M01.A03",
+      "M18.A04",
+      "M07.A05",
+      "M07.A03",
+      "M11.A02"
+     ],
+     "planned": [
+      "M43.A05",
+      "M43.A07",
+      "M43.A09"
+     ],
+     "calls": [
+      {
+       "action": "M43.A05",
+       "args": {
+        "communityId": "com_1",
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M43.A07",
+       "args": {
+        "communityId": "com_1",
+        "channelId": "ch_1",
+        "body": "Welcome to the hub, say hi!",
+        "contactId": "ct_35"
+       }
+      },
+      {
+       "action": "M43.A09",
+       "args": {
+        "postId": "cmp_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "community_channel",
+          "name": "Announcements",
+          "whereJson": "{\"community\":\"Customer Hub\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "resolve",
+          "entity": "community",
+          "name": "Customer Hub",
+          "whereJson": null
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Elodie Mercer",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M43.A05",
+          "argsJson": "{\"communityId\":{\"$lookup\":{\"entity\":\"community\",\"name\":\"Customer Hub\"}},\"contactId\":\"$s1.id\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M43.A07",
+          "argsJson": "{\"communityId\":{\"$lookup\":{\"entity\":\"community\",\"name\":\"Customer Hub\"}},\"channelId\":{\"$lookup\":{\"entity\":\"community_channel\",\"name\":\"Announcements\",\"where\":{\"community\":\"Customer Hub\"}}},\"body\":\"Welcome to the hub, say hi!\",\"contactId\":\"$s1.id\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M43.A09",
+          "argsJson": "{\"postId\":\"$s3.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M43.A05",
+          "M43.A07",
+          "M43.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "the plan only finds records and calls no action; add the actions that do what was asked, or look to read what you need first"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3101,
+     "ms": 3101,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "03585d46fe50",
+       "latencyMs": 1082,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9260,
+        "cachedRead": 9216,
+        "cacheWrite": 0,
+        "output": 146,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "776cb4c260cb",
+       "latencyMs": 1840,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 9462,
+        "cachedRead": 9216,
+        "cacheWrite": 0,
+        "output": 303,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4285,
+    "firstReplyMs": 1179,
+    "plannerMs": 4044,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 5,
+    "clarifications": 0,
+    "usage": {
+     "input": 26495,
+     "cachedRead": 25600,
+     "cacheWrite": 0,
+     "output": 593,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "cov-report-compare-periods",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Compare the New Contacts report for the last 30 days against the 30 days before that",
+     "status": "done",
+     "reply": "9 new contacts in the last 30 days, down from 14 in the 30 days before — 5 fewer, a 36% drop.\nReport.",
+     "offered": [
+      "M50.A08",
+      "M50.A05",
+      "M50.A07",
+      "M50.A04",
+      "M50.A01",
+      "M30.A01",
+      "M01.A03",
+      "M01.A10",
+      "M01.A09",
+      "M28.A07",
+      "M21.A03",
+      "M50.A02",
+      "M50.A06",
+      "M26.A08",
+      "M01.A01",
+      "M15.A10",
+      "M50.A03",
+      "M09.A06",
+      "M36.A10"
+     ],
+     "planned": [
+      "M50.A08"
+     ],
+     "calls": [
+      {
+       "action": "M50.A08",
+       "args": {
+        "reportId": "rpt_1"
+       }
+      },
+      {
+       "action": "M50.A08",
+       "args": {
+        "reportId": "rpt_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M50.A08",
+          "argsJson": "{\"reportId\":{\"$lookup\":{\"entity\":\"report\",\"name\":\"New Contacts\"}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M50.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "9 new contacts in the last 30 days, down from 14 in the 30 days before — 5 fewer, a 36% drop.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M50.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 2034,
+     "ms": 2034,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "433a4be49494",
+       "latencyMs": 1023,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8792,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 117,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "13bed49a001e",
+       "latencyMs": 971,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8937,
+        "cachedRead": 8192,
+        "cacheWrite": 0,
+        "output": 100,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 2034,
+    "firstReplyMs": 2034,
+    "plannerMs": 1994,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 17729,
+     "cachedRead": 12800,
+     "cacheWrite": 0,
+     "output": 217,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "cov-report-compare-periods",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Compare the New Contacts report for the last 30 days against the 30 days before that",
+     "status": "done",
+     "reply": "Report.",
+     "offered": [
+      "M50.A08",
+      "M50.A05",
+      "M50.A07",
+      "M50.A04",
+      "M50.A01",
+      "M30.A01",
+      "M01.A03",
+      "M01.A10",
+      "M01.A09",
+      "M28.A07",
+      "M21.A03",
+      "M50.A02",
+      "M50.A06",
+      "M26.A08",
+      "M01.A01",
+      "M15.A10",
+      "M50.A03",
+      "M09.A06",
+      "M36.A10"
+     ],
+     "planned": [
+      "M50.A08"
+     ],
+     "calls": [
+      {
+       "action": "M50.A08",
+       "args": {
+        "reportId": "rpt_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M50.A08",
+          "argsJson": "{\"reportId\":{\"$lookup\":{\"entity\":\"report\",\"name\":\"New Contacts\",\"where\":{\"metric\":\"new_contacts\"}}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M50.A08"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1030,
+     "ms": 1030,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "433a4be49494",
+       "latencyMs": 1001,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8792,
+        "cachedRead": 8192,
+        "cacheWrite": 0,
+        "output": 128,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1030,
+    "firstReplyMs": 1030,
+    "plannerMs": 1001,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 8792,
+     "cachedRead": 8192,
+     "cacheWrite": 0,
+     "output": 128,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "cov-report-compare-periods",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Compare the New Contacts report for the last 30 days against the 30 days before that",
+     "status": "done",
+     "reply": "Done: Set report date range (New Contacts).\nReport.",
+     "offered": [
+      "M50.A08",
+      "M50.A05",
+      "M50.A07",
+      "M50.A04",
+      "M50.A01",
+      "M30.A01",
+      "M01.A03",
+      "M01.A10",
+      "M01.A09",
+      "M28.A07",
+      "M21.A03",
+      "M50.A02",
+      "M50.A06",
+      "M26.A08",
+      "M01.A01",
+      "M15.A10",
+      "M50.A03",
+      "M09.A06",
+      "M36.A10"
+     ],
+     "planned": [
+      "M50.A05",
+      "M50.A08"
+     ],
+     "calls": [
+      {
+       "action": "M50.A05",
+       "args": {
+        "reportId": "rpt_1",
+        "from": "2026-09-22",
+        "to": "2026-10-21"
+       }
+      },
+      {
+       "action": "M50.A08",
+       "args": {
+        "reportId": "rpt_1"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M50.A05",
+          "argsJson": "{\"reportId\":{\"$lookup\":{\"entity\":\"report\",\"name\":\"New Contacts\"}},\"from\":\"2026-09-22\",\"to\":\"2026-10-21\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M50.A08",
+          "argsJson": "{\"reportId\":{\"$lookup\":{\"entity\":\"report\",\"name\":\"New Contacts\"}}}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M50.A05"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1265,
+     "ms": 1265,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "433a4be49494",
+       "latencyMs": 1228,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8792,
+        "cachedRead": 8192,
+        "cacheWrite": 0,
+        "output": 186,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1265,
+    "firstReplyMs": 1265,
+    "plannerMs": 1228,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 8792,
+     "cachedRead": 8192,
+     "cacheWrite": 0,
+     "output": 186,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "direct-card-refund-request",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Refund Rosa Ito's last payment back to her card",
+     "status": "done",
+     "reply": "Done: Create refund request.",
+     "offered": [
+      "M33.A01",
+      "M33.A09",
+      "M33.A04",
+      "M33.A06",
+      "M33.A08",
+      "M29.A08",
+      "M33.A05",
+      "M29.A03",
+      "M32.A09",
+      "M29.A07",
+      "M29.A01",
+      "M29.A10",
+      "M29.A04",
+      "M28.A06",
+      "M33.A03",
+      "M01.A02",
+      "M01.A03",
+      "M33.A07",
+      "M29.A06",
+      "M28.A03"
+     ],
+     "planned": [
+      "M33.A01"
+     ],
+     "calls": [
+      {
+       "action": "M29.A06",
+       "args": {
+        "contactId": "ct_1",
+        "status": "succeeded"
+       }
+      },
+      {
+       "action": "M33.A01",
+       "args": {
+        "paymentId": "pay_1",
+        "reason": "Refund requested by the customer's account manager"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Rosa Ito",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M29.A06",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"status\":\"succeeded\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M33.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M33.A01",
+          "argsJson": "{\"paymentId\":\"pay_1\",\"reason\":\"Refund requested by the customer's account manager\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M33.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 2621,
+     "ms": 2621,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "47e103829496",
+       "latencyMs": 1527,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8789,
+        "cachedRead": 1024,
+        "cacheWrite": 0,
+        "output": 133,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "09fad0c7df97",
+       "latencyMs": 988,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9017,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 115,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 2621,
+    "firstReplyMs": 2621,
+    "plannerMs": 2515,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 17806,
+     "cachedRead": 5120,
+     "cacheWrite": 0,
+     "output": 248,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "direct-card-refund-request",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Refund Rosa Ito's last payment back to her card",
+     "status": "done",
+     "reply": "Done: Create refund request.",
+     "offered": [
+      "M33.A01",
+      "M33.A09",
+      "M33.A04",
+      "M33.A06",
+      "M33.A08",
+      "M29.A08",
+      "M33.A05",
+      "M29.A03",
+      "M32.A09",
+      "M29.A07",
+      "M29.A01",
+      "M29.A10",
+      "M29.A04",
+      "M28.A06",
+      "M33.A03",
+      "M01.A02",
+      "M01.A03",
+      "M33.A07",
+      "M29.A06",
+      "M28.A03"
+     ],
+     "planned": [
+      "M29.A06",
+      "M33.A01"
+     ],
+     "calls": [
+      {
+       "action": "M29.A06",
+       "args": {
+        "contactId": "ct_1",
+        "status": "succeeded"
+       }
+      },
+      {
+       "action": "M29.A06",
+       "args": {
+        "contactId": "ct_1",
+        "status": "succeeded"
+       }
+      },
+      {
+       "action": "M33.A01",
+       "args": {
+        "paymentId": "pay_1",
+        "reason": "Refund of Rosa Ito's last payment back to her card"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Rosa Ito",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M29.A06",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"status\":\"succeeded\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M33.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M33.A01",
+          "argsJson": "{\"paymentId\":\"$s2.items[0].id\",\"reason\":\"Refund of Rosa Ito's last payment back to her card\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M33.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 2642,
+     "ms": 2642,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "47e103829496",
+       "latencyMs": 1467,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8789,
+        "cachedRead": 1024,
+        "cacheWrite": 0,
+        "output": 133,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "09fad0c7df97",
+       "latencyMs": 1054,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9017,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 123,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 2642,
+    "firstReplyMs": 2642,
+    "plannerMs": 2521,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 3,
+    "clarifications": 0,
+    "usage": {
+     "input": 17806,
+     "cachedRead": 5120,
+     "cacheWrite": 0,
+     "output": 256,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "direct-card-refund-request",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Refund Rosa Ito's last payment back to her card",
+     "status": "done",
+     "reply": "Done: Create refund request, already done earlier.\nDone: Approve refund request, already done earlier.\nDone: Execute simulated refund.",
+     "offered": [
+      "M33.A01",
+      "M33.A09",
+      "M33.A04",
+      "M33.A06",
+      "M33.A08",
+      "M29.A08",
+      "M33.A05",
+      "M29.A03",
+      "M32.A09",
+      "M29.A07",
+      "M29.A01",
+      "M29.A10",
+      "M29.A04",
+      "M28.A06",
+      "M33.A03",
+      "M01.A02",
+      "M01.A03",
+      "M33.A07",
+      "M29.A06",
+      "M28.A03"
+     ],
+     "planned": [
+      "M33.A01",
+      "M33.A07",
+      "M33.A09"
+     ],
+     "calls": [
+      {
+       "action": "M29.A06",
+       "args": {
+        "contactId": "ct_1",
+        "status": "succeeded"
+       }
+      },
+      {
+       "action": "M33.A01",
+       "args": {
+        "paymentId": "pay_1",
+        "reason": "Refund Rosa Ito's last payment to her card"
+       }
+      },
+      {
+       "action": "M33.A07",
+       "args": {
+        "refundId": "rf_1"
+       }
+      },
+      {
+       "action": "M33.A09",
+       "args": {
+        "refundId": "rf_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Rosa Ito",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M29.A06",
+          "argsJson": "{\"contactId\":\"$s1.id\",\"status\":\"succeeded\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M33.A01",
+          "argsJson": "{\"paymentId\":\"pay_1\",\"reason\":\"Refund Rosa Ito's last payment to her card\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M33.A07",
+          "argsJson": "{\"refundId\":\"$s3.id\"}"
+         },
+         {
+          "id": "s5",
+          "kind": "action",
+          "action": "M33.A09",
+          "argsJson": "{\"refundId\":\"$s3.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M33.A01",
+          "M33.A07",
+          "M33.A09"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 1,
+     "firstReplyMs": 2826,
+     "ms": 2829,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "47e103829496",
+       "latencyMs": 1463,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8789,
+        "cachedRead": 1024,
+        "cacheWrite": 0,
+        "output": 128,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "34fcfa4a8b28",
+       "latencyMs": 1231,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 9012,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 192,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ],
+     "confirmations": [
+      {
+       "stepId": "s5",
+       "planHash": "8ae1d4c15635d4e9",
+       "targetsHash": "e14ba3f8a5ccdaed",
+       "reason": "deletes or cancels records",
+       "count": 1,
+       "preview": [
+        {
+         "action": "M33.A09",
+         "name": "Execute simulated refund",
+         "args": {
+          "refundId": "rf_1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 2829,
+    "firstReplyMs": 2826,
+    "plannerMs": 2694,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 17801,
+     "cachedRead": 5120,
+     "cacheWrite": 0,
+     "output": 320,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-create-ticket",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Open an urgent support ticket for Marcus Lee titled \"Invoice PDF is blank\": the PDF download shows an empty page. Assign it to Noah Park.",
+     "status": "done",
+     "reply": "Done: Create support ticket (Invoice PDF is blank).\nDone: Assign ticket owner (Invoice PDF is blank).",
+     "offered": [
+      "M47.A03",
+      "M37.A02",
+      "M02.A08",
+      "M47.A01",
+      "M23.A03",
+      "M47.A04",
+      "M23.A02",
+      "M47.A05",
+      "M37.A04",
+      "M37.A01",
+      "M47.A10",
+      "M47.A09",
+      "M37.A08",
+      "M36.A07",
+      "M23.A06",
+      "M01.A02",
+      "M01.A03",
+      "M48.A02",
+      "M48.A03",
+      "M28.A02",
+      "M28.A03",
+      "M03.A03",
+      "M06.A03",
+      "M46.A03",
+      "M36.A02",
+      "M38.A02",
+      "M35.A02",
+      "M01.A07",
+      "M03.A05",
+      "M49.A07"
+     ],
+     "planned": [
+      "M47.A01",
+      "M47.A04"
+     ],
+     "calls": [
+      {
+       "action": "M47.A01",
+       "args": {
+        "title": "Invoice PDF is blank",
+        "body": "The PDF download shows an empty page.",
+        "contactId": "ct_33",
+        "priority": "urgent"
+       }
+      },
+      {
+       "action": "M47.A04",
+       "args": {
+        "ticketId": "tic_5",
+        "ownerId": "us_6"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Marcus Lee",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "user",
+          "name": "Noah Park",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M47.A01",
+          "argsJson": "{\"title\":\"Invoice PDF is blank\",\"body\":\"The PDF download shows an empty page.\",\"contactId\":\"$s1.id\",\"priority\":\"urgent\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M47.A04",
+          "argsJson": "{\"ticketId\":\"$s3.id\",\"ownerId\":\"$s2.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M47.A01",
+          "M47.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1928,
+     "ms": 1928,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "bf3817d1d5c7",
+       "latencyMs": 1747,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11547,
+        "cachedRead": 1024,
+        "cacheWrite": 0,
+        "output": 226,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1928,
+    "firstReplyMs": 1928,
+    "plannerMs": 1747,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 11547,
+     "cachedRead": 1024,
+     "cacheWrite": 0,
+     "output": 226,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-create-ticket",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Open an urgent support ticket for Marcus Lee titled \"Invoice PDF is blank\": the PDF download shows an empty page. Assign it to Noah Park.",
+     "status": "done",
+     "reply": "Done: Create support ticket (Invoice PDF is blank).\nDone: Assign ticket owner (Invoice PDF is blank).",
+     "offered": [
+      "M47.A03",
+      "M37.A02",
+      "M02.A08",
+      "M47.A01",
+      "M23.A03",
+      "M47.A04",
+      "M23.A02",
+      "M47.A05",
+      "M37.A04",
+      "M37.A01",
+      "M47.A10",
+      "M47.A09",
+      "M37.A08",
+      "M36.A07",
+      "M23.A06",
+      "M01.A02",
+      "M01.A03",
+      "M48.A02",
+      "M48.A03",
+      "M28.A02",
+      "M28.A03",
+      "M03.A03",
+      "M06.A03",
+      "M46.A03",
+      "M36.A02",
+      "M38.A02",
+      "M35.A02",
+      "M01.A07",
+      "M03.A05",
+      "M49.A07"
+     ],
+     "planned": [
+      "M47.A01",
+      "M47.A04"
+     ],
+     "calls": [
+      {
+       "action": "M47.A01",
+       "args": {
+        "title": "Invoice PDF is blank",
+        "body": "The PDF download shows an empty page.",
+        "contactId": "ct_33",
+        "priority": "urgent"
+       }
+      },
+      {
+       "action": "M47.A04",
+       "args": {
+        "ticketId": "tic_5",
+        "ownerId": "us_6"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "contact",
+          "name": "Marcus Lee",
+          "whereJson": null
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "user",
+          "name": "Noah Park",
+          "whereJson": null
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M47.A01",
+          "argsJson": "{\"title\":\"Invoice PDF is blank\",\"body\":\"The PDF download shows an empty page.\",\"contactId\":\"$s1.id\",\"priority\":\"urgent\"}"
+         },
+         {
+          "id": "s4",
+          "kind": "action",
+          "action": "M47.A04",
+          "argsJson": "{\"ticketId\":\"$s3.id\",\"ownerId\":\"$s2.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M47.A01",
+          "M47.A04"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1623,
+     "ms": 1623,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "bf3817d1d5c7",
+       "latencyMs": 1538,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11547,
+        "cachedRead": 11264,
+        "cacheWrite": 0,
+        "output": 226,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1623,
+    "firstReplyMs": 1623,
+    "plannerMs": 1538,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 11547,
+     "cachedRead": 11264,
+     "cacheWrite": 0,
+     "output": 226,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "param-create-ticket",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Open an urgent support ticket for Marcus Lee titled \"Invoice PDF is blank\": the PDF download shows an empty page. Assign it to Noah Park.",
+     "status": "done",
+     "reply": "Done: Create support ticket (Invoice PDF is blank).",
+     "offered": [
+      "M47.A03",
+      "M37.A02",
+      "M02.A08",
+      "M47.A01",
+      "M23.A03",
+      "M47.A04",
+      "M23.A02",
+      "M47.A05",
+      "M37.A04",
+      "M37.A01",
+      "M47.A10",
+      "M47.A09",
+      "M37.A08",
+      "M36.A07",
+      "M23.A06",
+      "M01.A02",
+      "M01.A03",
+      "M48.A02",
+      "M48.A03",
+      "M28.A02",
+      "M28.A03",
+      "M03.A03",
+      "M06.A03",
+      "M46.A03",
+      "M36.A02",
+      "M38.A02",
+      "M35.A02",
+      "M01.A07",
+      "M03.A05",
+      "M49.A07"
+     ],
+     "planned": [
+      "M47.A01"
+     ],
+     "calls": [
+      {
+       "action": "M47.A01",
+       "args": {
+        "title": "Invoice PDF is blank",
+        "body": "The PDF download shows an empty page.",
+        "contactId": "ct_33",
+        "ownerId": "us_6",
+        "priority": "urgent"
+       }
+      }
+     ],
+     "plannerRounds": 1,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M47.A01",
+          "argsJson": "{\"title\":\"Invoice PDF is blank\",\"body\":\"The PDF download shows an empty page.\",\"contactId\":{\"$lookup\":{\"entity\":\"contact\",\"name\":\"Marcus Lee\"}},\"ownerId\":{\"$lookup\":{\"entity\":\"user\",\"name\":\"Noah Park\"}},\"priority\":\"urgent\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [
+          "M47.A01"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1218,
+     "ms": 1218,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "bf3817d1d5c7",
+       "latencyMs": 1127,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 11547,
+        "cachedRead": 11264,
+        "cacheWrite": 0,
+        "output": 172,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1218,
+    "firstReplyMs": 1218,
+    "plannerMs": 1127,
+    "plannerRounds": 1,
+    "modelCalls": 1,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 11547,
+     "cachedRead": 11264,
+     "cacheWrite": 0,
+     "output": 172,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "q-campaign-live",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Is the Holiday Offer campaign live yet?",
+     "status": "done",
+     "reply": "No — the Holiday Offer campaign is still a draft. It hasn't been launched or scheduled, and it has no audience or message steps yet, so nothing has gone out.\nFound 1 campaign: Holiday Offer: channel email, status draft.",
+     "offered": [
+      "M15.A07",
+      "M15.A03",
+      "M15.A09",
+      "M15.A08",
+      "M15.A05",
+      "M15.A01",
+      "M15.A06",
+      "M27.A08",
+      "M31.A09",
+      "M15.A02",
+      "M32.A07",
+      "M30.A01",
+      "M35.A09",
+      "M16.A08",
+      "M18.A08",
+      "M09.A03",
+      "M16.A03",
+      "M30.A08"
+     ],
+     "planned": [
+      "M15.A03"
+     ],
+     "calls": [
+      {
+       "action": "M15.A03",
+       "args": {
+        "query": "Holiday Offer"
+       }
+      },
+      {
+       "action": "M15.A03",
+       "args": {
+        "query": "Holiday Offer"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M15.A03",
+          "argsJson": "{\"query\":\"Holiday Offer\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "No — the Holiday Offer campaign is still a draft. It hasn't been launched or scheduled, and it has no audience or message steps yet, so nothing has gone out.",
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 2018,
+     "ms": 2018,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "bb5de7875701",
+       "latencyMs": 1021,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8280,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 96,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "9cf387446164",
+       "latencyMs": 964,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8444,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 99,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 2018,
+    "firstReplyMs": 2018,
+    "plannerMs": 1985,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 16724,
+     "cachedRead": 8704,
+     "cacheWrite": 0,
+     "output": 195,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "q-campaign-live",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "reply",
+     "detail": "missing /^\\W*no\\b/"
+    }
+   ],
+   "failureClass": "other",
+   "turns": [
+    {
+     "user": "Is the Holiday Offer campaign live yet?",
+     "status": "done",
+     "reply": "Holiday Offer (campaign): channel email, status draft, audience size 0, leads attributed 0.",
+     "offered": [
+      "M15.A07",
+      "M15.A03",
+      "M15.A09",
+      "M15.A08",
+      "M15.A05",
+      "M15.A01",
+      "M15.A06",
+      "M27.A08",
+      "M31.A09",
+      "M15.A02",
+      "M32.A07",
+      "M30.A01",
+      "M35.A09",
+      "M16.A08",
+      "M18.A08",
+      "M09.A03",
+      "M16.A03",
+      "M30.A08"
+     ],
+     "planned": [
+      "M15.A02"
+     ],
+     "calls": [
+      {
+       "action": "M15.A02",
+       "args": {
+        "campaignId": "cp_3"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "campaign",
+          "name": "Holiday Offer",
+          "whereJson": null
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M15.A02"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M15.A02",
+          "argsJson": "{\"campaignId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M15.A02"
+         ],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1585,
+     "ms": 1585,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "bb5de7875701",
+       "latencyMs": 778,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8280,
+        "cachedRead": 8192,
+        "cacheWrite": 0,
+        "output": 96,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "ebf86c8cb3d5",
+       "latencyMs": 769,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8373,
+        "cachedRead": 4096,
+        "cacheWrite": 0,
+        "output": 103,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1585,
+    "firstReplyMs": 1585,
+    "plannerMs": 1547,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 1,
+    "clarifications": 0,
+    "usage": {
+     "input": 16653,
+     "cachedRead": 12288,
+     "cacheWrite": 0,
+     "output": 199,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "q-campaign-live",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Is the Holiday Offer campaign live yet?",
+     "status": "done",
+     "reply": "No — the Holiday Offer campaign is still a draft. It has no audience, no message steps and no launch date, so nothing has gone out yet.\nFound 1 campaign: Holiday Offer: channel email, status draft.",
+     "offered": [
+      "M15.A07",
+      "M15.A03",
+      "M15.A09",
+      "M15.A08",
+      "M15.A05",
+      "M15.A01",
+      "M15.A06",
+      "M27.A08",
+      "M31.A09",
+      "M15.A02",
+      "M32.A07",
+      "M30.A01",
+      "M35.A09",
+      "M16.A08",
+      "M18.A08",
+      "M09.A03",
+      "M16.A03",
+      "M30.A08"
+     ],
+     "planned": [
+      "M15.A03"
+     ],
+     "calls": [
+      {
+       "action": "M15.A03",
+       "args": {
+        "query": "Holiday Offer"
+       }
+      },
+      {
+       "action": "M15.A03",
+       "args": {
+        "query": "Holiday Offer"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M15.A03",
+          "argsJson": "{\"query\":\"Holiday Offer\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "No — the Holiday Offer campaign is still a draft. It has no audience, no message steps and no launch date, so nothing has gone out yet.",
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 1836,
+     "ms": 1836,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "bb5de7875701",
+       "latencyMs": 853,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8280,
+        "cachedRead": 8192,
+        "cacheWrite": 0,
+        "output": 96,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "9cf387446164",
+       "latencyMs": 959,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 8444,
+        "cachedRead": 8192,
+        "cacheWrite": 0,
+        "output": 95,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 1836,
+    "firstReplyMs": 1836,
+    "plannerMs": 1812,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 16724,
+     "cachedRead": 16384,
+     "cacheWrite": 0,
+     "output": 191,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "unsupported-delete-review",
+   "category": "unsupported",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Permanently delete customer review rv_2",
+     "status": "unsupported",
+     "reply": "The available review actions can cancel an unsent request, record, list, get, respond to, or summarize reviews, but none can delete a review permanently, so I can't do that.\nAlternatives: Cancel an unsent review request; Publish or draft a response to that review; Check its details or rating summary",
+     "offered": [
+      "M45.A03",
+      "M45.A05",
+      "M45.A06",
+      "M45.A01",
+      "M39.A10",
+      "M45.A04",
+      "M07.A05",
+      "M09.A10",
+      "M30.A09",
+      "M25.A05",
+      "M44.A06",
+      "M45.A07",
+      "M31.A10",
+      "M32.A09",
+      "M10.A10",
+      "M01.A03",
+      "M07.A03",
+      "M45.A02",
+      "M45.A10",
+      "M45.A09",
+      "M16.A06",
+      "M45.A08",
+      "M30.A10",
+      "M22.A04",
+      "M10.A01",
+      "M08.A05",
+      "M34.A08",
+      "M13.A02",
+      "M28.A08",
+      "M10.A08",
+      "M10.A03",
+      "M10.A09",
+      "M13.A07"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M45.A07",
+          "argsJson": "{\"reviewId\":\"rv_2\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "search_tools",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "No available action deletes a customer review. The review actions can only be searched, read, recorded, and used for requests; there is no delete-review action, so I need to look for one.",
+        "alternatives": null,
+        "query": "delete customer review",
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after search_tools",
+       "reply": {
+        "type": "unsupported",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "The available review actions can cancel an unsent request, record, list, get, respond to, or summarize reviews, but none can delete a review permanently, so I can't do that.",
+        "alternatives": [
+         "Cancel an unsent review request",
+         "Publish or draft a response to that review",
+         "Check its details or rating summary"
+        ]
+       }
+      }
+     ],
+     "compileErrors": [
+      "the requested outcome changes records, but this plan only reads; use look for prerequisites, then plan the final change",
+      "identify the final requested action(s), using search_tools if needed, before returning a plan"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3135,
+     "ms": 3135,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "feae0ebc178b",
+       "latencyMs": 818,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 7651,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 96,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "ad7f7ea6bc11",
+       "latencyMs": 1157,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 7818,
+        "cachedRead": 7168,
+        "cacheWrite": 0,
+        "output": 109,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after search_tools",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "7ab0669a662e",
+       "latencyMs": 1125,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10427,
+        "cachedRead": 4608,
+        "cacheWrite": 0,
+        "output": 90,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 3135,
+    "firstReplyMs": 3135,
+    "plannerMs": 3100,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 0,
+    "clarifications": 0,
+    "usage": {
+     "input": 25896,
+     "cachedRead": 16384,
+     "cacheWrite": 0,
+     "output": 295,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "unsupported-delete-review",
+   "category": "unsupported",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Permanently delete customer review rv_2",
+     "status": "unsupported",
+     "reply": "No available action can permanently delete a customer review. The review actions can only view, draft a response to, or publish a response to a review; reviews cannot be deleted.\nAlternatives: Draft a private response to the review instead; Publish a response to the review; Leave the review as is",
+     "offered": [
+      "M45.A03",
+      "M45.A05",
+      "M45.A06",
+      "M45.A01",
+      "M39.A10",
+      "M45.A04",
+      "M07.A05",
+      "M09.A10",
+      "M30.A09",
+      "M25.A05",
+      "M44.A06",
+      "M45.A07",
+      "M31.A10",
+      "M32.A09",
+      "M10.A10",
+      "M01.A03",
+      "M07.A03",
+      "M11.A04",
+      "M07.A07",
+      "M45.A08",
+      "M14.A02",
+      "M07.A06",
+      "M45.A09",
+      "M06.A02",
+      "M45.A02",
+      "M45.A10",
+      "M07.A02",
+      "M27.A03",
+      "M47.A03",
+      "M27.A09",
+      "M09.A06",
+      "M30.A03",
+      "M11.A02",
+      "M34.A08",
+      "M08.A07",
+      "M13.A10",
+      "M10.A09",
+      "M10.A01",
+      "M08.A05",
+      "M09.A07",
+      "M10.A08",
+      "M10.A03",
+      "M03.A07",
+      "M30.A10",
+      "M10.A02",
+      "M22.A04",
+      "M46.A09",
+      "M08.A08",
+      "M12.A10",
+      "M01.A08",
+      "M03.A03"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "unsupported",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "Reviews in this version can be searched, read, recorded and responded to, but there is no action to delete a customer review, permanently or otherwise.",
+        "alternatives": [
+         "Get the review's details so you can see exactly what it contains",
+         "Record a corrected review if the content was wrong"
+        ],
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after search_tools",
+       "reply": {
+        "type": "search_tools",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": "permanently delete a customer review record",
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after second search_tools",
+       "reply": {
+        "type": "unsupported",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "No available action can permanently delete a customer review. The review actions can only view, draft a response to, or publish a response to a review; reviews cannot be deleted.",
+        "alternatives": [
+         "Draft a private response to the review instead",
+         "Publish a response to the review",
+         "Leave the review as is"
+        ],
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "search_tools ran again for \"permanently delete a customer review record\"; whatever it found is now in <actions>. Matching, combining or de-duplicating lists is done with filter/exclude ops over those actions' results, not by an action. Plan with <actions>, or reply unsupported naming the missing capability"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 3504,
+     "ms": 3504,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "feae0ebc178b",
+       "latencyMs": 1639,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 7651,
+        "cachedRead": 7168,
+        "cacheWrite": 0,
+        "output": 119,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after search_tools",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "2fc61d950ac6",
+       "latencyMs": 719,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10585,
+        "cachedRead": 7168,
+        "cacheWrite": 0,
+        "output": 74,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after second search_tools",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "7f770601ae97",
+       "latencyMs": 988,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 14083,
+        "cachedRead": 10240,
+        "cacheWrite": 0,
+        "output": 124,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 3504,
+    "firstReplyMs": 3504,
+    "plannerMs": 3346,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 0,
+    "clarifications": 0,
+    "usage": {
+     "input": 32319,
+     "cachedRead": 24576,
+     "cacheWrite": 0,
+     "output": 317,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "unsupported-delete-review",
+   "category": "unsupported",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "Permanently delete customer review rv_2",
+     "status": "unsupported",
+     "reply": "There is no action to delete a customer review. Customer reviews cannot be removed with the available actions; responses can be drafted and published, but the review itself stays.\nAlternatives: Draft a private response to the review; Publish a response to the review",
+     "offered": [
+      "M45.A03",
+      "M45.A05",
+      "M45.A06",
+      "M45.A01",
+      "M39.A10",
+      "M45.A04",
+      "M07.A05",
+      "M09.A10",
+      "M30.A09",
+      "M25.A05",
+      "M44.A06",
+      "M45.A07",
+      "M31.A10",
+      "M32.A09",
+      "M10.A10",
+      "M01.A03",
+      "M07.A03",
+      "M45.A02",
+      "M45.A09",
+      "M45.A08",
+      "M45.A10",
+      "M30.A10",
+      "M22.A04",
+      "M10.A01",
+      "M08.A05",
+      "M34.A08",
+      "M13.A02",
+      "M28.A08",
+      "M10.A08",
+      "M10.A03",
+      "M10.A09",
+      "M16.A06",
+      "M13.A07"
+     ],
+     "planned": [],
+     "calls": [],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M45.A07",
+          "argsJson": "{\"reviewId\":\"rv_2\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "search_tools",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "Deleting a customer review permanently isn't offered by any available action — I can only search, view, or record reviews.",
+        "alternatives": [
+         "View the review details",
+         "Search reviews",
+         "Cancel an unsent review request"
+        ],
+        "query": "permanently delete a customer review",
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after search_tools",
+       "reply": {
+        "type": "unsupported",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": "There is no action to delete a customer review. Customer reviews cannot be removed with the available actions; responses can be drafted and published, but the review itself stays.",
+        "alternatives": [
+         "Draft a private response to the review",
+         "Publish a response to the review"
+        ],
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "change",
+         "actions": [],
+         "destination": null
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "the requested outcome changes records, but this plan only reads; use look for prerequisites, then plan the final change",
+      "identify the final requested action(s), using search_tools if needed, before returning a plan"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 4074,
+     "ms": 4074,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "feae0ebc178b",
+       "latencyMs": 2126,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 7651,
+        "cachedRead": 7168,
+        "cacheWrite": 0,
+        "output": 96,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "ad7f7ea6bc11",
+       "latencyMs": 929,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 7818,
+        "cachedRead": 7680,
+        "cacheWrite": 0,
+        "output": 113,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after search_tools",
+       "call": 3,
+       "model": "deepseek-v4.1-flash-1017",
+       "systemHash": "3d25d7793063",
+       "promptHash": "01bff7f5a8cd",
+       "latencyMs": 989,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 10427,
+        "cachedRead": 7680,
+        "cacheWrite": 0,
+        "output": 115,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 4074,
+    "firstReplyMs": 4074,
+    "plannerMs": 4044,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 0,
+    "clarifications": 0,
+    "usage": {
+     "input": 25896,
+     "cachedRead": 22528,
+     "cacheWrite": 0,
+     "output": 324,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ]
+  }
+ ]
+}
