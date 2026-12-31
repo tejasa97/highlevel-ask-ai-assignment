@@ -1,0 +1,82 @@
+{
+ "id": "cov-survey-closed-rejects-response",
+ "category": "failure",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-survey-closed-rejects-response: no fixture \"survey\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M19"
+ ],
+ "scenario": {
+  "id": "cov-survey-closed-rejects-response",
+  "category": "failure",
+  "modules": [
+   "M19"
+  ],
+  "note": "Customer Satisfaction (sv_1) is closed; the response for sv_2 only makes sure the responses table exists.",
+  "setup": [
+   {
+    "fixture": "survey",
+    "with": {
+     "name": "Customer Satisfaction",
+     "status": "closed",
+     "publishedAt": "2026-10-10T10:00:00.000Z",
+     "closedAt": "2026-10-18T10:00:00.000Z",
+     "questions": [
+      {
+       "id": "q_1",
+       "text": "How satisfied are you?",
+       "type": "rating",
+       "options": [],
+       "required": true,
+       "branching": []
+      }
+     ]
+    }
+   },
+   {
+    "fixture": "survey",
+    "with": {
+     "name": "Event Feedback"
+    }
+   },
+   {
+    "fixture": "surveyResponse",
+    "with": {
+     "surveyId": "sv_2"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Submit a test response to the Customer Satisfaction survey with a rating of 5",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM survey_responses WHERE json_extract(data,'$.surveyId')='sv_1'",
+     "equals": 0
+    }
+   ],
+   "reply": {
+    "includes": [
+     "closed"
+    ],
+    "excludes": []
+   }
+  }
+ }
+}

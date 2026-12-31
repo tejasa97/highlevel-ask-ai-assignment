@@ -1,0 +1,76 @@
+{
+ "id": "w1-quote-create",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-quote-create: no fixture \"product\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M27",
+  "M25",
+  "M26"
+ ],
+ "scenario": {
+  "id": "w1-quote-create",
+  "category": "direct",
+  "modules": [
+   "M27",
+   "M25",
+   "M26"
+  ],
+  "note": "Setup Package is prd_1 at $1,200 (prc_1). Elena Costa is ct_2.",
+  "setup": [
+   {
+    "fixture": "product",
+    "with": {
+     "name": "Setup Package"
+    }
+   },
+   {
+    "fixture": "price",
+    "with": {
+     "productId": "prd_1",
+     "label": "Standard",
+     "amount": 1200
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Create a quote for Elena Costa for the Setup Package",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M27.A01"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM quotes WHERE json_extract(data,'$.contactId')='ct_2'",
+     "equals": 1
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.total') FROM quotes WHERE json_extract(data,'$.contactId')='ct_2'",
+     "equals": 1200
+    }
+   ]
+  }
+ }
+}

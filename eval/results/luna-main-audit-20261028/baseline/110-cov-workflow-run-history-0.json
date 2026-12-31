@@ -1,0 +1,88 @@
+{
+ "id": "cov-workflow-run-history",
+ "category": "indirect",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-workflow-run-history: no fixture \"workflow\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M16"
+ ],
+ "scenario": {
+  "id": "cov-workflow-run-history",
+  "category": "indirect",
+  "modules": [
+   "M16"
+  ],
+  "setup": [
+   {
+    "fixture": "workflow",
+    "with": {
+     "name": "Welcome Series",
+     "status": "published",
+     "publishedAt": "2026-10-15T10:00:00.000Z",
+     "steps": [
+      {
+       "id": "step_1",
+       "kind": "wait",
+       "name": "Wait a day",
+       "actionId": null,
+       "args": {},
+       "waitMinutes": 1440,
+       "condition": null
+      }
+     ]
+    }
+   },
+   {
+    "fixture": "workflowRun",
+    "with": {
+     "workflowId": "wf_1",
+     "status": "completed"
+    }
+   },
+   {
+    "fixture": "workflowRun",
+    "with": {
+     "workflowId": "wf_1",
+     "status": "completed"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Has the Welcome Series workflow actually run for anyone yet?",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M16.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [],
+   "reply": {
+    "includes": [
+     "completed"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "param-landing-seo",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-landing-seo: no fixture \"landingPage\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M37"
+ ],
+ "scenario": {
+  "id": "param-landing-seo",
+  "category": "direct",
+  "modules": [
+   "M37"
+  ],
+  "setup": [
+   {
+    "fixture": "landingPage",
+    "with": {
+     "title": "Webinar signup",
+     "slug": "webinar"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Set the SEO title on the Webinar signup page to \"Free Growth Webinar\" and the description to \"Join us live on November 5\"",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M37.A08"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M37.A08",
+     "match": {
+      "landingPageId": "lp_1",
+      "title": "Free Growth Webinar",
+      "description": {
+       "$contains": "November 5"
+      }
+     }
+    }
+   ],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.seo.title') FROM landing_pages WHERE id='lp_1'",
+     "equals": "Free Growth Webinar"
+    }
+   ]
+  }
+ }
+}

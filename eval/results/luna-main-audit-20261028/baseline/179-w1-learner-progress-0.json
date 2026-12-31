@@ -1,0 +1,92 @@
+{
+ "id": "w1-learner-progress",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-learner-progress: no fixture \"course\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M42"
+ ],
+ "scenario": {
+  "id": "w1-learner-progress",
+  "category": "direct",
+  "modules": [
+   "M42"
+  ],
+  "note": "Priya Haddad (ct_12) has finished one of two published lessons.",
+  "setup": [
+   {
+    "fixture": "course",
+    "with": {
+     "title": "Sales 101",
+     "status": "published"
+    }
+   },
+   {
+    "fixture": "lesson",
+    "with": {
+     "courseId": "crs_1",
+     "title": "Intro",
+     "status": "published"
+    }
+   },
+   {
+    "fixture": "lesson",
+    "with": {
+     "courseId": "crs_1",
+     "title": "Discovery calls",
+     "status": "published"
+    }
+   },
+   {
+    "fixture": "enrollment",
+    "with": {
+     "courseId": "crs_1",
+     "contactId": "ct_12",
+     "completions": [
+      {
+       "lessonId": "lsn_1",
+       "at": "2026-10-20T10:00:00.000Z"
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "How far along is Priya Haddad in Sales 101?",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M42.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [],
+   "reply": {
+    "includes": [
+     "completed 1, total 2"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

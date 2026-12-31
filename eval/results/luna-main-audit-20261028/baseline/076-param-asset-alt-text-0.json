@@ -1,0 +1,68 @@
+{
+ "id": "param-asset-alt-text",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-asset-alt-text: no fixture \"mediaAsset\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M39"
+ ],
+ "scenario": {
+  "id": "param-asset-alt-text",
+  "category": "direct",
+  "modules": [
+   "M39"
+  ],
+  "setup": [
+   {
+    "fixture": "mediaAsset",
+    "with": {
+     "name": "hero.jpg",
+     "mimeType": "image/jpeg"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Set the alt text on hero.jpg to: Team photo at the 2026 summit",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M39.A05"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M39.A05",
+     "match": {
+      "assetId": "md_1",
+      "altText": "Team photo at the 2026 summit"
+     }
+    }
+   ],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.altText') FROM media_assets WHERE id='md_1'",
+     "equals": "Team photo at the 2026 summit"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "cov-template-undeclared-variable",
+ "category": "failure",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-template-undeclared-variable: no fixture \"messageTemplate\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M14"
+ ],
+ "scenario": {
+  "id": "cov-template-undeclared-variable",
+  "category": "failure",
+  "modules": [
+   "M14"
+  ],
+  "note": "The body uses {{company}} but only firstName is declared, so the check must flag company.",
+  "setup": [
+   {
+    "fixture": "messageTemplate",
+    "with": {
+     "name": "Intro Email",
+     "body": "Hi {{firstName}} from {{company}}",
+     "variables": [
+      {
+       "name": "firstName",
+       "required": true,
+       "sample": "Ada"
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Check whether the Intro Email template uses any variables that haven't been declared",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "actions": {
+    "includes": [
+     "M14.A08"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [],
+   "reply": {
+    "includes": [
+     "company"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

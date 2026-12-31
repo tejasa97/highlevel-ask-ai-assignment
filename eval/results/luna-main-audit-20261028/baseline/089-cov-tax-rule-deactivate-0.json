@@ -1,0 +1,61 @@
+{
+ "id": "cov-tax-rule-deactivate",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-tax-rule-deactivate: no fixture \"taxRule\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M34"
+ ],
+ "scenario": {
+  "id": "cov-tax-rule-deactivate",
+  "category": "direct",
+  "modules": [
+   "M34"
+  ],
+  "setup": [
+   {
+    "fixture": "taxRule",
+    "with": {
+     "name": "CA Sales Tax",
+     "rate": 7.25,
+     "region": "US-CA"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Turn off the CA Sales Tax rule, we no longer collect it",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M34.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM tax_rules WHERE json_extract(data,'$.name')='CA Sales Tax'",
+     "equals": "inactive"
+    }
+   ]
+  }
+ }
+}

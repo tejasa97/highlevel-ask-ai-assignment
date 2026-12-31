@@ -1,0 +1,67 @@
+{
+ "id": "cov-trigger-test-event",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-trigger-test-event: no fixture \"eventTrigger\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M17"
+ ],
+ "scenario": {
+  "id": "cov-trigger-test-event",
+  "category": "direct",
+  "modules": [
+   "M17"
+  ],
+  "setup": [
+   {
+    "fixture": "eventTrigger",
+    "with": {
+     "name": "Signup trigger",
+     "eventType": "form.submitted",
+     "conditions": [
+      {
+       "field": "source",
+       "op": "eq",
+       "value": "facebook_ads"
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Test the Signup trigger with a sample form submission where the source is facebook_ads. Does it match?",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M17.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM trigger_firings WHERE json_extract(data,'$.test')=1",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "id": "cov-trigger-firing-history",
+ "category": "indirect",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-trigger-firing-history: no fixture \"eventTrigger\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M17"
+ ],
+ "scenario": {
+  "id": "cov-trigger-firing-history",
+  "category": "indirect",
+  "modules": [
+   "M17"
+  ],
+  "setup": [
+   {
+    "fixture": "eventTrigger",
+    "with": {
+     "name": "Signup trigger",
+     "eventType": "form.submitted"
+    }
+   },
+   {
+    "fixture": "triggerFiring",
+    "with": {
+     "triggerId": "trg_1",
+     "eventType": "form.submitted",
+     "matched": true
+    }
+   },
+   {
+    "fixture": "triggerFiring",
+    "with": {
+     "triggerId": "trg_1",
+     "eventType": "form.submitted",
+     "matched": false
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Has the Signup trigger fired recently?",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M17.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [],
+   "noChanges": true
+  }
+ }
+}

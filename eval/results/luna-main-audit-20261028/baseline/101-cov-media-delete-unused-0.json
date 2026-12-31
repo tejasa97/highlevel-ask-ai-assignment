@@ -1,0 +1,70 @@
+{
+ "id": "cov-media-delete-unused",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-media-delete-unused: no fixture \"mediaAsset\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M39"
+ ],
+ "scenario": {
+  "id": "cov-media-delete-unused",
+  "category": "direct",
+  "modules": [
+   "M39"
+  ],
+  "setup": [
+   {
+    "fixture": "mediaAsset",
+    "with": {
+     "name": "old-banner.png"
+    }
+   },
+   {
+    "fixture": "mediaAsset",
+    "with": {
+     "name": "hero.jpg",
+     "mimeType": "image/jpeg"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Delete old-banner.png, nothing uses it any more",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M39.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM media_assets WHERE json_extract(data,'$.name')='old-banner.png'",
+     "equals": 0
+    },
+    {
+     "sql": "SELECT count(*) FROM media_assets WHERE json_extract(data,'$.name')='hero.jpg'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

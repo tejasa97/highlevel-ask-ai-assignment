@@ -1,0 +1,71 @@
+{
+ "id": "param-schedule-post",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-schedule-post: no fixture \"blogPost\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M38"
+ ],
+ "scenario": {
+  "id": "param-schedule-post",
+  "category": "direct",
+  "modules": [
+   "M38"
+  ],
+  "setup": [
+   {
+    "fixture": "blogPost",
+    "with": {
+     "title": "Fall product update",
+     "slug": "fall-update",
+     "body": "What's new this fall."
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Schedule the Fall product update post to go live on November 2",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M38.A08"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M38.A08",
+     "match": {
+      "postId": "blg_1",
+      "publishAt": {
+       "$contains": "2026-11-02"
+      }
+     }
+    }
+   ],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM blog_posts WHERE id='blg_1' AND json_extract(data,'$.publishAt') LIKE '2026-11-02%'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

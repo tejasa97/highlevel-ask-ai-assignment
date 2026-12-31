@@ -1,0 +1,67 @@
+{
+ "id": "w1-membership-revoke",
+ "category": "indirect",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-membership-revoke: no fixture \"membershipPlan\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M44"
+ ],
+ "scenario": {
+  "id": "w1-membership-revoke",
+  "category": "indirect",
+  "modules": [
+   "M44"
+  ],
+  "note": "Priya Haddad (ct_12) cancelled, so her Gold membership should be revoked.",
+  "setup": [
+   {
+    "fixture": "membershipPlan",
+    "with": {
+     "name": "Gold"
+    }
+   },
+   {
+    "fixture": "membership",
+    "with": {
+     "planId": "mpl_1",
+     "contactId": "ct_12"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Priya Haddad cancelled, so take her Gold membership away",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M44.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM memberships WHERE id='mbr_1'",
+     "equals": "revoked"
+    }
+   ]
+  }
+ }
+}

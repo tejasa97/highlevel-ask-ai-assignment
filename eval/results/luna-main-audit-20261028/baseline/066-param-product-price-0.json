@@ -1,0 +1,70 @@
+{
+ "id": "param-product-price",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-product-price: no fixture \"product\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M26"
+ ],
+ "scenario": {
+  "id": "param-product-price",
+  "category": "direct",
+  "modules": [
+   "M26"
+  ],
+  "setup": [
+   {
+    "fixture": "product",
+    "with": {
+     "name": "Setup Package"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Add a $49 per month price called Monthly to the Setup Package, with a 14 day free trial",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M26.A01"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M26.A01",
+     "match": {
+      "productId": "prd_1",
+      "label": "Monthly",
+      "amount": 49,
+      "interval": "month",
+      "trialDays": 14
+     }
+    }
+   ],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM prices WHERE json_extract(data,'$.productId')='prd_1' AND json_extract(data,'$.amount')=49 AND json_extract(data,'$.interval')='month' AND json_extract(data,'$.trialDays')=14",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

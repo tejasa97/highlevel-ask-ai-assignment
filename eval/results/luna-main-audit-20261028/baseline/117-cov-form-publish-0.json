@@ -1,0 +1,74 @@
+{
+ "id": "cov-form-publish",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-form-publish: no fixture \"form\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M18"
+ ],
+ "scenario": {
+  "id": "cov-form-publish",
+  "category": "direct",
+  "modules": [
+   "M18"
+  ],
+  "setup": [
+   {
+    "fixture": "form",
+    "with": {
+     "name": "Contact Us",
+     "fields": [
+      {
+       "id": "fld_email",
+       "label": "Email",
+       "type": "email",
+       "required": true,
+       "options": [],
+       "validation": {
+        "minLength": null,
+        "maxLength": null,
+        "pattern": null
+       },
+       "mapsTo": "email"
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Publish the Contact Us form",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M18.A08"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM forms WHERE json_extract(data,'$.name')='Contact Us'",
+     "equals": "published"
+    }
+   ]
+  }
+ }
+}

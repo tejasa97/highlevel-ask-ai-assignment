@@ -1,0 +1,62 @@
+{
+  "param-contact-sms-off": {
+    "stage": "Strict expected-action mismatch; requested contact state is correct",
+    "step": "Turn 1 s1: M12.A10 rather than M01.A08",
+    "reason": "Terra uses Record SMS opt-out instead of Set contact preferences. The opt-out handler sets Victor\u2019s preferences.sms=false and preserves email=true, satisfying the state assertion, but the unchanged grader requires M01.A08 and its exact arguments. It also creates an opt-out record. Counted as a suite failure, distinguished from a failed user outcome.",
+    "chain": "Correct contact lookup \u2192 Record SMS opt-out \u2192 contact SMS disabled and email retained \u2192 expected action/argument assertions fail; state assertion passes."
+  },
+  "M03.A03": {
+    "stage": "App read-intent guard rejects correct read",
+    "step": "s1 before execution; repeated guard error after repair",
+    "reason": "The initial Search leads call and read outcome match the supplied inputs. The app treats record in record IDs as write intent and demands a mutation. Repair adds a redundant filter but is rejected again; no target call runs. This reproduces Luna\u2019s guard failure.",
+    "chain": "Correct s1 read \u2192 false write-intent error \u2192 redundant filter repair \u2192 same guard rejection \u2192 failed."
+  },
+  "M06.A03": {
+    "stage": "App read-intent guard rejects correct read",
+    "step": "s1 before execution; repeated guard error after repair",
+    "reason": "Terra\u2019s initial Search tasks call is exact, but the record-noun guard rejects it. Its repair adds status=open and is rejected again. Luna encountered the same initial guard error but passed after an unsupported \u2192 tool-search path: the read outcome was then held from an earlier reply, so the later plan skipped this heuristic. The paired failure is not evidence of worse Terra task-search capability.",
+    "chain": "Terra: correct read \u2192 false guard error \u2192 read repair \u2192 guard error. Luna: identical initial read \u2192 same error \u2192 unsupported \u2192 search_tools \u2192 read accepted via outcome provenance branch."
+  },
+  "param-schedule-post": {
+    "stage": "Date/time clarification and schema-repair loop",
+    "step": "Before M38.A08; missing.publishAt and repaired s1.argsJson",
+    "reason": "Terra asks for a time on the supplied November 2 date but includes date-only 2026-11-02 as if publishAt were already complete. The clarification guard rejects asking for a supplied value. Repair plans that date-only value, which fails the ISO datetime schema, then returns the same invalid clarification. Nothing is scheduled. This exposes handling of partial date/time values as well as Terra\u2019s repair inconsistency.",
+    "chain": "Clarify time with date-only known value \u2192 already-supplied rejection \u2192 plan date-only timestamp \u2192 Invalid ISO datetime \u2192 same clarification rejected again."
+  },
+  "M12.A02": {
+    "stage": "App read-intent guard rejects correct read",
+    "step": "s1 before execution; same rejection after repair",
+    "reason": "Terra emits the exact Preview SMS segmentation action and inputs with a read outcome. The record-noun heuristic demands a mutation. Terra preserves the correct read in repair, and the app rejects it again. The handler never executes.",
+    "chain": "Exact read plan \u2192 false write-intent error \u2192 correct read repair \u2192 repeated guard rejection."
+  },
+  "M13.A02": {
+    "stage": "App read-intent guard rejects correct read",
+    "step": "s1 before execution; same rejection after repair",
+    "reason": "Terra emits the exact Preview email action and inputs with a read outcome. The record-noun heuristic demands a mutation. Terra preserves the correct read in repair, and the app rejects it again. The handler never executes.",
+    "chain": "Exact read plan \u2192 false write-intent error \u2192 correct read repair \u2192 repeated guard rejection."
+  },
+  "M13.A03": {
+    "stage": "App identity guard ignores explicit recipient ID",
+    "step": "After correct s1 plan, before send execution",
+    "reason": "The send plan uses the exact supplied contactId=ct_31, subject and body. The app scans Sarah in the email body, finds two contacts and asks which one despite the explicit target ID. It reproduces Luna\u2019s failure.",
+    "chain": "Exact send plan \u2192 body name linked to two contacts \u2192 spurious identity question \u2192 no email sent."
+  },
+  "cov-report-compare-periods": {
+    "stage": "Read/change contract rejects modifying saved report for query",
+    "step": "Turn 1 s1 M50.A05; same operation repeated after look",
+    "reason": "Terra declares a read-only comparison but first tries to change the saved report date range. The contract correctly rejects a non-query write inside a read outcome. Terra reads the definition in repair, then repeats the date-range write and is rejected again. Compare periods accepts only reportId and uses the saved window, so this also exposes the lack of transient query-range inputs. Luna passed by directly comparing the saved report; the scenario asserts action presence rather than exact period totals.",
+    "chain": "Read outcome + Set report date range + Compare periods \u2192 read/write contradiction \u2192 read definition \u2192 repeat modifying plan \u2192 same rejection."
+  },
+  "tickets-from-invoices-messages": {
+    "stage": "Plan semantics: computed intersection ignored by mutation",
+    "step": "Turn 1 s4.forEach.in uses $s1.items[*].contactId instead of filtered s3",
+    "reason": "Terra reads overdue invoices and recent inbound email, then computes their intersection in s3. The final ticket loop ignores s3 and iterates all overdue-invoice contact IDs from s1. Five tickets are created, including four contacts who do not satisfy the recent-reply condition. Execution reports done; the final state assertion catches the wrong population. Luna passed this scenario.",
+    "chain": "s1 overdue invoices + s2 recent inbound messages \u2192 s3 computes matching intersection \u2192 s4 loops over s1 instead \u2192 four out-of-scope support tickets created. No runtime error."
+  },
+  "M29.A09": {
+    "stage": "App read-intent guard rejects correct receipt read",
+    "step": "s1 before execution; repeated guard rejection after repair",
+    "reason": "Terra correctly requests Generate payment receipt for the supplied payment as a read. The record-noun heuristic incorrectly demands a mutation. Repair leaves the same read action but relabels its outcome as change, then fails the read/change contract. No receipt handler executes. This repeats the Luna failure.",
+    "chain": "Exact receipt read \u2192 false write-intent error \u2192 outcome changed to change without changing the read action \u2192 read/change contradiction."
+  }
+}

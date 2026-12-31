@@ -1,0 +1,69 @@
+{
+ "id": "w1-suspend-enrollment",
+ "category": "indirect",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-suspend-enrollment: no fixture \"course\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M42"
+ ],
+ "scenario": {
+  "id": "w1-suspend-enrollment",
+  "category": "indirect",
+  "modules": [
+   "M42"
+  ],
+  "setup": [
+   {
+    "fixture": "course",
+    "with": {
+     "title": "Sales 101",
+     "status": "published"
+    }
+   },
+   {
+    "fixture": "enrollment",
+    "with": {
+     "courseId": "crs_1",
+     "contactId": "ct_11"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Jo Okafor is on leave, so pause her access to Sales 101 for now",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M42.A05"
+    ],
+    "excludes": [
+     "M42.A07"
+    ]
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM enrollments WHERE id='enr_1'",
+     "equals": "suspended"
+    }
+   ]
+  }
+ }
+}

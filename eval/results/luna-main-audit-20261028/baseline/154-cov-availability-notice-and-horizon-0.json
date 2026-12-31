@@ -1,0 +1,70 @@
+{
+ "id": "cov-availability-notice-and-horizon",
+ "category": "multi",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-availability-notice-and-horizon: no fixture \"calendar\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M22"
+ ],
+ "scenario": {
+  "id": "cov-availability-notice-and-horizon",
+  "category": "multi",
+  "modules": [
+   "M22"
+  ],
+  "setup": [
+   {
+    "fixture": "calendar",
+    "with": {
+     "name": "Sales Calls"
+    }
+   },
+   {
+    "fixture": "availability",
+    "with": {
+     "calendarId": "cal_1"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "People should book the Sales Calls at least 4 hours ahead and no more than 30 days out",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M22.A07",
+     "M22.A08"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.minNoticeMinutes') FROM availability WHERE json_extract(data,'$.calendarId')='cal_1'",
+     "equals": 240
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.maxHorizonDays') FROM availability WHERE json_extract(data,'$.calendarId')='cal_1'",
+     "equals": 30
+    }
+   ]
+  }
+ }
+}

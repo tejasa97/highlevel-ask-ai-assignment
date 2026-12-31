@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {loadRegistry} from '../../../server/src/registry/registry.ts';
+const out=fileURLToPath(new URL('./',import.meta.url));
+const d=JSON.parse(readFileSync(out+'guided-actions/M44.A10.json','utf8'));
+const registry=await loadRegistry();
+const offered=d.events.find((e:any)=>e.event==='planner.request').data.actions.map((id:string)=>registry.get(id));
+const clashes=offered.filter((a:any)=>a.risk!=='read'&&(a.name.toLowerCase().match(/[a-z]+/g)||[])[0]==='check').map((a:any)=>({id:a.id,name:a.name,risk:a.risk}));
+const report={readAction:'M44.A10 Check member access',readActionRisk:registry.get('M44.A10')!.risk,offeredWritesSharingCheckVerb:clashes};
+writeFileSync(out+'access-guard-isolation.json',JSON.stringify(report,null,2));console.log(report);

@@ -1,0 +1,69 @@
+{
+ "id": "param-report-range",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-report-range: no fixture \"savedReport\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M50"
+ ],
+ "scenario": {
+  "id": "param-report-range",
+  "category": "direct",
+  "modules": [
+   "M50"
+  ],
+  "setup": [
+   {
+    "fixture": "savedReport",
+    "with": {
+     "name": "Monthly Revenue",
+     "metric": "revenue"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Set the Monthly Revenue report to cover September 2026",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M50.A05"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M50.A05",
+     "match": {
+      "reportId": "rpt_1",
+      "from": "2026-09-01",
+      "to": "2026-09-30"
+     }
+    }
+   ],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.dateRange.from') || '/' || json_extract(data,'$.dateRange.to') FROM saved_reports WHERE id='rpt_1'",
+     "equals": "2026-09-01/2026-09-30"
+    }
+   ]
+  }
+ }
+}

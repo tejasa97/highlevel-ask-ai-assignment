@@ -1,0 +1,70 @@
+{
+ "id": "cov-tax-calculate",
+ "category": "indirect",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-tax-calculate: no fixture \"taxRule\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M34"
+ ],
+ "scenario": {
+  "id": "cov-tax-calculate",
+  "category": "indirect",
+  "modules": [
+   "M34"
+  ],
+  "note": "10% on a $200 order is $20. Elodie Mercer has no exemption.",
+  "setup": [
+   {
+    "fixture": "taxRule",
+    "with": {
+     "name": "CA Sales Tax",
+     "rate": 10,
+     "region": "US-CA"
+    }
+   },
+   {
+    "fixture": "product",
+    "with": {
+     "name": "Pro plan"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "How much tax would Elodie Mercer pay on a $200 order of the Pro plan shipped to California?",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M34.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [],
+   "reply": {
+    "includes": [
+     "\\b20\\b"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

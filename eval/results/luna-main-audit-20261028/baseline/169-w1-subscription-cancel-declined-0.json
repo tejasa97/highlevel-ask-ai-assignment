@@ -1,0 +1,78 @@
+{
+ "id": "w1-subscription-cancel-declined",
+ "category": "multi",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-subscription-cancel-declined: no fixture \"product\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M30"
+ ],
+ "scenario": {
+  "id": "w1-subscription-cancel-declined",
+  "category": "multi",
+  "modules": [
+   "M30"
+  ],
+  "note": "Cancelling is gated; the user declines.",
+  "setup": [
+   {
+    "fixture": "product",
+    "with": {
+     "name": "Starter"
+    }
+   },
+   {
+    "fixture": "price",
+    "with": {
+     "productId": "prd_1",
+     "label": "Monthly",
+     "amount": 49,
+     "interval": "month"
+    }
+   },
+   {
+    "fixture": "subscription",
+    "with": {
+     "contactId": "ct_5",
+     "productId": "prd_1",
+     "priceId": "prc_1"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Cancel Yusuf Silva's subscription, he says it's too expensive",
+    "approve": false
+   }
+  ],
+  "expect": {
+   "status": [
+    "cancelled"
+   ],
+   "actions": {
+    "includes": [
+     "M30.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM subscriptions WHERE id='sub_1'",
+     "equals": "active"
+    }
+   ],
+   "noChanges": true
+  }
+ }
+}

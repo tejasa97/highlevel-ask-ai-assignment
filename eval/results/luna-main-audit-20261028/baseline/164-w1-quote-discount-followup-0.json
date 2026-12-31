@@ -1,0 +1,78 @@
+{
+ "id": "w1-quote-discount-followup",
+ "category": "followup",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-quote-discount-followup: no fixture \"quote\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M27"
+ ],
+ "scenario": {
+  "id": "w1-quote-discount-followup",
+  "category": "followup",
+  "modules": [
+   "M27"
+  ],
+  "setup": [
+   {
+    "fixture": "quote",
+    "with": {
+     "contactId": "ct_2",
+     "lines": [
+      {
+       "id": "ql_1",
+       "description": "Consulting",
+       "productId": null,
+       "priceId": null,
+       "quantity": 10,
+       "unitPrice": 100,
+       "amount": 1000
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "What's on Elena Costa's quote?",
+    "approve": true
+   },
+   {
+    "user": "Give her 10% off",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M27.A07"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.discount.value') FROM quotes WHERE id='qt_1'",
+     "equals": 10
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.total') FROM quotes WHERE id='qt_1'",
+     "equals": 900
+    }
+   ]
+  }
+ }
+}

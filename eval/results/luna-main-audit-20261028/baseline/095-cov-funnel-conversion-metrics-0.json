@@ -1,0 +1,87 @@
+{
+ "id": "cov-funnel-conversion-metrics",
+ "category": "indirect",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-funnel-conversion-metrics: no fixture \"funnel\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M36"
+ ],
+ "scenario": {
+  "id": "cov-funnel-conversion-metrics",
+  "category": "indirect",
+  "modules": [
+   "M36"
+  ],
+  "note": "200 visits at the top, 40 finishing: 20% overall.",
+  "setup": [
+   {
+    "fixture": "funnel",
+    "with": {
+     "name": "Webinar Signup",
+     "status": "published",
+     "publishedAt": "2026-10-10T10:00:00.000Z",
+     "steps": [
+      {
+       "id": "fs_1",
+       "name": "Landing",
+       "landingPageId": null,
+       "visits": 200,
+       "advanced": 80
+      },
+      {
+       "id": "fs_2",
+       "name": "Registration",
+       "landingPageId": null,
+       "visits": 80,
+       "advanced": 40
+      },
+      {
+       "id": "fs_3",
+       "name": "Thank You",
+       "landingPageId": null,
+       "visits": 40,
+       "advanced": 40
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "How is the Webinar Signup funnel converting?",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M36.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [],
+   "reply": {
+    "includes": [
+     "0\\.2|20 ?%"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

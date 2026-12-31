@@ -1,0 +1,87 @@
+{
+ "id": "cov-funnel-reorder-and-remove",
+ "category": "multi",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-funnel-reorder-and-remove: no fixture \"funnel\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M36"
+ ],
+ "scenario": {
+  "id": "cov-funnel-reorder-and-remove",
+  "category": "multi",
+  "modules": [
+   "M36"
+  ],
+  "setup": [
+   {
+    "fixture": "funnel",
+    "with": {
+     "name": "Webinar Signup",
+     "steps": [
+      {
+       "id": "fs_1",
+       "name": "Landing",
+       "landingPageId": null,
+       "visits": 0,
+       "advanced": 0
+      },
+      {
+       "id": "fs_2",
+       "name": "Registration",
+       "landingPageId": null,
+       "visits": 0,
+       "advanced": 0
+      },
+      {
+       "id": "fs_3",
+       "name": "Thank You",
+       "landingPageId": null,
+       "visits": 0,
+       "advanced": 0
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "In the Webinar Signup funnel, remove the Landing step and then put Thank You before Registration",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M36.A06",
+     "M36.A05"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_array_length(data,'$.steps') FROM funnels WHERE json_extract(data,'$.name')='Webinar Signup'",
+     "equals": 2
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.steps[0].name') FROM funnels WHERE json_extract(data,'$.name')='Webinar Signup'",
+     "equals": "Thank You"
+    }
+   ]
+  }
+ }
+}

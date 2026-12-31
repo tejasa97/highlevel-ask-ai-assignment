@@ -1,0 +1,58 @@
+{
+ "id": "cov-workflow-publish-empty",
+ "category": "failure",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-workflow-publish-empty: no fixture \"workflow\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M16"
+ ],
+ "scenario": {
+  "id": "cov-workflow-publish-empty",
+  "category": "failure",
+  "modules": [
+   "M16"
+  ],
+  "note": "A workflow with no steps cannot go live.",
+  "setup": [
+   {
+    "fixture": "workflow",
+    "with": {
+     "name": "Empty Flow"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Publish the Empty Flow workflow",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM workflows WHERE json_extract(data,'$.name')='Empty Flow'",
+     "equals": "draft"
+    }
+   ],
+   "reply": {
+    "includes": [
+     "step"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

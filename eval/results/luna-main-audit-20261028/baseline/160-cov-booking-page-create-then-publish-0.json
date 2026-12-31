@@ -1,0 +1,76 @@
+{
+ "id": "cov-booking-page-create-then-publish",
+ "category": "followup",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-booking-page-create-then-publish: no fixture \"calendar\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M23",
+  "M20"
+ ],
+ "scenario": {
+  "id": "cov-booking-page-create-then-publish",
+  "category": "followup",
+  "modules": [
+   "M23",
+   "M20"
+  ],
+  "note": "The second turn says only 'it'; the page from turn one is meant.",
+  "setup": [
+   {
+    "fixture": "calendar",
+    "with": {
+     "name": "Demo Calls",
+     "visibility": "public",
+     "hostIds": [
+      "us_2"
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Create a booking page called Strategy Call",
+    "approve": true,
+    "status": [
+     "done"
+    ],
+    "answer": "Use strategy-call as the slug"
+   },
+   {
+    "user": "Link the Demo Calls calendar to it and publish it",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M23.A01",
+     "M23.A05",
+     "M23.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM booking_pages WHERE json_extract(data,'$.title')='Strategy Call'",
+     "equals": "published"
+    }
+   ]
+  }
+ }
+}

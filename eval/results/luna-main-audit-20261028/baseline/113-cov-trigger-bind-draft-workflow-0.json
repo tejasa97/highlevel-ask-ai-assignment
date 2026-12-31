@@ -1,0 +1,61 @@
+{
+ "id": "cov-trigger-bind-draft-workflow",
+ "category": "failure",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-trigger-bind-draft-workflow: no fixture \"workflow\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M17",
+  "M16"
+ ],
+ "scenario": {
+  "id": "cov-trigger-bind-draft-workflow",
+  "category": "failure",
+  "modules": [
+   "M17",
+   "M16"
+  ],
+  "note": "Only a published workflow can be bound to a trigger; Draft Flow is still a draft.",
+  "setup": [
+   {
+    "fixture": "workflow",
+    "with": {
+     "name": "Draft Flow"
+    }
+   },
+   {
+    "fixture": "eventTrigger",
+    "with": {
+     "name": "Signup trigger",
+     "eventType": "form.submitted"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Connect the Signup trigger to the Draft Flow workflow",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.workflowId') IS NULL FROM event_triggers WHERE json_extract(data,'$.name')='Signup trigger'",
+     "equals": 1
+    }
+   ],
+   "noChanges": true
+  }
+ }
+}

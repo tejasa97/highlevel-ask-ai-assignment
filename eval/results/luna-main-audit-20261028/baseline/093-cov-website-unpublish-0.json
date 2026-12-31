@@ -1,0 +1,70 @@
+{
+ "id": "cov-website-unpublish",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-website-unpublish: no fixture \"website\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M35"
+ ],
+ "scenario": {
+  "id": "cov-website-unpublish",
+  "category": "direct",
+  "modules": [
+   "M35"
+  ],
+  "setup": [
+   {
+    "fixture": "website",
+    "with": {
+     "name": "Acme Landing",
+     "status": "published",
+     "publishedAt": "2026-10-15T10:00:00.000Z",
+     "pages": [
+      {
+       "id": "pg_1",
+       "title": "Home",
+       "slug": "home",
+       "landingPageId": null
+      }
+     ],
+     "homePageId": "pg_1"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Take the Acme Landing website offline",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M35.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM websites WHERE json_extract(data,'$.name')='Acme Landing'",
+     "equals": "draft"
+    }
+   ]
+  }
+ }
+}

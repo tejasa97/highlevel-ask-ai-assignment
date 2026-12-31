@@ -1,0 +1,1846 @@
+{
+ "summary": {
+  "started": "2026-10-28T04:58:25.673Z",
+  "sha": "8e4134ba20dfe01b31baf41f151c794723ee1529",
+  "mode": "action-probes",
+  "concurrency": 4,
+  "model": "gpt-6-luna",
+  "reasoning": "low",
+  "retrieval": "hybrid",
+  "actions": 500,
+  "method": "Action name, module and valid example arguments supplied; compare exact target handler output, full domain state, and write audit count against direct invocation in an identical cloned world.",
+  "productionDirty": false,
+  "finished": null,
+  "runs": 38,
+  "cleanRuns": 29,
+  "passed": 21,
+  "failed": 8,
+  "infraRuns": 9,
+  "notRun": 462,
+  "quotaHit": false,
+  "wallMs": 111157
+ },
+ "runs": [
+  {
+   "id": "M01.A04",
+   "name": "Update contact details",
+   "module": "M01",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "contactId": "ct_1",
+    "company": "Acme Inc"
+   },
+   "message": "Run the CRM action named \"Update contact details\" in the \"Contacts\" module with these input arguments: {\"contactId\":\"ct_1\",\"company\":\"Acme Inc\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "416267e9cebb1347fe26cac80c3d4c14bb6776002ce25b8e2caf065e66987654",
+   "actualDomainHash": "0b4bcb62634aa21cddc6f7d753c3b480d36f94908016d446dad67a0d579091b0",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Update contact details (Rosa Ito).",
+    "records": [
+     {
+      "noun": "contact",
+      "heading": "Contact",
+      "total": 1,
+      "items": [
+       {
+        "id": "ct_1",
+        "firstName": "Rosa",
+        "lastName": "Ito",
+        "name": "Rosa Ito",
+        "email": "rosa.ito@acme.example",
+        "phone": "+15551460883",
+        "company": "Acme Inc",
+        "companyId": null,
+        "ownerId": "us_4",
+        "tags": [
+         "vip"
+        ],
+        "preferences": {
+         "email": true,
+         "sms": false,
+         "call": true,
+         "dnd": false
+        },
+        "relationships": [],
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-08-25T15:00:00.000Z",
+        "updatedAt": "2026-10-21T14:00:00.000Z"
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 6503,
+   "traceFile": "action-probes/M01.A04.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M01.A03",
+   "name": "Search contacts",
+   "module": "M01",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "query": "sarah"
+   },
+   "message": "Run the CRM action named \"Search contacts\" in the \"Contacts\" module with these input arguments: {\"query\":\"sarah\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": true,
+   "expectedDomainHash": "fc3292809477eeb19c1bf4fc39dbad42d449f058a6572d21f81cc9e05e2bc181",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "done",
+    "text": "Found 2 contacts matching query sarah: Sarah Johnson, sarah.johnson@brightside.example (active), Sarah Johnson, sjohnson@gmail.example (active).",
+    "records": [
+     {
+      "noun": "contact",
+      "heading": "Found 2 contacts matching query sarah",
+      "total": 2,
+      "items": [
+       {
+        "id": "ct_31",
+        "firstName": "Sarah",
+        "lastName": "Johnson",
+        "name": "Sarah Johnson",
+        "email": "sarah.johnson@brightside.example",
+        "phone": "+15550100001",
+        "company": "Brightside",
+        "companyId": null,
+        "ownerId": "us_2",
+        "tags": [],
+        "preferences": {
+         "email": true,
+         "sms": true,
+         "call": true,
+         "dnd": false
+        },
+        "relationships": [],
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-08-22T12:00:00.000Z",
+        "updatedAt": "2026-08-22T11:00:00.000Z"
+       },
+       {
+        "id": "ct_32",
+        "firstName": "Sarah",
+        "lastName": "Johnson",
+        "name": "Sarah Johnson",
+        "email": "sjohnson@gmail.example",
+        "phone": "+15550100001",
+        "company": null,
+        "companyId": null,
+        "ownerId": "us_4",
+        "tags": [],
+        "preferences": {
+         "email": true,
+         "sms": true,
+         "call": true,
+         "dnd": false
+        },
+        "relationships": [],
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-10-11T13:00:00.000Z",
+        "updatedAt": "2026-10-11T15:00:00.000Z"
+       }
+      ],
+      "replaces": "Found 2 contacts matching query sarah: Sarah Johnson, sarah.johnson@brightside.example (active), Sarah Johnson, sjohnson@gmail.example (active)."
+     }
+    ]
+   },
+   "ms": 11138,
+   "traceFile": "action-probes/M01.A03.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M01.A02",
+   "name": "Get contact details",
+   "module": "M01",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "contactId": "ct_1"
+   },
+   "message": "Run the CRM action named \"Get contact details\" in the \"Contacts\" module with these input arguments: {\"contactId\":\"ct_1\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": true,
+   "expectedDomainHash": "fc3292809477eeb19c1bf4fc39dbad42d449f058a6572d21f81cc9e05e2bc181",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "done",
+    "text": "Rosa Ito (contact): email rosa.ito@acme.example, phone +15551460883, company Acme, tags vip, status active.",
+    "records": [
+     {
+      "noun": "contact",
+      "heading": "Contact",
+      "total": 1,
+      "items": [
+       {
+        "id": "ct_1",
+        "firstName": "Rosa",
+        "lastName": "Ito",
+        "name": "Rosa Ito",
+        "email": "rosa.ito@acme.example",
+        "phone": "+15551460883",
+        "company": "Acme",
+        "companyId": null,
+        "ownerId": "us_4",
+        "tags": [
+         "vip"
+        ],
+        "preferences": {
+         "email": true,
+         "sms": false,
+         "call": true,
+         "dnd": false
+        },
+        "relationships": [],
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-08-25T15:00:00.000Z",
+        "updatedAt": "2026-08-25T15:00:00.000Z"
+       }
+      ],
+      "replaces": "Rosa Ito (contact): email rosa.ito@acme.example, phone +15551460883, company Acme, tags vip, status active."
+     }
+    ]
+   },
+   "ms": 11330,
+   "traceFile": "action-probes/M01.A02.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M01.A01",
+   "name": "Create contact",
+   "module": "M01",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "firstName": "Grace",
+    "lastName": "Hopper",
+    "email": "grace@navy.example"
+   },
+   "message": "Run the CRM action named \"Create contact\" in the \"Contacts\" module with these input arguments: {\"firstName\":\"Grace\",\"lastName\":\"Hopper\",\"email\":\"grace@navy.example\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "b0c515b86852d55e8bb9cf4dfa6a5a4f313195fa28b93fd8427ee53f65550803",
+   "actualDomainHash": "4687df49e1453dcd08901cfdcdcdbed64f170f2323792a4051b5ea21d77def69",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Create contact (Grace Hopper).",
+    "records": [
+     {
+      "noun": "contact",
+      "heading": "Contact",
+      "total": 1,
+      "items": [
+       {
+        "id": "ct_39",
+        "firstName": "Grace",
+        "lastName": "Hopper",
+        "name": "Grace Hopper",
+        "email": "grace@navy.example",
+        "phone": null,
+        "company": null,
+        "companyId": null,
+        "ownerId": null,
+        "tags": [],
+        "preferences": {
+         "email": true,
+         "sms": true,
+         "call": true,
+         "dnd": false
+        },
+        "relationships": [],
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-10-21T14:00:00.000Z",
+        "updatedAt": "2026-10-21T14:00:00.000Z"
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 13372,
+   "traceFile": "action-probes/M01.A01.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M01.A05",
+   "name": "Archive contact",
+   "module": "M01",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M01.A05"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "contactId": "ct_39"
+   },
+   "message": "Run the CRM action named \"Archive contact\" in the \"Contacts\" module with these input arguments: {\"contactId\":\"ct_39\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "7fa90d944b9d83b9fa451495bbaf1f46bc54e70340d730f8eeb1979f68a28c71",
+   "actualDomainHash": "085677b2b8a6fd8643e8603f112fc215f0929e86744b990b9295341d2f582d6e",
+   "finalReply": {
+    "status": "unsupported",
+    "text": "The requested “Archive contact” action is not available in this version of the Contacts module.\nAlternatives: Update the contact’s details",
+    "options": [
+     "Update the contact’s details"
+    ]
+   },
+   "ms": 13253,
+   "traceFile": "action-probes/M01.A05.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M01.A06",
+   "name": "Merge duplicate contacts",
+   "module": "M01",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M01.A06"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "keepId": "ct_39",
+    "duplicateId": "ct_40"
+   },
+   "message": "Run the CRM action named \"Merge duplicate contacts\" in the \"Contacts\" module with these input arguments: {\"keepId\":\"ct_39\",\"duplicateId\":\"ct_40\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "71082111c2a8c1efd7b448daac235ed69ace4da9188f4ae5b9a074db28ce218e",
+   "actualDomainHash": "45466bed75c39b10edc3309e8af07436f54a87c7cd862dfc6148a26b5d35f509",
+   "finalReply": {
+    "status": "unsupported",
+    "text": "The requested “Merge duplicate contacts” action is not available in this version."
+   },
+   "ms": 11309,
+   "traceFile": "action-probes/M01.A06.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M01.A07",
+   "name": "Assign contact owner",
+   "module": "M01",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "contactId": "ct_1",
+    "ownerId": "us_4"
+   },
+   "message": "Run the CRM action named \"Assign contact owner\" in the \"Contacts\" module with these input arguments: {\"contactId\":\"ct_1\",\"ownerId\":\"us_4\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "0cd22a33bfc439c8723ace0dd02bab5ca122ab1178ef1ad549f8072158b1c61b",
+   "actualDomainHash": "48cd6abde949ac3ab0e731b7359ba3b4f8b122025218f81c97b84fde43fe5fc5",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Assign contact owner (Rosa Ito).",
+    "records": [
+     {
+      "noun": "contact",
+      "heading": "Contact",
+      "total": 1,
+      "items": [
+       {
+        "id": "ct_1",
+        "firstName": "Rosa",
+        "lastName": "Ito",
+        "name": "Rosa Ito",
+        "email": "rosa.ito@acme.example",
+        "phone": "+15551460883",
+        "company": "Acme",
+        "companyId": null,
+        "ownerId": "us_4",
+        "tags": [
+         "vip"
+        ],
+        "preferences": {
+         "email": true,
+         "sms": false,
+         "call": true,
+         "dnd": false
+        },
+        "relationships": [],
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-08-25T15:00:00.000Z",
+        "updatedAt": "2026-10-21T14:00:00.000Z"
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 11506,
+   "traceFile": "action-probes/M01.A07.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M01.A08",
+   "name": "Set communication preferences",
+   "module": "M01",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "contactId": "ct_1",
+    "sms": false
+   },
+   "message": "Run the CRM action named \"Set communication preferences\" in the \"Contacts\" module with these input arguments: {\"contactId\":\"ct_1\",\"sms\":false}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "0cd22a33bfc439c8723ace0dd02bab5ca122ab1178ef1ad549f8072158b1c61b",
+   "actualDomainHash": "48cd6abde949ac3ab0e731b7359ba3b4f8b122025218f81c97b84fde43fe5fc5",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Set communication preferences (Rosa Ito).",
+    "records": [
+     {
+      "noun": "contact",
+      "heading": "Contact",
+      "total": 1,
+      "items": [
+       {
+        "id": "ct_1",
+        "firstName": "Rosa",
+        "lastName": "Ito",
+        "name": "Rosa Ito",
+        "email": "rosa.ito@acme.example",
+        "phone": "+15551460883",
+        "company": "Acme",
+        "companyId": null,
+        "ownerId": "us_4",
+        "tags": [
+         "vip"
+        ],
+        "preferences": {
+         "email": true,
+         "sms": false,
+         "call": true,
+         "dnd": false
+        },
+        "relationships": [],
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-08-25T15:00:00.000Z",
+        "updatedAt": "2026-10-21T14:00:00.000Z"
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 12471,
+   "traceFile": "action-probes/M01.A08.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M01.A09",
+   "name": "Add contact relationship",
+   "module": "M01",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "contactId": "ct_1",
+    "relatedId": "ct_2",
+    "type": "colleague"
+   },
+   "message": "Run the CRM action named \"Add contact relationship\" in the \"Contacts\" module with these input arguments: {\"contactId\":\"ct_1\",\"relatedId\":\"ct_2\",\"type\":\"colleague\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "e4e7e526b2f580d60d39d08b4e5c1c5e679790d762aead1669f364a23e746dc4",
+   "actualDomainHash": "12534cba13fbfc08b00ae3084ec7177dbd2d6e8c89668b2a73b4be593d93db5a",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Add contact relationship (Rosa Ito).",
+    "records": [
+     {
+      "noun": "contact",
+      "heading": "Contact",
+      "total": 1,
+      "items": [
+       {
+        "id": "ct_1",
+        "firstName": "Rosa",
+        "lastName": "Ito",
+        "name": "Rosa Ito",
+        "email": "rosa.ito@acme.example",
+        "phone": "+15551460883",
+        "company": "Acme",
+        "companyId": null,
+        "ownerId": "us_4",
+        "tags": [
+         "vip"
+        ],
+        "preferences": {
+         "email": true,
+         "sms": false,
+         "call": true,
+         "dnd": false
+        },
+        "relationships": [
+         {
+          "contactId": "ct_2",
+          "type": "colleague"
+         }
+        ],
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-08-25T15:00:00.000Z",
+        "updatedAt": "2026-10-21T14:00:00.000Z"
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 11829,
+   "traceFile": "action-probes/M01.A09.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M02.A01",
+   "name": "Create company",
+   "module": "M02",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M02.A01"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "name": "Initech",
+    "domain": "initech.example"
+   },
+   "message": "Run the CRM action named \"Create company\" in the \"Companies\" module with these input arguments: {\"name\":\"Initech\",\"domain\":\"initech.example\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "2101f333f53397d458824a3c5d0304b5692827f59d20583fe67afc757d6ed51c",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "unsupported",
+    "text": "The requested “Create company” action is not available in this version. The listed company action can update an existing company, but it cannot create one."
+   },
+   "ms": 12304,
+   "traceFile": "action-probes/M02.A01.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M02.A02",
+   "name": "Get company details",
+   "module": "M02",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "companyId": "co_1"
+   },
+   "message": "Run the CRM action named \"Get company details\" in the \"Companies\" module with these input arguments: {\"companyId\":\"co_1\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": true,
+   "expectedDomainHash": "d93b05651f0ba5425f5078ca86b2388ed3ef536bb9d40059ca580de7bb0aa727",
+   "actualDomainHash": "c47af631775cc4e5ed1a29e6c850d94d84bac3e0a0051296bdbf4b453e2ef118",
+   "finalReply": {
+    "status": "done",
+    "text": "Company 139 (company): domain company139.example, status active, contact count 0.",
+    "records": [
+     {
+      "noun": "company",
+      "heading": "Company",
+      "total": 1,
+      "items": [
+       {
+        "id": "co_1",
+        "name": "Company 139",
+        "domain": "company139.example",
+        "industry": null,
+        "size": null,
+        "phone": null,
+        "address": null,
+        "accountManagerId": null,
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-10-21T14:00:00.000Z",
+        "updatedAt": "2026-10-21T14:00:00.000Z",
+        "contactCount": 0
+       }
+      ],
+      "replaces": "Company 139 (company): domain company139.example, status active, contact count 0."
+     }
+    ]
+   },
+   "ms": 11200,
+   "traceFile": "action-probes/M02.A02.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M01.A10",
+   "name": "View contact activity timeline",
+   "module": "M01",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "contactId": "ct_1"
+   },
+   "message": "Run the CRM action named \"View contact activity timeline\" in the \"Contacts\" module with these input arguments: {\"contactId\":\"ct_1\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": true,
+   "expectedDomainHash": "fc3292809477eeb19c1bf4fc39dbad42d449f058a6572d21f81cc9e05e2bc181",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "done",
+    "text": "Found 2 contacts: ?, ?.",
+    "records": [
+     {
+      "noun": "contact",
+      "heading": "Found 2 contacts",
+      "total": 2,
+      "items": [
+       {
+        "at": "2026-10-12T15:00:00.000Z",
+        "kind": "opportunity",
+        "summary": "Deal \"Acme - Agency plan\" $9600 (open)",
+        "ref": "op_1"
+       },
+       {
+        "at": "2026-08-25T15:00:00.000Z",
+        "kind": "created",
+        "summary": "Contact Rosa Ito created",
+        "ref": "ct_1"
+       }
+      ],
+      "replaces": "Found 2 contacts: ?, ?."
+     }
+    ]
+   },
+   "ms": 17736,
+   "traceFile": "action-probes/M01.A10.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M02.A04",
+   "name": "Update company details",
+   "module": "M02",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "companyId": "co_1",
+    "industry": "Software"
+   },
+   "message": "Run the CRM action named \"Update company details\" in the \"Companies\" module with these input arguments: {\"companyId\":\"co_1\",\"industry\":\"Software\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "0381960c11e56e15e7700a2133f3eeea367f3ca186f058d505072489d78fb5d3",
+   "actualDomainHash": "0d70737252caf54aab2db31f360f47c4f77c2536a6160e3cb1b9a1e5015229aa",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Update company details (Company 139).",
+    "records": [
+     {
+      "noun": "company",
+      "heading": "Company",
+      "total": 1,
+      "items": [
+       {
+        "id": "co_1",
+        "name": "Company 139",
+        "domain": "company139.example",
+        "industry": "Software",
+        "size": null,
+        "phone": null,
+        "address": null,
+        "accountManagerId": null,
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-10-21T14:00:00.000Z",
+        "updatedAt": "2026-10-21T14:00:00.000Z"
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 5476,
+   "traceFile": "action-probes/M02.A04.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M02.A05",
+   "name": "Archive company",
+   "module": "M02",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M02.A05"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "companyId": "co_1"
+   },
+   "message": "Run the CRM action named \"Archive company\" in the \"Companies\" module with these input arguments: {\"companyId\":\"co_1\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "535a318bc0b68f3d764bf2b42b917b8b8d9cbd63dc3db5827f182d4451632556",
+   "actualDomainHash": "c47af631775cc4e5ed1a29e6c850d94d84bac3e0a0051296bdbf4b453e2ef118",
+   "finalReply": {
+    "status": "unsupported",
+    "text": "The requested “Archive company” action isn’t available in this version; the listed company action only updates company details.\nAlternatives: Update company details",
+    "options": [
+     "Update company details"
+    ]
+   },
+   "ms": 13595,
+   "traceFile": "action-probes/M02.A05.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M02.A03",
+   "name": "Search companies",
+   "module": "M02",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "query": "Initech Search"
+   },
+   "message": "Run the CRM action named \"Search companies\" in the \"Companies\" module with these input arguments: {\"query\":\"Initech Search\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": true,
+   "expectedDomainHash": "f84549565819dfba157eb0dfce01318024bc7327def701c6f7a8eaae056acb35",
+   "actualDomainHash": "47fc244482e801a16534397a24fecf92e2ff17f304636f7c271c8e6ae4f48695",
+   "finalReply": {
+    "status": "done",
+    "text": "Found 1 company: Initech Search: domain initech-search.example, status active.",
+    "records": [
+     {
+      "noun": "company",
+      "heading": "Found 1 company matching query Initech Search",
+      "total": 1,
+      "items": [
+       {
+        "id": "co_1",
+        "name": "Initech Search",
+        "domain": "initech-search.example",
+        "industry": null,
+        "size": null,
+        "phone": null,
+        "address": null,
+        "accountManagerId": null,
+        "status": "active",
+        "mergedInto": null,
+        "createdAt": "2026-10-21T14:00:00.000Z",
+        "updatedAt": "2026-10-21T14:00:00.000Z"
+       }
+      ],
+      "replaces": "Found 1 company: Initech Search: domain initech-search.example, status active."
+     }
+    ]
+   },
+   "ms": 19338,
+   "traceFile": "action-probes/M02.A03.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M02.A07",
+   "name": "Unlink contact from company",
+   "module": "M02",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "companyId": "co_1",
+    "contactId": "ct_39"
+   },
+   "message": "Run the CRM action named \"Unlink contact from company\" in the \"Companies\" module with these input arguments: {\"companyId\":\"co_1\",\"contactId\":\"ct_39\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "60538fae6bdfd60aa416e55a1f103799962be497669c250e8bab19036d3cc720",
+   "actualDomainHash": "66af52b60f1051227af1fc1f6413290bb2793741f1ca398cfff5dd56caa57232",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Unlink contact from company.",
+    "records": [
+     {
+      "noun": "company",
+      "heading": "Company",
+      "total": 1,
+      "items": [
+       {
+        "company": {
+         "id": "co_1",
+         "name": "Company 139",
+         "domain": "company139.example",
+         "industry": null,
+         "size": null,
+         "phone": null,
+         "address": null,
+         "accountManagerId": null,
+         "status": "active",
+         "mergedInto": null,
+         "createdAt": "2026-10-21T14:00:00.000Z",
+         "updatedAt": "2026-10-21T14:00:00.000Z"
+        },
+        "contact": {
+         "id": "ct_39",
+         "name": "Contact140 Test",
+         "companyId": null,
+         "company": "Company 139"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 12202,
+   "traceFile": "action-probes/M02.A07.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M02.A06",
+   "name": "Link contact to company",
+   "module": "M02",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "companyId": "co_1",
+    "contactId": "ct_39"
+   },
+   "message": "Run the CRM action named \"Link contact to company\" in the \"Companies\" module with these input arguments: {\"companyId\":\"co_1\",\"contactId\":\"ct_39\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "8f4dbcfe4f6a1d2a6300811580f774aebf63269a17827cbb0a36ec55d28e7071",
+   "actualDomainHash": "6d8289b9b0feb37cea13deb51d2ca7cf0b54e08e62f4cd66c0eb20fbb06fb993",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Link contact to company.",
+    "records": [
+     {
+      "noun": "company",
+      "heading": "Company",
+      "total": 1,
+      "items": [
+       {
+        "company": {
+         "id": "co_1",
+         "name": "Company 139",
+         "domain": "company139.example",
+         "industry": null,
+         "size": null,
+         "phone": null,
+         "address": null,
+         "accountManagerId": null,
+         "status": "active",
+         "mergedInto": null,
+         "createdAt": "2026-10-21T14:00:00.000Z",
+         "updatedAt": "2026-10-21T14:00:00.000Z"
+        },
+        "contact": {
+         "id": "ct_39",
+         "name": "Contact140 Test",
+         "companyId": "co_1",
+         "company": "Company 139"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 18093,
+   "traceFile": "action-probes/M02.A06.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M02.A09",
+   "name": "Merge duplicate companies",
+   "module": "M02",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M02.A09"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "companyId": "co_1",
+    "duplicateId": "co_2"
+   },
+   "message": "Run the CRM action named \"Merge duplicate companies\" in the \"Companies\" module with these input arguments: {\"companyId\":\"co_1\",\"duplicateId\":\"co_2\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "bbb1435648e7572eaac17b1ad7b3c3a14286906c0f8c2b635dc61bb578da39cf",
+   "actualDomainHash": "bb38b97340f588c12779ae2e4c432592a739560ec6df20805192336dd3ea8d27",
+   "finalReply": {
+    "status": "failed",
+    "text": "The planner failed: Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f076b827f69-MAA)",
+    "infra": "provider"
+   },
+   "ms": 10923,
+   "traceFile": "action-probes/M02.A09.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M02.A08",
+   "name": "Assign account manager",
+   "module": "M02",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M02.A08"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "companyId": "co_1",
+    "accountManagerId": "us_11"
+   },
+   "message": "Run the CRM action named \"Assign account manager\" in the \"Companies\" module with these input arguments: {\"companyId\":\"co_1\",\"accountManagerId\":\"us_11\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "ee82749deaffbea4dcf6e4da1a15f0456a01166b4a4ab81dae3e20589d852bec",
+   "actualDomainHash": "e3c724063a0c94d6803d99a9f3b8aecf2a5b36d06469d4f42a06caac36f952f0",
+   "finalReply": {
+    "status": "failed",
+    "text": "The planner failed: Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f0f7b637f78-MAA)",
+    "infra": "provider"
+   },
+   "ms": 12561,
+   "traceFile": "action-probes/M02.A08.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M03.A01",
+   "name": "Create lead",
+   "module": "M03",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M03.A01"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "firstName": "Omar",
+    "lastName": "Haddad",
+    "email": "omar@haddad.example",
+    "source": "website"
+   },
+   "message": "Run the CRM action named \"Create lead\" in the \"Leads\" module with these input arguments: {\"firstName\":\"Omar\",\"lastName\":\"Haddad\",\"email\":\"omar@haddad.example\",\"source\":\"website\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "c126827e6c1d8adb4457eaf9dd01144bb9db2d2286639feafbfdf2397e8d240d",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "failed",
+    "text": "The planner failed: Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f0f5e807f7c-MAA)",
+    "infra": "provider"
+   },
+   "ms": 5041,
+   "traceFile": "action-probes/M03.A01.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M02.A10",
+   "name": "List company contacts",
+   "module": "M02",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M02.A10"
+    }
+   ],
+   "args": {
+    "companyId": "co_1"
+   },
+   "message": "Run the CRM action named \"List company contacts\" in the \"Companies\" module with these input arguments: {\"companyId\":\"co_1\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "8f4dbcfe4f6a1d2a6300811580f774aebf63269a17827cbb0a36ec55d28e7071",
+   "actualDomainHash": "6d8289b9b0feb37cea13deb51d2ca7cf0b54e08e62f4cd66c0eb20fbb06fb993",
+   "finalReply": {
+    "status": "failed",
+    "text": "The planner failed: Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f189d59d5da-CJB)",
+    "infra": "provider"
+   },
+   "ms": 11849,
+   "traceFile": "action-probes/M02.A10.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M03.A02",
+   "name": "Get lead details",
+   "module": "M03",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M03.A02"
+    }
+   ],
+   "args": {
+    "leadId": "ld_1"
+   },
+   "message": "Run the CRM action named \"Get lead details\" in the \"Leads\" module with these input arguments: {\"leadId\":\"ld_1\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "fc3292809477eeb19c1bf4fc39dbad42d449f058a6572d21f81cc9e05e2bc181",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "failed",
+    "text": "The planner failed: Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f26a9605f2a-CJB)",
+    "infra": "provider"
+   },
+   "ms": 5026,
+   "traceFile": "action-probes/M03.A02.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M03.A03",
+   "name": "Search leads",
+   "module": "M03",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M03.A03"
+    }
+   ],
+   "args": {
+    "source": "facebook_ads",
+    "unassigned": true
+   },
+   "message": "Run the CRM action named \"Search leads\" in the \"Leads\" module with these input arguments: {\"source\":\"facebook_ads\",\"unassigned\":true}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "fc3292809477eeb19c1bf4fc39dbad42d449f058a6572d21f81cc9e05e2bc181",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "failed",
+    "text": "The planner failed: Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f2dccd349be-CJB)",
+    "infra": "provider"
+   },
+   "ms": 4879,
+   "traceFile": "action-probes/M03.A03.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M03.A04",
+   "name": "Update lead details",
+   "module": "M03",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M03.A04"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "leadId": "ld_1",
+    "company": "Northwind"
+   },
+   "message": "Run the CRM action named \"Update lead details\" in the \"Leads\" module with these input arguments: {\"leadId\":\"ld_1\",\"company\":\"Northwind\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "c34fd44e8cfbea298288c58dc0858c98122fadebd0ddea2e4379173a84d6ba1e",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "failed",
+    "text": "The planner failed: Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f2ea90b0b22-CJB)",
+    "infra": "provider"
+   },
+   "ms": 4826,
+   "traceFile": "action-probes/M03.A04.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M03.A05",
+   "name": "Assign lead owner",
+   "module": "M03",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M03.A05"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "leadId": "ld_1",
+    "ownerId": "us_4"
+   },
+   "message": "Run the CRM action named \"Assign lead owner\" in the \"Leads\" module with these input arguments: {\"leadId\":\"ld_1\",\"ownerId\":\"us_4\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "fa57f96af6249f9697e80e63da21a4f40793b78dcda18d70ade23a1e32c71217",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "failed",
+    "text": "The planner failed: Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f375d4e5909-CJB)",
+    "infra": "provider"
+   },
+   "ms": 4883,
+   "traceFile": "action-probes/M03.A05.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M03.A06",
+   "name": "Set lead source",
+   "module": "M03",
+   "pass": false,
+   "infra": "provider",
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M03.A06"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "leadId": "ld_1",
+    "source": "referral"
+   },
+   "message": "Run the CRM action named \"Set lead source\" in the \"Leads\" module with these input arguments: {\"leadId\":\"ld_1\",\"source\":\"referral\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "bfbec393e1800e91d80bc166b67cac2cf618fee84733673b39a57023a836cde8",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "failed",
+    "text": "The planner failed: Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f44d859498d-CJB)",
+    "infra": "provider"
+   },
+   "ms": 4842,
+   "traceFile": "action-probes/M03.A06.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M03.A07",
+   "name": "Record qualification answers",
+   "module": "M03",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M03.A07"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "leadId": "ld_1",
+    "budget": "$5k/yr",
+    "need": "CRM for 10 reps"
+   },
+   "message": "Run the CRM action named \"Record qualification answers\" in the \"Leads\" module with these input arguments: {\"leadId\":\"ld_1\",\"budget\":\"$5k/yr\",\"need\":\"CRM for 10 reps\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "69d6bd9d1076195bdae5162ea2bb98575efa587e44643b590a686fabbd1be31c",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "unsupported",
+    "text": "The requested “Record qualification answers” action is not available in this version. I can’t substitute another action or create other records."
+   },
+   "ms": 13371,
+   "traceFile": "action-probes/M03.A07.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M03.A08",
+   "name": "Update lead score",
+   "module": "M03",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "leadId": "ld_1",
+    "delta": 10
+   },
+   "message": "Run the CRM action named \"Update lead score\" in the \"Leads\" module with these input arguments: {\"leadId\":\"ld_1\",\"delta\":10}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "1883ee451f01a9ab9e0f0e7e3162307b0fbb5a0398065932adb25d72c15a7158",
+   "actualDomainHash": "1472c77c1c22d4f6a706b9140e41c1ef9458009bedf2891ab2afb8ca501f2b2f",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Update lead score (Hiro Reyes).",
+    "records": [
+     {
+      "noun": "lead",
+      "heading": "Lead",
+      "total": 1,
+      "items": [
+       {
+        "id": "ld_1",
+        "firstName": "Hiro",
+        "lastName": "Reyes",
+        "name": "Hiro Reyes",
+        "email": "hiro.reyes@hooli-lead.example",
+        "phone": null,
+        "company": "Hooli",
+        "source": "referral",
+        "campaignId": null,
+        "status": "qualified",
+        "score": 81,
+        "ownerId": "us_5",
+        "tags": [],
+        "qualification": {
+         "budget": "$50k+",
+         "authority": "decision maker",
+         "need": "automation",
+         "timeline": "this month"
+        },
+        "disqualifyReason": null,
+        "disqualifyNote": null,
+        "convertedTo": null,
+        "createdAt": "2026-10-13T14:00:00.000Z",
+        "updatedAt": "2026-10-21T14:00:00.000Z"
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 14432,
+   "traceFile": "action-probes/M03.A08.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M03.A10",
+   "name": "Convert lead to opportunity",
+   "module": "M03",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M03.A10"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "3 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "leadId": "ld_46",
+    "value": 5000
+   },
+   "message": "Run the CRM action named \"Convert lead to opportunity\" in the \"Leads\" module with these input arguments: {\"leadId\":\"ld_46\",\"value\":5000}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "ea9b3675e161793b4d92bf5ec227a4d8acbfe2c9ecb241e04cbb0d0b9e555cdb",
+   "actualDomainHash": "c026beaf89a7a9aec3f37dc4b9517b9e68c302810c254b1b65b44cbd8f133dd3",
+   "finalReply": {
+    "status": "unsupported",
+    "text": "“Convert lead to opportunity” is not available in this version of the CRM actions, so I can’t run it without substituting a different action.\nAlternatives: Update the lead’s details or mark it contacted.",
+    "options": [
+     "Update the lead’s details or mark it contacted."
+    ]
+   },
+   "ms": 11699,
+   "traceFile": "action-probes/M03.A10.json",
+   "stateDifferenceCount": 3
+  },
+  {
+   "id": "M03.A09",
+   "name": "Disqualify lead with reason",
+   "module": "M03",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M03.A09"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "leadId": "ld_46",
+    "reason": "no_budget"
+   },
+   "message": "Run the CRM action named \"Disqualify lead with reason\" in the \"Leads\" module with these input arguments: {\"leadId\":\"ld_46\",\"reason\":\"no_budget\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "48e5665e770b8e9b273eaa519e84bcdc52a37e4431e13289e02f79745d456a04",
+   "actualDomainHash": "2fc52fcaf0f0f0b0b4acce01db974163ad89eef2111f3298cbba61584c65e0fd",
+   "finalReply": {
+    "status": "unsupported",
+    "text": "“Disqualify lead with reason” is not available in the listed actions. I can’t substitute a different action or create other records."
+   },
+   "ms": 15444,
+   "traceFile": "action-probes/M03.A09.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M04.A02",
+   "name": "Get opportunity details",
+   "module": "M04",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "opportunityId": "op_1"
+   },
+   "message": "Run the CRM action named \"Get opportunity details\" in the \"Opportunities\" module with these input arguments: {\"opportunityId\":\"op_1\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": true,
+   "expectedDomainHash": "fc3292809477eeb19c1bf4fc39dbad42d449f058a6572d21f81cc9e05e2bc181",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "done",
+    "text": "Acme - Agency plan (opportunity): value 9600, currency USD, status open, expected close date 2026-11-06, pipeline name Sales Pipeline, stage name Qualified.",
+    "records": [
+     {
+      "noun": "opportunity",
+      "heading": "Opportunity",
+      "total": 1,
+      "items": [
+       {
+        "id": "op_1",
+        "name": "Acme - Agency plan",
+        "contactId": "ct_1",
+        "leadId": null,
+        "pipelineId": "pl_1",
+        "stageId": "st_14_2",
+        "value": 9600,
+        "currency": "USD",
+        "ownerId": "us_4",
+        "status": "open",
+        "expectedCloseDate": "2026-11-06",
+        "lostReason": null,
+        "createdAt": "2026-10-12T15:00:00.000Z",
+        "closedAt": null,
+        "pipelineName": "Sales Pipeline",
+        "stageName": "Qualified",
+        "probability": 25,
+        "weightedValue": 2400,
+        "contactName": "Rosa Ito"
+       }
+      ],
+      "replaces": "Acme - Agency plan (opportunity): value 9600, currency USD, status open, expected close date 2026-11-06, pipeline name Sales Pipeline, stage name Qualified."
+     }
+    ]
+   },
+   "ms": 11154,
+   "traceFile": "action-probes/M04.A02.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M04.A01",
+   "name": "Create opportunity",
+   "module": "M04",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "name": "Brightside - Agency plan",
+    "contactId": "ct_31",
+    "value": 9600,
+    "ownerId": "us_2"
+   },
+   "message": "Run the CRM action named \"Create opportunity\" in the \"Opportunities\" module with these input arguments: {\"name\":\"Brightside - Agency plan\",\"contactId\":\"ct_31\",\"value\":9600,\"ownerId\":\"us_2\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "a6b8c4b5cb2ae0f45dacc4addb01c502ccc4291d96ef08d919003687992b05cb",
+   "actualDomainHash": "1e41179d97d628c809c8168a4e4fdbc0508f566ff970b529bf78f3e28e99eaf2",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Create opportunity (Brightside - Agency plan).",
+    "records": [
+     {
+      "noun": "opportunity",
+      "heading": "Opportunity",
+      "total": 1,
+      "items": [
+       {
+        "id": "op_11",
+        "name": "Brightside - Agency plan",
+        "contactId": "ct_31",
+        "leadId": null,
+        "pipelineId": "pl_1",
+        "stageId": "st_14_1",
+        "value": 9600,
+        "currency": "USD",
+        "ownerId": "us_2",
+        "status": "open",
+        "expectedCloseDate": null,
+        "lostReason": null,
+        "createdAt": "2026-10-21T14:00:00.000Z",
+        "closedAt": null
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 12973,
+   "traceFile": "action-probes/M04.A01.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M04.A04",
+   "name": "Update opportunity value",
+   "module": "M04",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "target-action-not-executed",
+     "detail": "M04.A04"
+    },
+    {
+     "kind": "domain-state-different",
+     "detail": "1 records differ"
+    },
+    {
+     "kind": "write-count-different",
+     "detail": "0 writes, expected 1"
+    }
+   ],
+   "args": {
+    "opportunityId": "op_1",
+    "value": 15000
+   },
+   "message": "Run the CRM action named \"Update opportunity value\" in the \"Opportunities\" module with these input arguments: {\"opportunityId\":\"op_1\",\"value\":15000}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 0,
+   "outputMatches": false,
+   "expectedDomainHash": "1b9e649eeab328f587b6a810fdfc7620ea21b3b09967eec03c2e5e06f846371b",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "unsupported",
+    "text": "The requested “Update opportunity value” action is not available in this version."
+   },
+   "ms": 11046,
+   "traceFile": "action-probes/M04.A04.json",
+   "stateDifferenceCount": 1
+  },
+  {
+   "id": "M04.A03",
+   "name": "Search opportunities",
+   "module": "M04",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "ownerId": "us_2",
+    "minValue": 1000
+   },
+   "message": "Run the CRM action named \"Search opportunities\" in the \"Opportunities\" module with these input arguments: {\"ownerId\":\"us_2\",\"minValue\":1000}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 0,
+   "actualWrites": 0,
+   "outputMatches": true,
+   "expectedDomainHash": "fc3292809477eeb19c1bf4fc39dbad42d449f058a6572d21f81cc9e05e2bc181",
+   "actualDomainHash": "09ef2165f569d5b50f2d550fbdcb18a4f3638670e20524491860048998323a68",
+   "finalReply": {
+    "status": "done",
+    "text": "Found 3 opportunities matching min value 1000: Stark - Starter plan (open), Soylent - Starter plan (open), Hooli - Agency plan (open).",
+    "records": [
+     {
+      "noun": "opportunity",
+      "heading": "Found 3 opportunities matching min value 1000",
+      "total": 3,
+      "items": [
+       {
+        "id": "op_3",
+        "name": "Stark - Starter plan",
+        "contactId": "ct_3",
+        "leadId": null,
+        "pipelineId": "pl_1",
+        "stageId": "st_14_3",
+        "value": 24000,
+        "currency": "USD",
+        "ownerId": "us_2",
+        "status": "open",
+        "expectedCloseDate": "2026-11-03",
+        "lostReason": null,
+        "createdAt": "2026-09-13T10:00:00.000Z",
+        "closedAt": null,
+        "pipelineName": "Sales Pipeline",
+        "stageName": "Proposal",
+        "probability": 50,
+        "weightedValue": 12000,
+        "contactName": "Ana Ruiz"
+       },
+       {
+        "id": "op_8",
+        "name": "Soylent - Starter plan",
+        "contactId": "ct_8",
+        "leadId": null,
+        "pipelineId": "pl_1",
+        "stageId": "st_14_1",
+        "value": 24000,
+        "currency": "USD",
+        "ownerId": "us_2",
+        "status": "open",
+        "expectedCloseDate": "2026-12-05",
+        "lostReason": null,
+        "createdAt": "2026-09-09T10:00:00.000Z",
+        "closedAt": null,
+        "pipelineName": "Sales Pipeline",
+        "stageName": "New",
+        "probability": 10,
+        "weightedValue": 2400,
+        "contactName": "Victor Brown"
+       },
+       {
+        "id": "op_7",
+        "name": "Hooli - Agency plan",
+        "contactId": "ct_7",
+        "leadId": null,
+        "pipelineId": "pl_1",
+        "stageId": "st_14_4",
+        "value": 1200,
+        "currency": "USD",
+        "ownerId": "us_2",
+        "status": "open",
+        "expectedCloseDate": "2026-11-26",
+        "lostReason": null,
+        "createdAt": "2026-09-26T15:00:00.000Z",
+        "closedAt": null,
+        "pipelineName": "Sales Pipeline",
+        "stageName": "Negotiation",
+        "probability": 75,
+        "weightedValue": 900,
+        "contactName": "Omar Larsen"
+       }
+      ],
+      "replaces": "Found 3 opportunities matching min value 1000: Stark - Starter plan (open), Soylent - Starter plan (open), Hooli - Agency plan (open)."
+     }
+    ]
+   },
+   "ms": 12723,
+   "traceFile": "action-probes/M04.A03.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M04.A05",
+   "name": "Move opportunity to stage",
+   "module": "M04",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "opportunityId": "op_1",
+    "stage": "Negotiation"
+   },
+   "message": "Run the CRM action named \"Move opportunity to stage\" in the \"Opportunities\" module with these input arguments: {\"opportunityId\":\"op_1\",\"stage\":\"Negotiation\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "994109a3ceac0d9dec343fa32a5297671001df2828bcf1e24e08cc8b99ad149f",
+   "actualDomainHash": "7f5a553ac57fa8b83b8c793c36af6a4fedfe52fa2fe63fe5ac77dec4ef987a41",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Move opportunity to stage (Acme - Agency plan).",
+    "records": [
+     {
+      "noun": "opportunity",
+      "heading": "Opportunity",
+      "total": 1,
+      "items": [
+       {
+        "id": "op_1",
+        "name": "Acme - Agency plan",
+        "contactId": "ct_1",
+        "leadId": null,
+        "pipelineId": "pl_1",
+        "stageId": "st_14_4",
+        "value": 9600,
+        "currency": "USD",
+        "ownerId": "us_4",
+        "status": "open",
+        "expectedCloseDate": "2026-11-06",
+        "lostReason": null,
+        "createdAt": "2026-10-12T15:00:00.000Z",
+        "closedAt": null,
+        "pipelineName": "Sales Pipeline",
+        "stageName": "Negotiation",
+        "probability": 75,
+        "weightedValue": 7200,
+        "contactName": "Rosa Ito"
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 10833,
+   "traceFile": "action-probes/M04.A05.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M04.A06",
+   "name": "Assign opportunity owner",
+   "module": "M04",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "opportunityId": "op_1",
+    "ownerId": "us_5"
+   },
+   "message": "Run the CRM action named \"Assign opportunity owner\" in the \"Opportunities\" module with these input arguments: {\"opportunityId\":\"op_1\",\"ownerId\":\"us_5\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "1cd36cfe2733446a8110a1c91d3c2bce6ff0d050edad707a84d7b2d6bf95f955",
+   "actualDomainHash": "919ecef4a2085357e7d43097eb537f317ee17c2e14c702395e5538eeeab9bb32",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Assign opportunity owner (Acme - Agency plan).",
+    "records": [
+     {
+      "noun": "opportunity",
+      "heading": "Opportunity",
+      "total": 1,
+      "items": [
+       {
+        "id": "op_1",
+        "name": "Acme - Agency plan",
+        "contactId": "ct_1",
+        "leadId": null,
+        "pipelineId": "pl_1",
+        "stageId": "st_14_2",
+        "value": 9600,
+        "currency": "USD",
+        "ownerId": "us_5",
+        "status": "open",
+        "expectedCloseDate": "2026-11-06",
+        "lostReason": null,
+        "createdAt": "2026-10-12T15:00:00.000Z",
+        "closedAt": null
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 12811,
+   "traceFile": "action-probes/M04.A06.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M04.A07",
+   "name": "Set expected close date",
+   "module": "M04",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "opportunityId": "op_1",
+    "expectedCloseDate": "2026-11-30"
+   },
+   "message": "Run the CRM action named \"Set expected close date\" in the \"Opportunities\" module with these input arguments: {\"opportunityId\":\"op_1\",\"expectedCloseDate\":\"2026-11-30\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "6ba93ff096363d33dc2ab09947d786598f1e7a63920735a5bf772a8ce84b5274",
+   "actualDomainHash": "aafceca4a9789e7589771ccf82ad6361ba89460f8b555d20d3cb99656246f58f",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Set expected close date (Acme - Agency plan).",
+    "records": [
+     {
+      "noun": "opportunity",
+      "heading": "Opportunity",
+      "total": 1,
+      "items": [
+       {
+        "id": "op_1",
+        "name": "Acme - Agency plan",
+        "contactId": "ct_1",
+        "leadId": null,
+        "pipelineId": "pl_1",
+        "stageId": "st_14_2",
+        "value": 9600,
+        "currency": "USD",
+        "ownerId": "us_4",
+        "status": "open",
+        "expectedCloseDate": "2026-11-30",
+        "lostReason": null,
+        "createdAt": "2026-10-12T15:00:00.000Z",
+        "closedAt": null
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 13874,
+   "traceFile": "action-probes/M04.A07.json",
+   "stateDifferenceCount": 0
+  },
+  {
+   "id": "M04.A08",
+   "name": "Mark opportunity won",
+   "module": "M04",
+   "pass": true,
+   "failures": [],
+   "args": {
+    "opportunityId": "op_1"
+   },
+   "message": "Run the CRM action named \"Mark opportunity won\" in the \"Opportunities\" module with these input arguments: {\"opportunityId\":\"op_1\"}. Use the supplied record IDs directly. Perform this action only; do not substitute a different action or create other records beyond its documented effects.",
+   "expectedWrites": 1,
+   "actualWrites": 1,
+   "outputMatches": true,
+   "expectedDomainHash": "6c55ccd6775e60d4d9937694917589f5b30b2c89f8cf2690aad83d47ff179926",
+   "actualDomainHash": "6726a347eeb76fec959b92e6f2cf0690286bc1a53fb50a4d19a7970e9a8f8ba6",
+   "finalReply": {
+    "status": "done",
+    "text": "Done: Mark opportunity won (Acme - Agency plan).",
+    "records": [
+     {
+      "noun": "opportunity",
+      "heading": "Opportunity",
+      "total": 1,
+      "items": [
+       {
+        "id": "op_1",
+        "name": "Acme - Agency plan",
+        "contactId": "ct_1",
+        "leadId": null,
+        "pipelineId": "pl_1",
+        "stageId": "st_14_2",
+        "value": 9600,
+        "currency": "USD",
+        "ownerId": "us_4",
+        "status": "won",
+        "expectedCloseDate": "2026-11-06",
+        "lostReason": null,
+        "createdAt": "2026-10-12T15:00:00.000Z",
+        "closedAt": "2026-10-21T14:00:00.000Z"
+       }
+      ]
+     }
+    ]
+   },
+   "ms": 14891,
+   "traceFile": "action-probes/M04.A08.json",
+   "stateDifferenceCount": 0
+  }
+ ]
+}

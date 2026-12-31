@@ -1,0 +1,72 @@
+{
+ "id": "cov-smartlist-duplicate-and-delete",
+ "category": "multi",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-smartlist-duplicate-and-delete: no fixture \"smartList\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M09"
+ ],
+ "scenario": {
+  "id": "cov-smartlist-duplicate-and-delete",
+  "category": "multi",
+  "modules": [
+   "M09"
+  ],
+  "setup": [
+   {
+    "fixture": "smartList",
+    "with": {
+     "name": "Hot leads",
+     "target": "lead",
+     "rules": [
+      {
+       "field": "source",
+       "op": "eq",
+       "value": "facebook_ads"
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Duplicate the Hot leads smart list as Hot leads copy, then delete the original Hot leads list",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M09.A09",
+     "M09.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM smart_lists WHERE json_extract(data,'$.name')='Hot leads'",
+     "equals": "deleted"
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM smart_lists WHERE json_extract(data,'$.name')='Hot leads copy'",
+     "equals": "active"
+    }
+   ]
+  }
+ }
+}

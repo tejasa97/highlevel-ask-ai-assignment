@@ -1,0 +1,72 @@
+{
+ "id": "cov-workflow-pause",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-workflow-pause: no fixture \"workflow\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M16"
+ ],
+ "scenario": {
+  "id": "cov-workflow-pause",
+  "category": "direct",
+  "modules": [
+   "M16"
+  ],
+  "setup": [
+   {
+    "fixture": "workflow",
+    "with": {
+     "name": "Welcome Series",
+     "status": "published",
+     "publishedAt": "2026-10-15T10:00:00.000Z",
+     "steps": [
+      {
+       "id": "step_1",
+       "kind": "wait",
+       "name": "Wait a day",
+       "actionId": null,
+       "args": {},
+       "waitMinutes": 1440,
+       "condition": null
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Pause the Welcome Series workflow",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M16.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM workflows WHERE json_extract(data,'$.name')='Welcome Series'",
+     "equals": "paused"
+    }
+   ]
+  }
+ }
+}

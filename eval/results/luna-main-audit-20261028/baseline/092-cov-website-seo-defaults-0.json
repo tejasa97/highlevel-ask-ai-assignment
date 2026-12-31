@@ -1,0 +1,59 @@
+{
+ "id": "cov-website-seo-defaults",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-website-seo-defaults: no fixture \"website\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M35"
+ ],
+ "scenario": {
+  "id": "cov-website-seo-defaults",
+  "category": "direct",
+  "modules": [
+   "M35"
+  ],
+  "setup": [
+   {
+    "fixture": "website",
+    "with": {
+     "name": "Acme Landing"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Set the default SEO title for Acme Landing to Acme | Home of better widgets",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M35.A08"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM websites WHERE json_extract(data,'$.name')='Acme Landing' AND json_extract(data,'$.seoDefaults.title') LIKE '%better widgets%'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

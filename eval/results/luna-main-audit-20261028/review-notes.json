@@ -1,0 +1,127 @@
+{
+  "indirect-who-is-waiting": {
+    "stage": "Planning: wrong argument \u2192 wrong answer",
+    "step": "Turn 1, s1: M11.A10",
+    "evidence": "Uses waitingOn=contact, which selects people who owe us a reply, instead of those waiting on our team. The look and final execution succeed; Luna answers with 25 conversations instead of the expected 11 and omits Tara Silva."
+  },
+  "brief-heldout-quiet-leads": {
+    "stage": "Planning: required mutation omitted",
+    "step": "Turn 1, s7.forEach.do",
+    "evidence": "Creates follow-up tasks but omits M03.A05 Assign lead owner. All execution steps finish; final ownership check is 1/5 expected leads assigned to eligible reps instead of 5/5."
+  },
+  "brief-complex-then-facebook-only": {
+    "stage": "Follow-up semantics / final data",
+    "step": "Turn 2: failed lookup_1; fallback s2 filter and s4 forEach",
+    "evidence": "First resolves a nonexistent literal Facebook campaign and skips dependent writes. Recovery then filters campaignId exists rather than Facebook source and creates tasks again instead of updating/cancelling the previous task set. Final steps report done, but no four expected Facebook-linked tasks are due tomorrow and three out-of-scope tasks remain open."
+  },
+  "brief-heldout-then-facebook": {
+    "stage": "Turn 1 ambiguity; turn 2 compilation",
+    "step": "Turn 1 s5; turn 2 repaired s3",
+    "evidence": "Turn 1 passes a list of lead IDs to scalar M21.A03 leadId and stops for ambiguity. Turn 2 exclude uses by=leadId on Lead objects, whose field is id; the repair repeats that invalid field. No follow-up tasks are created."
+  },
+  "param-task-due-tomorrow": {
+    "stage": "Compilation / failed repair",
+    "step": "Initial s2 filter; repaired plan has no steps",
+    "evidence": "Resolves Dev Ruiz as a contact, then tries to filter that single record as a list. Repair supplies steps=null and leaves the intended task-due operation in the missing metadata field. Due date stays 2026-10-24 instead of 2026-10-22."
+  },
+  "param-record-payment": {
+    "stage": "Planning: missing invoice allocation",
+    "step": "Turn 1, s2: M29.A04",
+    "evidence": "Records a $450 bank-transfer payment for Ana, but omits invoiceId. Handler succeeds; the payment remains unallocated and invoice inv_3 stays open instead of paid."
+  },
+  "cov-funnel-reorder-and-remove": {
+    "stage": "Execution after a successful write",
+    "step": "Turn 1, s5: M36.A05",
+    "evidence": "After repairing an array-to-scalar error, s3 removes Landing successfully. s4 filters remaining steps but does not reorder them; s5 passes their existing order and fails CONFLICT: The record already has that value. The removal persists; Thank You is not moved before Registration."
+  },
+  "M03.A03": {
+    "stage": "App completion guard rejects a correct read",
+    "step": "s1 proposed, rejected before execution",
+    "evidence": "Luna initially emits the exact requested Search leads call with source=facebook_ads and unassigned=true and outcome.effect=read. The app says the plan only finds records and demands a mutation; subsequent replies cannot recover. Target handler never runs."
+  },
+  "M12.A02": {
+    "stage": "App completion guard \u2192 false model claim",
+    "step": "s1 preview rejected before execution",
+    "evidence": "Luna emits the exact Preview SMS segmentation request as a read. The app demands a mutation. The repair answers that the preview has already run, although the target call never executed."
+  },
+  "M13.A02": {
+    "stage": "App completion guard rejects a correct read",
+    "step": "s1 preview rejected before execution",
+    "evidence": "Both initial and repaired replies correctly call Preview email with the supplied emailId and read outcome. Both are rejected as a plan that only finds records. No handler call."
+  },
+  "M13.A03": {
+    "stage": "App identity guard overrides supplied recipient ID",
+    "step": "After correct s1 plan, before send execution",
+    "evidence": "Luna supplies the exact contactId=ct_31, subject and body. The app asks which Sarah is meant because Sarah appears inside the quoted email body, despite the explicit valid recipient ID. No send occurs."
+  },
+  "M14.A08": {
+    "stage": "Incorrect outcome plus sticky completion guard",
+    "step": "s1 validation rejected before execution",
+    "evidence": "Initial reply labels Validate template variables as change. Repair corrects the outcome to read and preserves the exact requested call, but the previously fixed change outcome still causes rejection. Target validation never executes."
+  },
+  "cov-report-top-rep": {
+    "stage": "Planning: report definition instead of execution",
+    "step": "Turn 1 s1: M50.A03; M50.A07 omitted",
+    "evidence": "Lists the saved Won Deals by Rep definition and returns its metric/grouping. The required Run report action was offered but never planned or executed, so the report results are not produced."
+  },
+  "cov-pipeline-add-and-rename-stage": {
+    "stage": "Compilation / scoped lookup repair",
+    "step": "Turn 1 s2: M05.A07 stageId",
+    "evidence": "Initial stage lookup nests a pipeline lookup object inside where.pipelineId, which only accepts strings. Repair uses literal $lookup as a reference, conflicts with the parent pipeline and still supplies an object instead of stageId. Entire plan is rejected, so neither stage addition nor rename runs."
+  },
+  "w1-subscription-change-plan": {
+    "stage": "Compilation / malformed repair",
+    "step": "Turn 1 s1: M30.A04",
+    "evidence": "First plan includes a Change subscription plan call without either priceId or productId. Compiler rejects the missing input group. Repair combines the desired IDs but emits malformed argsJson, so nothing executes and subscription sub_1 stays on prc_1 instead of prc_2."
+  },
+  "w1-blog-schedule": {
+    "stage": "Planning / repeated missing-content question",
+    "step": "Before M38.A01 and M38.A08",
+    "evidence": "Asks for a URL slug and repeats the question after the harness answers to use sensible defaults. No post is created or scheduled. The create schema requires a slug, but the user supplied the title and authorized defaults; the app needs an explicit title-to-slug default/uniqueness policy."
+  },
+  "m47-06": {
+    "stage": "Planning: wrong mutation for user goal",
+    "step": "Turn 1 s3: M47.A07; M47.A06 omitted",
+    "evidence": "User asks to resolve ticket tic_1. Luna resolves its name, reads it, and adds an internal note saying to investigate/resolve it. It never changes the ticket status. All steps finish done, but tic_1 remains open instead of resolved."
+  },
+  "M29.A09": {
+    "stage": "App completion guard rejects a correct read",
+    "step": "s1 receipt request rejected before execution",
+    "evidence": "Initial Luna plan correctly calls Generate payment receipt for pay_5 with effect=read. App completion heuristic demands a mutation. Repair changes only the outcome label to change, which still conflicts with the read-only action; no receipt handler executes."
+  },
+  "M33.A06": {
+    "stage": "App completion guard rejects a correct read",
+    "step": "s1 balance check rejected before execution",
+    "evidence": "Both initial and repaired plans correctly call Check refundable balance with paymentId=pay_5 and effect=read. The app rejects both as a plan that only finds records; target handler never runs."
+  },
+  "M34.A09": {
+    "stage": "App completion guard rejects a correct read",
+    "step": "s1 tax calculation rejected before execution",
+    "evidence": "Initial plan correctly calls Calculate tax for order with the exact supplied contact, country and lines and effect=read. The app demands a mutation. The repair relabels it change, then fails because the action is read-only. No tax calculation executes."
+  },
+  "q-followup-only-review": {
+    "stage": "Answer completion / strict verdict format",
+    "step": "Turn 2, second look requested after first successful look; fallback read plan",
+    "evidence": "Reads the correct single review, then asks for another look instead of producing an answer. The app returns the raw Found 1 review summary. Data is correct, but the grader requires an explicit Yes verdict for Is that the only review?; classify as an answer-format/completeness miss, not wrong CRM data."
+  },
+  "M44.A10": {
+    "stage": "App completion guard rejects a correct read",
+    "step": "s1 access check rejected before execution",
+    "evidence": "Both initial and repaired plans correctly call Check member access with supplied contact/course IDs and effect=read. The guard also retrieves M24.A10 Check in attendee (a write), and treats the shared first word Check as mutation intent. Even the bare instruction Check member access is rejected; no access-check handler executes."
+  },
+  "M12.A09": {
+    "stage": "Misclassified inbound delivery \u2192 extra outbound send",
+    "step": "s1 receive succeeds; s2 Send SMS fails",
+    "evidence": "Initial plan correctly receives an inbound SMS but labels destination=sms. The app delivery guard incorrectly insists that receiving only creates the SMS and must be followed by Send SMS. Repair adds s2; s1 records the inbound message, and s2 fails CONFLICT because a received SMS cannot be sent. The target/state-only probe passed; end-to-end review correctly flags the extra send and failed final status."
+  },
+  "M13.A09": {
+    "stage": "Misclassified inbound delivery \u2192 extra outbound send",
+    "step": "s1 receive succeeds; s2 Send email fails",
+    "evidence": "Initial plan correctly receives an inbound email but labels destination=email. The app delivery guard incorrectly insists on sending the received record. Repair adds s2; s1 records the inbound email, and s2 fails CONFLICT because the email is received. The target/state-only probe passed; end-to-end review flags the extra send and failed final status."
+  },
+  "M50.A04": {
+    "stage": "Planning / unnecessary clarification",
+    "step": "Before s1: M50.A04 never executes",
+    "evidence": "The request explicitly supplies reportId=rpt_1 and filters={ownerId:us_1}. Luna asks which report and which filters anyway, marking filters missing and omitting the supplied object. No report update is attempted."
+  }
+}

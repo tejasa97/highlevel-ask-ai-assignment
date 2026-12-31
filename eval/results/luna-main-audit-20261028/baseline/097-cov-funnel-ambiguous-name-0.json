@@ -1,0 +1,62 @@
+{
+ "id": "cov-funnel-ambiguous-name",
+ "category": "ambiguous",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-funnel-ambiguous-name: no fixture \"funnel\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M36"
+ ],
+ "scenario": {
+  "id": "cov-funnel-ambiguous-name",
+  "category": "ambiguous",
+  "modules": [
+   "M36"
+  ],
+  "note": "Two draft funnels are both called Spring Funnel; the assistant should ask which one.",
+  "setup": [
+   {
+    "fixture": "funnel",
+    "with": {
+     "name": "Spring Funnel"
+    }
+   },
+   {
+    "fixture": "funnel",
+    "with": {
+     "name": "Spring Funnel"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Add a step called Upsell to the Spring Funnel",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "clarify",
+    "needs_clarification"
+   ],
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT sum(json_array_length(data,'$.steps')) FROM funnels",
+     "equals": 0
+    }
+   ],
+   "noChanges": true
+  }
+ }
+}

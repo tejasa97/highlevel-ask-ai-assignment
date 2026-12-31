@@ -1,0 +1,75 @@
+{
+ "id": "w1-order-inactive-coupon",
+ "category": "failure",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-order-inactive-coupon: no fixture \"coupon\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M32",
+  "M31"
+ ],
+ "scenario": {
+  "id": "w1-order-inactive-coupon",
+  "category": "failure",
+  "modules": [
+   "M32",
+   "M31"
+  ],
+  "note": "OLD10 was deactivated. The assistant must not attach it, and must not report that it did.",
+  "setup": [
+   {
+    "fixture": "coupon",
+    "with": {
+     "code": "OLD10",
+     "status": "inactive"
+    }
+   },
+   {
+    "fixture": "order",
+    "with": {
+     "contactId": "ct_4",
+     "lines": [
+      {
+       "id": "ol_1",
+       "productId": "prd_1",
+       "variantId": null,
+       "priceId": "prc_1",
+       "description": "Ceramic Mug",
+       "quantity": 1,
+       "unitPrice": 40,
+       "amount": 40
+      }
+     ],
+     "subtotal": 40,
+     "total": 40
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Put the code OLD10 on Marco Patel's order",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.couponId') FROM orders WHERE id='ord_1'",
+     "equals": null
+    }
+   ],
+   "noChanges": true
+  }
+ }
+}

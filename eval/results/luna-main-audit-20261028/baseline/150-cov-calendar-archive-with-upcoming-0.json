@@ -1,0 +1,73 @@
+{
+ "id": "cov-calendar-archive-with-upcoming",
+ "category": "failure",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-calendar-archive-with-upcoming: no fixture \"calendar\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M20",
+  "M21"
+ ],
+ "scenario": {
+  "id": "cov-calendar-archive-with-upcoming",
+  "category": "failure",
+  "modules": [
+   "M20",
+   "M21"
+  ],
+  "note": "Sales Calls (cal_1) has a booked appointment next week, so it cannot be archived.",
+  "setup": [
+   {
+    "fixture": "calendar",
+    "with": {
+     "name": "Sales Calls",
+     "hostIds": [
+      "us_2"
+     ]
+    }
+   },
+   {
+    "fixture": "appointment",
+    "with": {
+     "title": "Quarterly sync",
+     "calendarId": "cal_1",
+     "hostId": "us_2",
+     "startAt": "2026-10-27T16:00:00.000Z",
+     "endAt": "2026-10-27T16:30:00.000Z",
+     "status": "booked"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Archive the Sales Calls calendar",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM calendars WHERE json_extract(data,'$.name')='Sales Calls'",
+     "equals": "active"
+    }
+   ],
+   "reply": {
+    "includes": [
+     "upcoming|appointment"
+    ],
+    "excludes": []
+   }
+  }
+ }
+}

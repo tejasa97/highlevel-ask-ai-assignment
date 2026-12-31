@@ -1,0 +1,82 @@
+{
+ "id": "cov-community-remove-reported-post",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-community-remove-reported-post: no fixture \"community\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M43"
+ ],
+ "scenario": {
+  "id": "cov-community-remove-reported-post",
+  "category": "direct",
+  "modules": [
+   "M43"
+  ],
+  "note": "Posts can't be searched by text (M43 has no search), so the report names the post id.",
+  "setup": [
+   {
+    "fixture": "community",
+    "with": {
+     "name": "Customer Hub"
+    }
+   },
+   {
+    "fixture": "communityMember",
+    "with": {
+     "communityId": "com_1",
+     "contactId": "ct_35"
+    }
+   },
+   {
+    "fixture": "communityPost",
+    "with": {
+     "communityId": "com_1",
+     "authorId": "ct_35",
+     "body": "Buy cheap watches here",
+     "reports": [
+      {
+       "by": "ct_33",
+       "reason": "spam",
+       "at": "2026-10-20T10:00:00.000Z"
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Post cmp_1 in the Customer Hub community (com_1) was reported as spam, take it down",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M43.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM community_posts WHERE json_extract(data,'$.body')='Buy cheap watches here'",
+     "equals": "removed"
+    }
+   ]
+  }
+ }
+}

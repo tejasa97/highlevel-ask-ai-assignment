@@ -1,0 +1,80 @@
+{
+ "id": "w1-quote-to-invoice-payment",
+ "category": "multi",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-quote-to-invoice-payment: no fixture \"quote\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M27",
+  "M28",
+  "M29"
+ ],
+ "scenario": {
+  "id": "w1-quote-to-invoice-payment",
+  "category": "multi",
+  "modules": [
+   "M27",
+   "M28",
+   "M29"
+  ],
+  "note": "Quote, invoice, payment. The quote is already accepted. Payments here are simulated.",
+  "setup": [
+   {
+    "fixture": "quote",
+    "with": {
+     "contactId": "ct_3",
+     "status": "accepted",
+     "lines": [
+      {
+       "id": "ql_1",
+       "description": "Site audit",
+       "productId": null,
+       "priceId": null,
+       "quantity": 1,
+       "unitPrice": 500,
+       "amount": 500
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Ana Ruiz's quote is accepted: invoice it and record her $500 card payment against that invoice",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M27.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM quotes WHERE id='qt_1'",
+     "equals": "converted"
+    },
+    {
+     "sql": "SELECT count(*) FROM payments WHERE json_extract(data,'$.contactId')='ct_3' AND json_extract(data,'$.amount')=500",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

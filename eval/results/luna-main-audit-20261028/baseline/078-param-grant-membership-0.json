@@ -1,0 +1,70 @@
+{
+ "id": "param-grant-membership",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-grant-membership: no fixture \"membershipPlan\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M44"
+ ],
+ "scenario": {
+  "id": "param-grant-membership",
+  "category": "direct",
+  "modules": [
+   "M44"
+  ],
+  "setup": [
+   {
+    "fixture": "membershipPlan",
+    "with": {
+     "name": "Gold"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Give Dev Larsen the Gold membership until the end of June 2027",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M44.A07"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M44.A07",
+     "match": {
+      "planId": "mpl_1",
+      "contactId": "ct_17",
+      "expiresAt": {
+       "$contains": "2027-06-30"
+      }
+     }
+    }
+   ],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM memberships WHERE json_extract(data,'$.contactId')='ct_17' AND json_extract(data,'$.planId')='mpl_1'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

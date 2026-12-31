@@ -1,0 +1,72 @@
+{
+ "id": "cov-template-restore-version",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-template-restore-version: no fixture \"messageTemplate\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M14"
+ ],
+ "scenario": {
+  "id": "cov-template-restore-version",
+  "category": "direct",
+  "modules": [
+   "M14"
+  ],
+  "note": "Version 2 is current; version 1 had the friendlier wording.",
+  "setup": [
+   {
+    "fixture": "messageTemplate",
+    "with": {
+     "name": "Follow-up Email",
+     "subject": "Checking in",
+     "body": "Hi {{firstName}}, buy now.",
+     "version": 2,
+     "versions": [
+      {
+       "version": 1,
+       "subject": "Checking in",
+       "body": "Hi {{firstName}}, just checking in.",
+       "at": "2026-10-10T10:00:00.000Z",
+       "by": "us_1"
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Go back to the first version of the Follow-up Email template",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M14.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.body') LIKE '%just checking in%' FROM message_templates WHERE json_extract(data,'$.name')='Follow-up Email'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

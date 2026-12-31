@@ -1,0 +1,68 @@
+{
+ "id": "cov-company-link-and-assign",
+ "category": "multi",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-company-link-and-assign: no fixture \"company\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M02",
+  "M01"
+ ],
+ "scenario": {
+  "id": "cov-company-link-and-assign",
+  "category": "multi",
+  "modules": [
+   "M02",
+   "M01"
+  ],
+  "note": "Kofi Brown is ct_14 and Raj Iyer is us_2. Northwind Traders is co_1.",
+  "setup": [
+   {
+    "fixture": "company",
+    "with": {
+     "name": "Northwind Traders",
+     "domain": "northwind.example"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Link Kofi Brown to Northwind Traders and make Raj Iyer the account manager for that company",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M02.A06",
+     "M02.A08"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.companyId') FROM contacts WHERE id='ct_14'",
+     "equals": "co_1"
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.accountManagerId') FROM companies WHERE id='co_1'",
+     "equals": "us_2"
+    }
+   ]
+  }
+ }
+}

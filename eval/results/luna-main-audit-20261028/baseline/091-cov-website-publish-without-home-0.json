@@ -1,0 +1,66 @@
+{
+ "id": "cov-website-publish-without-home",
+ "category": "failure",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-website-publish-without-home: no fixture \"website\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M35"
+ ],
+ "scenario": {
+  "id": "cov-website-publish-without-home",
+  "category": "failure",
+  "modules": [
+   "M35"
+  ],
+  "note": "Acme Landing has a page but no home page, so it cannot be published.",
+  "setup": [
+   {
+    "fixture": "website",
+    "with": {
+     "name": "Acme Landing",
+     "pages": [
+      {
+       "id": "pg_1",
+       "title": "Pricing",
+       "slug": "pricing",
+       "landingPageId": null
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Publish the Acme Landing website",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM websites WHERE json_extract(data,'$.name')='Acme Landing'",
+     "equals": "draft"
+    }
+   ],
+   "reply": {
+    "includes": [
+     "home"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

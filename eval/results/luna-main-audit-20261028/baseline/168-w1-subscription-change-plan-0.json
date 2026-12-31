@@ -1,0 +1,100 @@
+{
+ "id": "w1-subscription-change-plan",
+ "category": "indirect",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-subscription-change-plan: no fixture \"product\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M30",
+  "M25",
+  "M26"
+ ],
+ "scenario": {
+  "id": "w1-subscription-change-plan",
+  "category": "indirect",
+  "modules": [
+   "M30",
+   "M25",
+   "M26"
+  ],
+  "note": "Yusuf Silva (ct_5) is on Starter ($49 a month); Pro is $99 a month.",
+  "setup": [
+   {
+    "fixture": "product",
+    "with": {
+     "name": "Starter"
+    }
+   },
+   {
+    "fixture": "price",
+    "with": {
+     "productId": "prd_1",
+     "label": "Monthly",
+     "amount": 49,
+     "interval": "month"
+    }
+   },
+   {
+    "fixture": "product",
+    "with": {
+     "name": "Pro"
+    }
+   },
+   {
+    "fixture": "price",
+    "with": {
+     "productId": "prd_2",
+     "label": "Monthly",
+     "amount": 99,
+     "interval": "month"
+    }
+   },
+   {
+    "fixture": "subscription",
+    "with": {
+     "contactId": "ct_5",
+     "productId": "prd_1",
+     "priceId": "prc_1"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Move Yusuf Silva from Starter to Pro",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M30.A04"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.priceId') FROM subscriptions WHERE id='sub_1'",
+     "equals": "prc_2"
+    },
+    {
+     "sql": "SELECT count(*) FROM subscriptions",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

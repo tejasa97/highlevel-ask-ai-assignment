@@ -1,0 +1,86 @@
+{
+ "id": "cov-trigger-bind-and-enable",
+ "category": "multi",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-trigger-bind-and-enable: no fixture \"workflow\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M17",
+  "M16"
+ ],
+ "scenario": {
+  "id": "cov-trigger-bind-and-enable",
+  "category": "multi",
+  "modules": [
+   "M17",
+   "M16"
+  ],
+  "setup": [
+   {
+    "fixture": "workflow",
+    "with": {
+     "name": "Welcome Series",
+     "status": "published",
+     "publishedAt": "2026-10-15T10:00:00.000Z",
+     "steps": [
+      {
+       "id": "step_1",
+       "kind": "wait",
+       "name": "Wait a day",
+       "actionId": null,
+       "args": {},
+       "waitMinutes": 1440,
+       "condition": null
+      }
+     ]
+    }
+   },
+   {
+    "fixture": "eventTrigger",
+    "with": {
+     "name": "Signup trigger",
+     "eventType": "form.submitted"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Connect the Signup trigger to the Welcome Series workflow and switch it on",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M17.A06",
+     "M17.A07"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.workflowId') FROM event_triggers WHERE json_extract(data,'$.name')='Signup trigger'",
+     "equals": "wf_1"
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.enabled') FROM event_triggers WHERE json_extract(data,'$.name')='Signup trigger'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

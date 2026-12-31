@@ -1,0 +1,223 @@
+embedding 500 cards with Xenova/bge-base-en-v1.5 (once; cached after)
+embeddings ready: Xenova/bge-base-en-v1.5, 500 cards, 9823 ms
+{"sha":"8e4134ba20dfe01b31baf41f151c794723ee1529","scenarios":273,"repeat":1,"concurrency":4,"model":"gpt-6-luna","effort":"low","fullSuiteFingerprint":"958de2e6710f"}
+pass 1/273 direct-opportunity-stage [0] 7810ms 
+pass 2/273 direct-task-create [0] 7889ms 
+pass 3/273 ambiguous-two-sarahs [0] 8006ms 
+pass 4/273 direct-tag-rename [0] 5435ms 
+pass 5/273 direct-payment-request [0] 6144ms 
+pass 6/273 ambiguous-zoe-then-answer [0] 15767ms 
+pass 7/273 failure-dnd-contact [0] 5477ms 
+pass 8/273 direct-card-refund-request [0] 11256ms 
+pass 9/273 failure-email-provider-down [0] 5780ms 
+pass 10/273 failure-deactivated-assignee [0] 6603ms 
+pass 11/273 direct-campaign-pause [0] 23704ms 
+pass 12/273 indirect-cover-for-lucia [0] 6393ms 
+pass 13/273 followup-task-amend [0] 11971ms 
+pass 14/273 direct-appointment-reschedule [0] 29971ms 
+pass 15/273 followup-void-draft-invoice [0] 13455ms 
+pass 16/273 indirect-chase-late-payers [0] 7073ms 
+pass 17/273 indirect-noah-helps-sales [0] 6863ms 
+pass 18/273 multi-email-and-task [0] 6418ms 
+pass 19/273 indirect-who-is-waiting [0] 13221ms 
+pass 20/273 multi-lost-deal-with-note [0] 7022ms 
+pass 21/273 unsupported-linkedin-post [0] 7946ms 
+pass 22/273 multi-bulk-archive-declined [0] 11554ms 
+pass 23/273 multi-facebook-leads [0] 19068ms 
+FAIL 24/273 brief-complex-quiet-leads [0] 9056ms [{"kind":"state","detail":"SELECT count(*) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND (json_extract(data,'$.relatedTo.id') IS NULL OR json_extract(data,'$.relatedTo.id') NOT IN ('ld_3','ld_10','ld_24','ld_41','ld_42','ld_43','ld_44')) → 1, wanted 0"},{"kind":"state","detail":"SELECT json_extract(data,'$.ownerId') FROM leads WHERE id='ld_1' → \"us_2\", wanted \"us_5\""}]
+pass 25/273 brief-direct-sarah-no-email [0] 4944ms 
+pass 26/273 brief-indirect-new-leads [0] 7948ms 
+pass 27/273 brief-conditional-overdue-reminders [0] 6341ms 
+pass 28/273 brief-direct-sarah-then-email [0] 11303ms 
+FAIL 29/273 brief-heldout-quiet-leads [0] 7955ms [{"kind":"action-missing","detail":"M03.A05 not planned (was offered; planned: M03.A03, M11.A10, M48.A03, M06.A01)"},{"kind":"state","detail":"SELECT count(*) FROM leads WHERE id IN ('ld_3','ld_41','ld_42','ld_43','ld_44') AND json_extract(data,'$.ownerId') IN ('us_2','us_4','us_5') → 1, wanted 5"},{"kind":"state","detail":"SELECT count(*) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND (json_extract(data,'$.relatedTo.id') IS NULL OR json_extract(data,'$.relatedTo.id') NOT IN ('ld_3','ld_10','ld_24','ld_41','ld_42','ld_43','ld_44')) → 1, wanted 0"}]
+pass 30/273 brief-heldout-sarah-pasting [0] 5333ms 
+FAIL 31/273 brief-heldout-new-leads [0] 11536ms [{"kind":"state","detail":"SELECT count(*) > 0 FROM tasks t WHERE json_extract(t.data,'$.createdAt') >= '2026-10-21' AND json_extract(t.data,'$.relatedTo.id') IN (SELECT id FROM leads WHERE json_extract(data,'$.status')='new') → 0, wanted 1"},{"kind":"state","detail":"SELECT count(*) FROM tasks t WHERE json_extract(t.data,'$.createdAt') >= '2026-10-21' AND (json_extract(t.data,'$.relatedTo.id') IS NULL OR json_extract(t.data,'$.relatedTo.id') NOT IN (SELECT id FROM leads WHERE json_extract(data,'$.status')='new')) → 24, wanted 0"}]
+pass 32/273 brief-heldout-overdue-reminders [0] 6266ms 
+FAIL 33/273 brief-heldout-then-facebook [0] 23139ms [{"kind":"status","detail":"turn 1: needs_clarification, wanted done"},{"kind":"status","detail":"needs_clarification, wanted done"},{"kind":"state","detail":"SELECT count(DISTINCT json_extract(data,'$.relatedTo.id')) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND json_extract(data,'$.dueDate')='2026-10-22' AND json_extract(data,'$.relatedTo.id') IN ('ld_41','ld_42','ld_43','ld_44') → 0, wanted 4"},{"kind":"state","detail":"SELECT count(*) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND json_extract(data,'$.relatedTo.id') IN ('ld_41','ld_42','ld_43','ld_44') → 0, wanted 4"}]
+FAIL 34/273 brief-complex-then-facebook-only [0] 41742ms [{"kind":"state","detail":"SELECT count(DISTINCT json_extract(data,'$.relatedTo.id')) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND json_extract(data,'$.dueDate')='2026-10-22' AND json_extract(data,'$.relatedTo.id') IN ('ld_41','ld_42','ld_43','ld_44') → 0, wanted 4"},{"kind":"state","detail":"SELECT count(*) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND json_extract(data,'$.relatedTo.id') IN ('ld_41','ld_42','ld_43','ld_44') → 0, wanted 4"},{"kind":"state","detail":"SELECT count(*) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND (json_extract(data,'$.relatedTo.id') IS NULL OR json_extract(data,'$.relatedTo.id') NOT IN ('ld_41','ld_42','ld_43','ld_44')) → 3, wanted 0"}]
+pass 35/273 param-create-contact [0] 5971ms 
+pass 36/273 param-update-contact-email [0] 5330ms 
+pass 37/273 brief-heldout-sarah-then-email [0] 21924ms 
+pass 38/273 param-contact-sms-off [0] 5550ms 
+pass 39/273 param-create-company [0] 5982ms 
+pass 40/273 param-contact-owner [0] 7374ms 
+pass 41/273 param-create-lead [0] 5835ms 
+pass 42/273 param-qualify-lead [0] 5885ms 
+pass 43/273 param-disqualify-lead [0] 5616ms 
+pass 44/273 param-convert-lead [0] 5697ms 
+pass 45/273 param-opportunity-close-date [0] 6537ms 
+pass 46/273 param-pipeline-stage [0] 5589ms 
+pass 47/273 param-create-task [0] 6269ms 
+pass 48/273 param-opportunity-value [0] 11263ms 
+pass 49/273 param-task-priority [0] 7173ms 
+pass 50/273 param-task-due-tomorrow [0] 8216ms 
+pass 51/273 param-pinned-note [0] 7638ms 
+pass 52/273 param-create-tag [0] 7268ms 
+pass 53/273 param-custom-dropdown [0] 6248ms 
+pass 54/273 param-schedule-sms [0] 6318ms 
+pass 55/273 param-send-email-subject [0] 5898ms 
+INFRA 56/273 param-form-field [0] 0ms [{"kind":"error","detail":"Error: param-form-field: no fixture \"form\""}]
+INFRA 57/273 param-survey-question [0] 0ms [{"kind":"error","detail":"Error: param-survey-question: no fixture \"survey\""}]
+INFRA 58/273 param-calendar-duration-buffer [0] 0ms [{"kind":"error","detail":"Error: param-calendar-duration-buffer: no fixture \"calendar\""}]
+INFRA 59/273 param-calendar-timezone [0] 0ms [{"kind":"error","detail":"Error: param-calendar-timezone: no fixture \"calendar\""}]
+pass 60/273 param-sms-template [0] 5359ms 
+INFRA 61/273 param-block-time [0] 0ms [{"kind":"error","detail":"Error: param-block-time: no fixture \"calendar\""}]
+INFRA 62/273 param-booking-confirmation [0] 0ms [{"kind":"error","detail":"Error: param-booking-confirmation: no fixture \"bookingPage\""}]
+pass 63/273 param-apply-tag [0] 12457ms 
+INFRA 64/273 param-product-price [0] 0ms [{"kind":"error","detail":"Error: param-product-price: no fixture \"product\""}]
+pass 65/273 param-create-campaign [0] 5790ms 
+pass 66/273 param-create-event [0] 6288ms 
+pass 67/273 param-create-invoice [0] 7254ms 
+INFRA 68/273 param-subscription-seats [0] 0ms [{"kind":"error","detail":"Error: param-subscription-seats: no fixture \"product\""}]
+pass 69/273 param-invoice-due-date [0] 7136ms 
+pass 70/273 param-book-appointment [0] 12110ms 
+pass 71/273 param-record-payment [0] 6716ms 
+INFRA 72/273 param-landing-seo [0] 0ms [{"kind":"error","detail":"Error: param-landing-seo: no fixture \"landingPage\""}]
+INFRA 73/273 param-schedule-post [0] 0ms [{"kind":"error","detail":"Error: param-schedule-post: no fixture \"blogPost\""}]
+INFRA 74/273 param-asset-alt-text [0] 0ms [{"kind":"error","detail":"Error: param-asset-alt-text: no fixture \"mediaAsset\""}]
+INFRA 75/273 param-enroll-with-expiry [0] 0ms [{"kind":"error","detail":"Error: param-enroll-with-expiry: no fixture \"course\""}]
+INFRA 76/273 param-grant-membership [0] 0ms [{"kind":"error","detail":"Error: param-grant-membership: no fixture \"membershipPlan\""}]
+pass 77/273 param-create-coupon [0] 5702ms 
+pass 78/273 param-tax-rule [0] 7467ms 
+pass 79/273 param-create-ticket [0] 6094ms 
+pass 80/273 param-listing-phone [0] 11716ms 
+pass 81/273 param-user-role [0] 5496ms 
+INFRA 82/273 param-report-range [0] 0ms [{"kind":"error","detail":"Error: param-report-range: no fixture \"savedReport\""}]
+pass 83/273 param-partial-refund [0] 16732ms 
+pass 84/273 param-ticket-status [0] 13740ms 
+INFRA 85/273 cov-tax-exemption [0] 0ms [{"kind":"error","detail":"Error: cov-tax-exemption: no fixture \"taxRule\""}]
+INFRA 86/273 cov-tax-calculate [0] 0ms [{"kind":"error","detail":"Error: cov-tax-calculate: no fixture \"taxRule\""}]
+INFRA 87/273 cov-tax-rule-deactivate [0] 0ms [{"kind":"error","detail":"Error: cov-tax-rule-deactivate: no fixture \"taxRule\""}]
+pass 88/273 param-team-strategy [0] 5910ms 
+INFRA 89/273 cov-website-publish-without-home [0] 0ms [{"kind":"error","detail":"Error: cov-website-publish-without-home: no fixture \"website\""}]
+INFRA 90/273 cov-website-seo-defaults [0] 0ms [{"kind":"error","detail":"Error: cov-website-seo-defaults: no fixture \"website\""}]
+INFRA 91/273 cov-website-unpublish [0] 0ms [{"kind":"error","detail":"Error: cov-website-unpublish: no fixture \"website\""}]
+pass 92/273 cov-tax-rule-create [0] 6132ms 
+INFRA 93/273 cov-funnel-conversion-metrics [0] 0ms [{"kind":"error","detail":"Error: cov-funnel-conversion-metrics: no fixture \"funnel\""}]
+INFRA 94/273 cov-funnel-reorder-and-remove [0] 0ms [{"kind":"error","detail":"Error: cov-funnel-reorder-and-remove: no fixture \"funnel\""}]
+INFRA 95/273 cov-funnel-ambiguous-name [0] 0ms [{"kind":"error","detail":"Error: cov-funnel-ambiguous-name: no fixture \"funnel\""}]
+pass 96/273 param-assign-lead-and-task [0] 6616ms 
+INFRA 97/273 cov-media-alt-text [0] 0ms [{"kind":"error","detail":"Error: cov-media-alt-text: no fixture \"mediaAsset\""}]
+INFRA 98/273 cov-media-delete-in-use [0] 0ms [{"kind":"error","detail":"Error: cov-media-delete-in-use: no fixture \"mediaAsset\""}]
+INFRA 99/273 cov-media-delete-unused [0] 0ms [{"kind":"error","detail":"Error: cov-media-delete-unused: no fixture \"mediaAsset\""}]
+INFRA 100/273 cov-media-share-link [0] 0ms [{"kind":"error","detail":"Error: cov-media-share-link: no fixture \"mediaAsset\""}]
+pass 101/273 cov-website-build [0] 5925ms 
+INFRA 102/273 cov-template-preview [0] 0ms [{"kind":"error","detail":"Error: cov-template-preview: no fixture \"messageTemplate\""}]
+INFRA 103/273 cov-template-undeclared-variable [0] 0ms [{"kind":"error","detail":"Error: cov-template-undeclared-variable: no fixture \"messageTemplate\""}]
+INFRA 104/273 cov-template-restore-version [0] 0ms [{"kind":"error","detail":"Error: cov-template-restore-version: no fixture \"messageTemplate\""}]
+pass 105/273 cov-funnel-create-with-steps [0] 5884ms 
+INFRA 106/273 cov-workflow-publish-empty [0] 0ms [{"kind":"error","detail":"Error: cov-workflow-publish-empty: no fixture \"workflow\""}]
+INFRA 107/273 cov-workflow-pause [0] 0ms [{"kind":"error","detail":"Error: cov-workflow-pause: no fixture \"workflow\""}]
+INFRA 108/273 cov-workflow-run-history [0] 0ms [{"kind":"error","detail":"Error: cov-workflow-run-history: no fixture \"workflow\""}]
+pass 109/273 cov-media-upload [0] 6184ms 
+INFRA 110/273 cov-trigger-bind-and-enable [0] 0ms [{"kind":"error","detail":"Error: cov-trigger-bind-and-enable: no fixture \"workflow\""}]
+INFRA 111/273 cov-trigger-bind-draft-workflow [0] 0ms [{"kind":"error","detail":"Error: cov-trigger-bind-draft-workflow: no fixture \"workflow\""}]
+INFRA 112/273 cov-trigger-test-event [0] 0ms [{"kind":"error","detail":"Error: cov-trigger-test-event: no fixture \"eventTrigger\""}]
+INFRA 113/273 cov-trigger-firing-history [0] 0ms [{"kind":"error","detail":"Error: cov-trigger-firing-history: no fixture \"eventTrigger\""}]
+pass 114/273 cov-template-create [0] 7426ms 
+INFRA 115/273 cov-form-publish [0] 0ms [{"kind":"error","detail":"Error: cov-form-publish: no fixture \"form\""}]
+INFRA 116/273 cov-form-submission-count [0] 0ms [{"kind":"error","detail":"Error: cov-form-submission-count: no fixture \"form\""}]
+INFRA 117/273 cov-form-simulated-submit [0] 0ms [{"kind":"error","detail":"Error: cov-form-simulated-submit: no fixture \"form\""}]
+pass 118/273 cov-trigger-create [0] 5559ms 
+INFRA 119/273 cov-survey-publish-then-close [0] 0ms [{"kind":"error","detail":"Error: cov-survey-publish-then-close: no fixture \"survey\""}]
+INFRA 120/273 cov-survey-closed-rejects-response [0] 0ms [{"kind":"error","detail":"Error: cov-survey-closed-rejects-response: no fixture \"survey\""}]
+INFRA 121/273 cov-survey-response-summary [0] 0ms [{"kind":"error","detail":"Error: cov-survey-response-summary: no fixture \"survey\""}]
+pass 122/273 cov-workflow-create-with-wait [0] 7900ms 
+pass 123/273 cov-form-create-with-fields [0] 6840ms 
+pass 124/273 cov-survey-create-with-rating [0] 7094ms 
+INFRA 125/273 cov-community-remove-reported-post [0] 0ms [{"kind":"error","detail":"Error: cov-community-remove-reported-post: no fixture \"community\""}]
+INFRA 126/273 cov-community-pin-reply [0] 0ms [{"kind":"error","detail":"Error: cov-community-pin-reply: no fixture \"community\""}]
+pass 127/273 cov-community-create-with-channel [0] 5510ms 
+INFRA 128/273 cov-report-run [0] 0ms [{"kind":"error","detail":"Error: cov-report-run: no fixture \"savedReport\""}]
+INFRA 129/273 cov-report-schedule [0] 0ms [{"kind":"error","detail":"Error: cov-report-schedule: no fixture \"savedReport\""}]
+INFRA 130/273 cov-report-compare-periods [0] 0ms [{"kind":"error","detail":"Error: cov-report-compare-periods: no fixture \"savedReport\""}]
+INFRA 131/273 cov-report-top-rep [0] 0ms [{"kind":"error","detail":"Error: cov-report-top-rep: no fixture \"savedReport\""}]
+INFRA 132/273 cov-unsupported-ab-test-funnel [0] 0ms [{"kind":"error","detail":"Error: cov-unsupported-ab-test-funnel: no fixture \"funnel\""}]
+pass 133/273 cov-report-create [0] 5808ms 
+INFRA 134/273 cov-company-link-and-assign [0] 0ms [{"kind":"error","detail":"Error: cov-company-link-and-assign: no fixture \"company\""}]
+INFRA 135/273 cov-company-who-works-there [0] 0ms [{"kind":"error","detail":"Error: cov-company-who-works-there: no fixture \"company\""}]
+INFRA 136/273 cov-company-duplicate-domain [0] 0ms [{"kind":"error","detail":"Error: cov-company-duplicate-domain: no fixture \"company\""}]
+INFRA 137/273 cov-company-merge-duplicates [0] 0ms [{"kind":"error","detail":"Error: cov-company-merge-duplicates: no fixture \"company\""}]
+pass 138/273 cov-company-create [0] 5909ms 
+pass 139/273 cov-community-join [0] 12550ms 
+pass 140/273 cov-pipeline-create [0] 5948ms 
+pass 141/273 cov-pipeline-add-and-rename-stage [0] 5766ms 
+pass 142/273 cov-pipeline-remove-stage-with-deals [0] 5957ms 
+pass 143/273 cov-pipeline-win-probability [0] 6150ms 
+INFRA 144/273 cov-smartlist-count [0] 0ms [{"kind":"error","detail":"Error: cov-smartlist-count: no fixture \"smartList\""}]
+INFRA 145/273 cov-smartlist-duplicate-and-delete [0] 0ms [{"kind":"error","detail":"Error: cov-smartlist-duplicate-and-delete: no fixture \"smartList\""}]
+pass 146/273 cov-pipeline-describe-stages [0] 6416ms 
+INFRA 147/273 cov-calendar-configure [0] 0ms [{"kind":"error","detail":"Error: cov-calendar-configure: no fixture \"calendar\""}]
+INFRA 148/273 cov-calendar-archive-with-upcoming [0] 0ms [{"kind":"error","detail":"Error: cov-calendar-archive-with-upcoming: no fixture \"calendar\""}]
+INFRA 149/273 cov-calendar-list [0] 0ms [{"kind":"error","detail":"Error: cov-calendar-list: no fixture \"calendar\""}]
+INFRA 150/273 cov-availability-weekly-hours [0] 0ms [{"kind":"error","detail":"Error: cov-availability-weekly-hours: no fixture \"calendar\""}]
+INFRA 151/273 cov-availability-block-lunch [0] 0ms [{"kind":"error","detail":"Error: cov-availability-block-lunch: no fixture \"calendar\""}]
+INFRA 152/273 cov-availability-notice-and-horizon [0] 0ms [{"kind":"error","detail":"Error: cov-availability-notice-and-horizon: no fixture \"calendar\""}]
+INFRA 153/273 cov-availability-open-slots [0] 0ms [{"kind":"error","detail":"Error: cov-availability-open-slots: no fixture \"calendar\""}]
+pass 154/273 cov-smartlist-create [0] 5775ms 
+INFRA 155/273 cov-booking-page-link-and-publish [0] 0ms [{"kind":"error","detail":"Error: cov-booking-page-link-and-publish: no fixture \"calendar\""}]
+INFRA 156/273 cov-booking-page-publish-without-calendar [0] 0ms [{"kind":"error","detail":"Error: cov-booking-page-publish-without-calendar: no fixture \"bookingPage\""}]
+INFRA 157/273 cov-booking-page-confirmation-message [0] 0ms [{"kind":"error","detail":"Error: cov-booking-page-confirmation-message: no fixture \"bookingPage\""}]
+INFRA 158/273 cov-booking-page-create-then-publish [0] 0ms [{"kind":"error","detail":"Error: cov-booking-page-create-then-publish: no fixture \"calendar\""}]
+INFRA 159/273 w1-quote-create [0] 0ms [{"kind":"error","detail":"Error: w1-quote-create: no fixture \"product\""}]
+INFRA 160/273 w1-quote-send-accept-convert [0] 0ms [{"kind":"error","detail":"Error: w1-quote-send-accept-convert: no fixture \"product\""}]
+INFRA 161/273 w1-quote-to-invoice-payment [0] 0ms [{"kind":"error","detail":"Error: w1-quote-to-invoice-payment: no fixture \"quote\""}]
+INFRA 162/273 w1-quote-discount-followup [0] 0ms [{"kind":"error","detail":"Error: w1-quote-discount-followup: no fixture \"quote\""}]
+pass 163/273 cov-calendar-create [0] 5422ms 
+INFRA 164/273 w1-order-with-coupon [0] 0ms [{"kind":"error","detail":"Error: w1-order-with-coupon: no fixture \"product\""}]
+INFRA 165/273 w1-order-inactive-coupon [0] 0ms [{"kind":"error","detail":"Error: w1-order-inactive-coupon: no fixture \"coupon\""}]
+INFRA 166/273 w1-subscription-change-plan [0] 0ms [{"kind":"error","detail":"Error: w1-subscription-change-plan: no fixture \"product\""}]
+INFRA 167/273 w1-subscription-cancel-declined [0] 0ms [{"kind":"error","detail":"Error: w1-subscription-cancel-declined: no fixture \"product\""}]
+INFRA 168/273 w1-event-waitlist [0] 0ms [{"kind":"error","detail":"Error: w1-event-waitlist: no fixture \"event\""}]
+INFRA 169/273 w1-event-checkin-followup [0] 0ms [{"kind":"error","detail":"Error: w1-event-checkin-followup: no fixture \"event\""}]
+pass 170/273 cov-booking-page-create [0] 4982ms 
+INFRA 171/273 w1-product-sku-and-stock [0] 0ms [{"kind":"error","detail":"Error: w1-product-sku-and-stock: no fixture \"product\""}]
+pass 172/273 cov-community-post-and-pin [0] 26576ms 
+INFRA 173/273 w1-enrol-learner [0] 0ms [{"kind":"error","detail":"Error: w1-enrol-learner: no fixture \"course\""}]
+INFRA 174/273 w1-enrol-draft-course [0] 0ms [{"kind":"error","detail":"Error: w1-enrol-draft-course: no fixture \"course\""}]
+INFRA 175/273 w1-enrol-complete-certificate [0] 0ms [{"kind":"error","detail":"Error: w1-enrol-complete-certificate: no fixture \"course\""}]
+INFRA 176/273 w1-suspend-enrollment [0] 0ms [{"kind":"error","detail":"Error: w1-suspend-enrollment: no fixture \"course\""}]
+INFRA 177/273 w1-learner-progress [0] 0ms [{"kind":"error","detail":"Error: w1-learner-progress: no fixture \"course\""}]
+pass 178/273 w1-coupon-create [0] 5168ms 
+INFRA 179/273 w1-membership-revoke [0] 0ms [{"kind":"error","detail":"Error: w1-membership-revoke: no fixture \"membershipPlan\""}]
+INFRA 180/273 w1-ambiguous-femi-enrol [0] 0ms [{"kind":"error","detail":"Error: w1-ambiguous-femi-enrol: no fixture \"course\""}]
+pass 181/273 w1-product-create-stocked [0] 5637ms 
+pass 182/273 w1-course-build [0] 6108ms 
+INFRA 183/273 w1-landing-page-publish [0] 0ms [{"kind":"error","detail":"Error: w1-landing-page-publish: no fixture \"landingPage\""}]
+pass 184/273 w1-ticket-contact-task [0] 6257ms 
+pass 185/273 w1-ticket-priority-note [0] 12265ms 
+pass 186/273 w1-membership-grant [0] 17691ms 
+pass 187/273 m45-01 [0] 5448ms 
+pass 188/273 w1-custom-field-value [0] 14033ms 
+FAIL 189/273 m45-02 [0] 4991ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f042ded993d-MAA)"},{"kind":"status","detail":"(no reply), wanted done"},{"kind":"action-missing","detail":"M45.A02 not planned (was offered; planned: nothing)"},{"kind":"state","detail":"SELECT count(*) FROM review_requests WHERE json_extract(data,'$.contactId')='ct_36' AND json_extract(data,'$.subject')='Your feedback' AND json_extract(data,'$.status')='sent' → 0, wanted 1"}]
+FAIL 190/273 w1-blog-schedule [0] 17057ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f04cf7e7fe6-MAA)"},{"kind":"status","detail":"clarify, wanted done"},{"kind":"action-missing","detail":"M38.A01 not planned (was offered; planned: nothing)"},{"kind":"action-missing","detail":"M38.A08 not planned (was offered; planned: nothing)"},{"kind":"state","detail":"SELECT json_extract(data,'$.status') FROM blog_posts WHERE json_extract(data,'$.title')='Our new pricing' → undefined, wanted \"scheduled\""},{"kind":"state","detail":"SELECT json_extract(data,'$.publishAt') LIKE '2026-10-28%' FROM blog_posts WHERE json_extract(data,'$.title')='Our new pricing' → undefined, wanted 1"}]
+FAIL 191/273 m45-03 [0] 4483ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f1b1f2b9215-CJB)"},{"kind":"status","detail":"(no reply), wanted done"},{"kind":"action-missing","detail":"M45.A03 not planned (was offered; planned: nothing)"},{"kind":"state","detail":"SELECT json_extract(data,'$.status') FROM review_requests WHERE id='rrq_1' → \"draft\", wanted \"cancelled\""}]
+FAIL 192/273 m45-06 [0] 4442ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f2058f05f2a-CJB)"},{"kind":"status","detail":"(no reply), wanted done"},{"kind":"action-missing","detail":"M45.A06 not planned (was offered; planned: nothing)"}]
+FAIL 193/273 m45-04 [0] 4751ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f20cec8d812-CJB)"},{"kind":"status","detail":"(no reply), wanted done"},{"kind":"action-missing","detail":"M45.A04 not planned (was offered; planned: nothing)"}]
+FAIL 194/273 m45-05 [0] 4628ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f20bdc3384f-CJB)"},{"kind":"status","detail":"(no reply), wanted done"},{"kind":"action-missing","detail":"M45.A05 not planned (was offered; planned: nothing)"},{"kind":"state","detail":"SELECT json_extract(data,'$.status') FROM review_requests WHERE id='rrq_2' → \"sent\", wanted \"fulfilled\""},{"kind":"state","detail":"SELECT count(*) FROM reviews WHERE json_extract(data,'$.requestId')='rrq_2' AND json_extract(data,'$.rating')=4 → 0, wanted 1"}]
+FAIL 195/273 m45-07 [0] 4949ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f3a2ae11967-CJB)"},{"kind":"status","detail":"(no reply), wanted done"},{"kind":"action-missing","detail":"M45.A07 not planned (was offered; planned: nothing)"}]
+FAIL 196/273 m45-08 [0] 4737ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f3e2d17d8de-CJB)"},{"kind":"status","detail":"(no reply), wanted done"},{"kind":"action-missing","detail":"M45.A08 not planned (was offered; planned: nothing)"},{"kind":"state","detail":"SELECT json_extract(data,'$.responseDraft') FROM reviews WHERE id='rv_2' → null, wanted \"Thank you. We will improve our waiting times.\""}]
+FAIL 197/273 m45-09 [0] 4773ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f3ebf0a298c-CJB)"},{"kind":"status","detail":"(no reply), wanted done"},{"kind":"action-missing","detail":"M45.A09 not planned (was offered; planned: nothing)"},{"kind":"state","detail":"SELECT json_extract(data,'$.publishedResponse') FROM reviews WHERE id='rv_2' → null, wanted \"We appreciate your feedback.\""}]
+FAIL 198/273 m45-10 [0] 4761ms [{"kind":"error","detail":"Codex: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5175f3e8b0c0b22-CJB)"},{"kind":"status","detail":"(no reply), wanted done"},{"kind":"action-missing","detail":"M45.A10 not planned (was offered; planned: nothing)"}]
+pass 199/273 m46-02 [0] 6033ms 
+pass 200/273 m46-01 [0] 6860ms 
+pass 201/273 m46-04 [0] 6616ms 
+pass 202/273 m46-03 [0] 6764ms 
+pass 203/273 m46-05 [0] 5995ms 
+pass 204/273 m46-06 [0] 6006ms 
+pass 205/273 m46-07 [0] 6255ms 
+pass 206/273 m46-08 [0] 6669ms 
+pass 207/273 m46-09 [0] 5344ms 
+pass 208/273 m47-01 [0] 5391ms 
+pass 209/273 m46-10 [0] 6418ms 
+pass 210/273 m47-02 [0] 5862ms 
+pass 211/273 m47-05 [0] 5709ms 
+pass 212/273 m47-04 [0] 6211ms 
+pass 213/273 m47-03 [0] 7781ms 
+FAIL 214/273 m47-06 [0] 7510ms [{"kind":"action-missing","detail":"M47.A06 not planned (was offered; planned: M47.A02)"},{"kind":"state","detail":"SELECT json_extract(data,'$.status') FROM tickets WHERE id='tic_1' → \"open\", wanted \"resolved\""}]
+pass 215/273 m47-08 [0] 5305ms 
+pass 216/273 m47-07 [0] 5744ms 
+pass 217/273 m47-09 [0] 5595ms 
+pass 218/273 reviews-from-appointments [0] 6985ms 
+pass 219/273 ticket-reply-task [0] 8313ms 
+libc++abi: terminating due to uncaught exception of type std::__1::system_error: mutex lock failed: Invalid argument

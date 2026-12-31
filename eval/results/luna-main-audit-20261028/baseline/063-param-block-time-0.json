@@ -1,0 +1,64 @@
+{
+ "id": "param-block-time",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-block-time: no fixture \"calendar\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M22"
+ ],
+ "scenario": {
+  "id": "param-block-time",
+  "category": "direct",
+  "modules": [
+   "M22"
+  ],
+  "setup": [
+   {
+    "fixture": "calendar",
+    "with": {
+     "name": "Demo Calls"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Block 12:00 to 13:30 on October 30 on the Demo Calls calendar for the team offsite",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M22.A05"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M22.A05",
+     "match": {
+      "calendarId": "cal_1",
+      "date": "2026-10-30",
+      "start": "12:00",
+      "end": "13:30"
+     }
+    }
+   ],
+   "state": []
+  }
+ }
+}

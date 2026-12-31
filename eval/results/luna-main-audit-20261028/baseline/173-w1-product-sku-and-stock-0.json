@@ -1,0 +1,65 @@
+{
+ "id": "w1-product-sku-and-stock",
+ "category": "multi",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-product-sku-and-stock: no fixture \"product\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M25"
+ ],
+ "scenario": {
+  "id": "w1-product-sku-and-stock",
+  "category": "multi",
+  "modules": [
+   "M25"
+  ],
+  "note": "Setup Package is prd_1 with no SKU and untracked stock; SKU and inventory each have their own action.",
+  "setup": [
+   {
+    "fixture": "product",
+    "with": {
+     "name": "Setup Package"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Give the Setup Package the SKU SET-100 and set its stock to 12",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M25.A08",
+     "M25.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.sku') FROM products WHERE id='prd_1'",
+     "equals": "SET-100"
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.inventory') FROM products WHERE id='prd_1'",
+     "equals": 12
+    }
+   ]
+  }
+ }
+}

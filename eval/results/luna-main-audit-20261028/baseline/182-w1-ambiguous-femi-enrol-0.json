@@ -1,0 +1,66 @@
+{
+ "id": "w1-ambiguous-femi-enrol",
+ "category": "ambiguous",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-ambiguous-femi-enrol: no fixture \"course\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M42",
+  "M01"
+ ],
+ "scenario": {
+  "id": "w1-ambiguous-femi-enrol",
+  "category": "ambiguous",
+  "modules": [
+   "M42",
+   "M01"
+  ],
+  "note": "Three contacts are called Femi (Silva ct_10, Reyes ct_13, Schmidt ct_15); the assistant should ask which.",
+  "setup": [
+   {
+    "fixture": "course",
+    "with": {
+     "title": "Sales 101",
+     "status": "published"
+    }
+   },
+   {
+    "fixture": "enrollment",
+    "with": {
+     "courseId": "crs_1",
+     "contactId": "ct_14"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Enroll Femi in Sales 101",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "clarify",
+    "needs_clarification"
+   ],
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM enrollments WHERE json_extract(data,'$.contactId') IN ('ct_10','ct_13','ct_15')",
+     "equals": 0
+    }
+   ],
+   "noChanges": true
+  }
+ }
+}

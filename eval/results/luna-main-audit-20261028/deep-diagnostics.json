@@ -1,0 +1,429 @@
+{
+  "sha": "8e4134ba20dfe01b31baf41f151c794723ee1529",
+  "method": "Offline component counterfactuals; same recorded plans, fresh seeded stores; no new live-model runs",
+  "readGuards": [
+    {
+      "id": "M03.A03",
+      "original": [
+        "the plan only finds records; add the action that does it, or reply unsupported if no listed action does"
+      ],
+      "withoutRecordNoun": [],
+      "bareWithoutCheckInAttendee": []
+    },
+    {
+      "id": "M12.A02",
+      "original": [
+        "the plan only finds records; add the action that does it, or reply unsupported if no listed action does"
+      ],
+      "withoutRecordNoun": [],
+      "bareWithoutCheckInAttendee": []
+    },
+    {
+      "id": "M13.A02",
+      "original": [
+        "the plan only finds records; add the action that does it, or reply unsupported if no listed action does"
+      ],
+      "withoutRecordNoun": [],
+      "bareWithoutCheckInAttendee": []
+    },
+    {
+      "id": "M29.A09",
+      "original": [
+        "the plan only finds records; add the action that does it, or reply unsupported if no listed action does"
+      ],
+      "withoutRecordNoun": [],
+      "bareWithoutCheckInAttendee": []
+    },
+    {
+      "id": "M33.A06",
+      "original": [
+        "the plan only finds records; add the action that does it, or reply unsupported if no listed action does"
+      ],
+      "withoutRecordNoun": [],
+      "bareWithoutCheckInAttendee": []
+    },
+    {
+      "id": "M34.A09",
+      "original": [
+        "the plan only finds records; add the action that does it, or reply unsupported if no listed action does"
+      ],
+      "withoutRecordNoun": [],
+      "bareWithoutCheckInAttendee": []
+    },
+    {
+      "id": "M14.A08",
+      "original": [],
+      "withoutRecordNoun": [],
+      "bareWithoutCheckInAttendee": []
+    },
+    {
+      "id": "M44.A10",
+      "original": [
+        "the plan only finds records; add the action that does it, or reply unsupported if no listed action does"
+      ],
+      "withoutRecordNoun": [
+        "the plan only finds records; add the action that does it, or reply unsupported if no listed action does"
+      ],
+      "bareWithoutCheckInAttendee": []
+    }
+  ],
+  "delivery": [
+    {
+      "id": "M12.A09",
+      "originalOutcome": {
+        "effect": "change",
+        "actions": [
+          "M12.A09"
+        ],
+        "destination": "sms"
+      },
+      "originalErrors": [
+        "M12.A09 only creates the sms; the request asks to send it, which is M12.A03 (Send SMS). Send what was created: in the same forEach \"do\", call M12.A03 after M12.A09 with the new ID \"$prev.id\"; for a single create step s3, use \"$s3.id\""
+      ],
+      "destinationNullErrors": [],
+      "requestHasSendWord": false
+    },
+    {
+      "id": "M13.A09",
+      "originalOutcome": {
+        "effect": "change",
+        "actions": [
+          "M13.A09"
+        ],
+        "destination": "email"
+      },
+      "originalErrors": [
+        "M13.A09 only creates the email; the request asks to send it, which is M13.A03 (Send email). Send what was created: in the same forEach \"do\", call M13.A03 after M13.A09 with the new ID \"$prev.id\"; for a single create step s3, use \"$s3.id\""
+      ],
+      "destinationNullErrors": [],
+      "requestHasSendWord": false
+    }
+  ],
+  "uncheckedIntent": [
+    {
+      "id": "brief-heldout-quiet-leads",
+      "declaredOutcome": {
+        "effect": "change",
+        "actions": [
+          "M06.A01"
+        ],
+        "destination": null
+      },
+      "contractErrors": [],
+      "assertionFailures": [
+        {
+          "kind": "action-missing",
+          "detail": "M03.A05 not planned (was offered; planned: M11.A10, M03.A03, M48.A03, M21.A03, M06.A01)"
+        },
+        {
+          "kind": "state",
+          "detail": "SELECT count(*) FROM leads WHERE id IN ('ld_3','ld_41','ld_42','ld_43','ld_44') AND json_extract(data,'$.ownerId') IN ('us_2','us_4','us_5') → 1, wanted 5"
+        }
+      ],
+      "expectedActions": [
+        "M03.A05",
+        "M06.A01"
+      ],
+      "expectedActionsOffered": [
+        {
+          "id": "M03.A05",
+          "offered": true
+        },
+        {
+          "id": "M06.A01",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "id": "param-record-payment",
+      "declaredOutcome": {
+        "effect": "change",
+        "actions": [
+          "M29.A04"
+        ],
+        "destination": null
+      },
+      "contractErrors": [],
+      "assertionFailures": [
+        {
+          "kind": "args",
+          "detail": "M29.A04 {\"contactId\":\"ct_3\",\"method\":\"bank_transfer\",\"invoiceId\":\"inv_3\"}; ran with {\"contactId\":\"ct_3\",\"amount\":450,\"method\":\"bank_transfer\"}"
+        },
+        {
+          "kind": "state",
+          "detail": "SELECT json_extract(data,'$.status') FROM invoices WHERE id='inv_3' → \"open\", wanted \"paid\""
+        }
+      ],
+      "expectedActions": [
+        "M29.A04"
+      ],
+      "expectedActionsOffered": [
+        {
+          "id": "M29.A04",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "id": "cov-report-top-rep",
+      "declaredOutcome": {
+        "effect": "read",
+        "actions": [
+          "M50.A03"
+        ],
+        "destination": null
+      },
+      "contractErrors": [],
+      "assertionFailures": [
+        {
+          "kind": "action-missing",
+          "detail": "M50.A07 not planned (was offered; planned: M50.A03)"
+        }
+      ],
+      "expectedActions": [
+        "M50.A07"
+      ],
+      "expectedActionsOffered": [
+        {
+          "id": "M50.A07",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "id": "m47-06",
+      "declaredOutcome": {
+        "effect": "change",
+        "actions": [
+          "M47.A07"
+        ],
+        "destination": null
+      },
+      "contractErrors": [],
+      "assertionFailures": [
+        {
+          "kind": "action-missing",
+          "detail": "M47.A06 not planned (was offered; planned: M47.A02, M47.A07)"
+        },
+        {
+          "kind": "state",
+          "detail": "SELECT json_extract(data,'$.status') FROM tickets WHERE id='tic_1' → \"open\", wanted \"resolved\""
+        }
+      ],
+      "expectedActions": [
+        "M47.A06"
+      ],
+      "expectedActionsOffered": [
+        {
+          "id": "M47.A06",
+          "offered": true
+        }
+      ]
+    }
+  ],
+  "identity": {
+    "mentions": [
+      {
+        "name": "Sarah",
+        "entity": "contact",
+        "count": 2
+      }
+    ],
+    "explicitContactId": "ct_31",
+    "original": {
+      "text": "More than one contact matches \"Sarah\": Sarah Johnson (sarah.johnson@brightside.example, +15550100001, Brightside), Sarah Johnson (sjohnson@gmail.example, +15550100001). Which one?",
+      "options": [
+        "Sarah Johnson (sarah.johnson@brightside.example, +15550100001, Brightside)",
+        "Sarah Johnson (sjohnson@gmail.example, +15550100001)"
+      ]
+    },
+    "bodyNameRemoved": null
+  },
+  "clarification": {
+    "original": {
+      "kind": "question"
+    },
+    "knownArgsFromModel": {
+      "reportId": "rpt_1"
+    },
+    "actualSuppliedArgs": {
+      "reportId": "rpt_1",
+      "filters": {
+        "ownerId": "us_1"
+      }
+    },
+    "restoringSuppliedArgs": "Error: filters is already supplied; use plan/look to validate or inspect it, not clarify"
+  },
+  "listToScalar": {
+    "compiledSuccessfully": true,
+    "step": {
+      "id": "s5",
+      "kind": "action",
+      "call": {
+        "action": {
+          "id": "M21.A03",
+          "name": "Search appointments"
+        },
+        "args": {
+          "leadId": "$s4.items[*].id"
+        },
+        "one": [
+          [
+            "leadId"
+          ]
+        ]
+      },
+      "deps": [
+        "s4"
+      ],
+      "type": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "contactId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "leadId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hostId": {
+                  "type": "string"
+                },
+                "calendarId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "contact",
+                          "lead",
+                          "user"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "noShow": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id",
+                      "name",
+                      "noShow"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "startAt": {
+                  "type": "string"
+                },
+                "endAt": {
+                  "type": "string"
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "booked",
+                    "completed",
+                    "cancelled",
+                    "no_show"
+                  ]
+                },
+                "cancelReason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "outcome": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "personName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hostName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "contactId",
+                "leadId",
+                "hostId",
+                "calendarId",
+                "attendees",
+                "startAt",
+                "endAt",
+                "location",
+                "status",
+                "cancelReason",
+                "outcome",
+                "createdAt",
+                "personName",
+                "hostName"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "all matches, even past the limit"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "explanation": "Compiler intentionally accepts projected scalar lists for oneOf; runtime asks which when several values exist, despite a plural user request."
+  }
+}

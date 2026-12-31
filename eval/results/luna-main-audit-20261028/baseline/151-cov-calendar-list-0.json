@@ -1,0 +1,68 @@
+{
+ "id": "cov-calendar-list",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-calendar-list: no fixture \"calendar\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M20"
+ ],
+ "scenario": {
+  "id": "cov-calendar-list",
+  "category": "direct",
+  "modules": [
+   "M20"
+  ],
+  "setup": [
+   {
+    "fixture": "calendar",
+    "with": {
+     "name": "Sales Calls"
+    }
+   },
+   {
+    "fixture": "calendar",
+    "with": {
+     "name": "Onboarding Calls"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Which calendars do we have set up?",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M20.A03"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [],
+   "reply": {
+    "includes": [
+     "Sales Calls",
+     "Onboarding Calls"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

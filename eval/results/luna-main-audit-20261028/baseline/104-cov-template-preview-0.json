@@ -1,0 +1,75 @@
+{
+ "id": "cov-template-preview",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-template-preview: no fixture \"messageTemplate\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M14"
+ ],
+ "scenario": {
+  "id": "cov-template-preview",
+  "category": "direct",
+  "modules": [
+   "M14"
+  ],
+  "setup": [
+   {
+    "fixture": "messageTemplate",
+    "with": {
+     "name": "Appointment Reminder",
+     "body": "Hi {{firstName}}, see you at {{time}}.",
+     "variables": [
+      {
+       "name": "firstName",
+       "required": true,
+       "sample": "Ada"
+      },
+      {
+       "name": "time",
+       "required": true,
+       "sample": "noon"
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Show me the Appointment Reminder template filled in with firstName Grace and time 3pm",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M14.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [],
+   "reply": {
+    "includes": [
+     "Grace",
+     "3pm"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

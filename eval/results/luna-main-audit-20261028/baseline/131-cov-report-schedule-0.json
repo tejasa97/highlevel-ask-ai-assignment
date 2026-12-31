@@ -1,0 +1,64 @@
+{
+ "id": "cov-report-schedule",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-report-schedule: no fixture \"savedReport\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M50"
+ ],
+ "scenario": {
+  "id": "cov-report-schedule",
+  "category": "direct",
+  "modules": [
+   "M50"
+  ],
+  "setup": [
+   {
+    "fixture": "savedReport",
+    "with": {
+     "name": "Monthly Revenue",
+     "metric": "revenue"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Send the Monthly Revenue report every week to maya@example.com",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M50.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.schedule.frequency') FROM saved_reports WHERE json_extract(data,'$.name')='Monthly Revenue'",
+     "equals": "weekly"
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.schedule.recipients[0]') FROM saved_reports WHERE json_extract(data,'$.name')='Monthly Revenue'",
+     "equals": "maya@example.com"
+    }
+   ]
+  }
+ }
+}

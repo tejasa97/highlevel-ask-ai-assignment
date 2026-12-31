@@ -1,0 +1,105 @@
+{
+ "id": "cov-form-submission-count",
+ "category": "indirect",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-form-submission-count: no fixture \"form\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M18"
+ ],
+ "scenario": {
+  "id": "cov-form-submission-count",
+  "category": "indirect",
+  "modules": [
+   "M18"
+  ],
+  "setup": [
+   {
+    "fixture": "form",
+    "with": {
+     "name": "Contact Us",
+     "status": "published",
+     "publishedAt": "2026-10-15T10:00:00.000Z",
+     "fields": [
+      {
+       "id": "fld_email",
+       "label": "Email",
+       "type": "email",
+       "required": true,
+       "options": [],
+       "validation": {
+        "minLength": null,
+        "maxLength": null,
+        "pattern": null
+       },
+       "mapsTo": "email"
+      }
+     ]
+    }
+   },
+   {
+    "fixture": "formSubmission",
+    "with": {
+     "formId": "fm_1",
+     "values": {
+      "fld_email": "a@example.com"
+     }
+    }
+   },
+   {
+    "fixture": "formSubmission",
+    "with": {
+     "formId": "fm_1",
+     "values": {
+      "fld_email": "b@example.com"
+     }
+    }
+   },
+   {
+    "fixture": "formSubmission",
+    "with": {
+     "formId": "fm_1",
+     "values": {
+      "fld_email": "c@example.com"
+     }
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "How many people have filled in the Contact Us form?",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M18.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [],
+   "reply": {
+    "includes": [
+     "\\b3\\b"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

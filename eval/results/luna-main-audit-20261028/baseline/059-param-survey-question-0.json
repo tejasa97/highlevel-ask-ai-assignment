@@ -1,0 +1,71 @@
+{
+ "id": "param-survey-question",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-survey-question: no fixture \"survey\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M19"
+ ],
+ "scenario": {
+  "id": "param-survey-question",
+  "category": "direct",
+  "modules": [
+   "M19"
+  ],
+  "setup": [
+   {
+    "fixture": "survey",
+    "with": {
+     "name": "NPS"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Add a required rating question to the NPS survey: How likely are you to recommend us?",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M19.A04"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M19.A04",
+     "match": {
+      "surveyId": "sv_1",
+      "type": "rating",
+      "required": true,
+      "text": {
+       "$contains": "recommend us"
+      }
+     }
+    }
+   ],
+   "state": [
+    {
+     "sql": "SELECT json_array_length(json_extract(data,'$.questions')) FROM surveys WHERE id='sv_1'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

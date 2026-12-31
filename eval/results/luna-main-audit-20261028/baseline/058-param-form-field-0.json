@@ -1,0 +1,69 @@
+{
+ "id": "param-form-field",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-form-field: no fixture \"form\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M18"
+ ],
+ "scenario": {
+  "id": "param-form-field",
+  "category": "direct",
+  "modules": [
+   "M18"
+  ],
+  "setup": [
+   {
+    "fixture": "form",
+    "with": {
+     "name": "Contact Us"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Add a required email field labeled Work email to the Contact Us form",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M18.A04"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M18.A04",
+     "match": {
+      "formId": "fm_1",
+      "label": "Work email",
+      "type": "email",
+      "required": true
+     }
+    }
+   ],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM forms, json_each(json_extract(forms.data,'$.fields')) f WHERE forms.id='fm_1' AND json_extract(f.value,'$.label')='Work email' AND json_extract(f.value,'$.required')=1",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

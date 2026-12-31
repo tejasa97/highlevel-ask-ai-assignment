@@ -1,0 +1,99 @@
+Fixture preflight passed for all 273 scenarios
+embeddings ready: Xenova/bge-base-en-v1.5, 500 cards, 310 ms
+{"sha":"8e4134ba20dfe01b31baf41f151c794723ee1529","scenarios":13,"repeat":2,"concurrency":3,"model":"gpt-6-luna","effort":"low","fullSuiteFingerprint":"958de2e6710f"}
+pass 1/26 indirect-who-is-waiting [1] 12490ms 
+pass 2/26 indirect-who-is-waiting [0] 13918ms 
+FAIL 3/26 brief-heldout-quiet-leads [0] 10287ms [{"kind":"action-missing","detail":"M03.A05 not planned (was offered; planned: M03.A03, M11.A10, M48.A03, M21.A03, M06.A01)"},{"kind":"state","detail":"SELECT count(*) FROM leads WHERE id IN ('ld_3','ld_41','ld_42','ld_43','ld_44') AND json_extract(data,'$.ownerId') IN ('us_2','us_4','us_5') → 1, wanted 5"}]
+FAIL 4/26 brief-heldout-quiet-leads [1] 15406ms [{"kind":"action-missing","detail":"M03.A05 not planned (was offered; planned: M11.A10, M03.A03, M21.A03, M48.A03, M06.A01)"},{"kind":"state","detail":"SELECT count(*) FROM leads WHERE id IN ('ld_3','ld_41','ld_42','ld_43','ld_44') AND json_extract(data,'$.ownerId') IN ('us_2','us_4','us_5') → 1, wanted 5"}]
+FAIL 5/26 brief-complex-then-facebook-only [0] 53267ms [{"kind":"state","detail":"SELECT count(*) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND (json_extract(data,'$.relatedTo.id') IS NULL OR json_extract(data,'$.relatedTo.id') NOT IN ('ld_41','ld_42','ld_43','ld_44')) → 1, wanted 0"}]
+FAIL 6/26 brief-complex-then-facebook-only [1] 46099ms [{"kind":"status","detail":"needs_clarification, wanted done"},{"kind":"state","detail":"SELECT count(DISTINCT json_extract(data,'$.relatedTo.id')) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND json_extract(data,'$.dueDate')='2026-10-22' AND json_extract(data,'$.relatedTo.id') IN ('ld_41','ld_42','ld_43','ld_44') → 0, wanted 4"},{"kind":"state","detail":"SELECT count(*) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND (json_extract(data,'$.relatedTo.id') IS NULL OR json_extract(data,'$.relatedTo.id') NOT IN ('ld_41','ld_42','ld_43','ld_44')) → 1, wanted 0"}]
+pass 7/26 param-task-due-tomorrow [0] 8688ms 
+pass 8/26 param-task-due-tomorrow [1] 18853ms 
+FAIL 9/26 brief-heldout-then-facebook [1] 33328ms [{"kind":"status","detail":"turn 1: needs_clarification, wanted done"},{"kind":"status","detail":"needs_clarification, wanted done"},{"kind":"state","detail":"SELECT count(DISTINCT json_extract(data,'$.relatedTo.id')) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND json_extract(data,'$.dueDate')='2026-10-22' AND json_extract(data,'$.relatedTo.id') IN ('ld_41','ld_42','ld_43','ld_44') → 0, wanted 4"},{"kind":"state","detail":"SELECT count(*) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND json_extract(data,'$.relatedTo.id') IN ('ld_41','ld_42','ld_43','ld_44') → 0, wanted 4"}]
+FAIL 10/26 brief-heldout-then-facebook [0] 49645ms [{"kind":"status","detail":"failed, wanted done"},{"kind":"state","detail":"SELECT count(DISTINCT json_extract(data,'$.relatedTo.id')) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND json_extract(data,'$.dueDate')='2026-10-22' AND json_extract(data,'$.relatedTo.id') IN ('ld_41','ld_42','ld_43','ld_44') → 0, wanted 4"},{"kind":"state","detail":"SELECT count(*) FROM tasks WHERE json_extract(data,'$.createdAt') >= '2026-10-21' AND json_extract(data,'$.status')='open' AND (json_extract(data,'$.relatedTo.id') IS NULL OR json_extract(data,'$.relatedTo.id') NOT IN ('ld_41','ld_42','ld_43','ld_44')) → 1, wanted 0"}]
+pass 11/26 param-record-payment [0] 7202ms 
+pass 12/26 param-record-payment [1] 6874ms 
+FAIL 13/26 cov-report-top-rep [0] 5733ms [{"kind":"action-missing","detail":"M50.A07 not planned (was offered; planned: M50.A03)"}]
+FAIL 14/26 cov-funnel-reorder-and-remove [1] 8533ms [{"kind":"status","detail":"needs_clarification, wanted done"},{"kind":"state","detail":"SELECT json_array_length(data,'$.steps') FROM funnels WHERE json_extract(data,'$.name')='Webinar Signup' → 3, wanted 2"},{"kind":"state","detail":"SELECT json_extract(data,'$.steps[0].name') FROM funnels WHERE json_extract(data,'$.name')='Webinar Signup' → \"Landing\", wanted \"Thank You\""}]
+FAIL 15/26 cov-report-top-rep [1] 6160ms [{"kind":"action-missing","detail":"M50.A07 not planned (was offered; planned: M50.A03)"}]
+pass 16/26 cov-pipeline-add-and-rename-stage [0] 6607ms 
+pass 17/26 cov-funnel-reorder-and-remove [0] 25086ms 
+pass 18/26 cov-pipeline-add-and-rename-stage [1] 9303ms 
+pass 19/26 w1-subscription-change-plan [1] 6512ms 
+pass 20/26 w1-subscription-change-plan [0] 13360ms 
+FAIL 21/26 w1-blog-schedule [0] 12725ms [{"kind":"status","detail":"clarify, wanted done"},{"kind":"action-missing","detail":"M38.A01 not planned (was offered; planned: nothing)"},{"kind":"action-missing","detail":"M38.A08 not planned (was offered; planned: nothing)"},{"kind":"state","detail":"SELECT json_extract(data,'$.status') FROM blog_posts WHERE json_extract(data,'$.title')='Our new pricing' → undefined, wanted \"scheduled\""},{"kind":"state","detail":"SELECT json_extract(data,'$.publishAt') LIKE '2026-10-28%' FROM blog_posts WHERE json_extract(data,'$.title')='Our new pricing' → undefined, wanted 1"}]
+pass 22/26 w1-blog-schedule [1] 11700ms 
+pass 23/26 m47-06 [1] 5915ms 
+FAIL 24/26 m47-06 [0] 12732ms [{"kind":"action-missing","detail":"M47.A06 not planned (was offered; planned: M47.A02, M47.A07)"},{"kind":"state","detail":"SELECT json_extract(data,'$.status') FROM tickets WHERE id='tic_1' → \"open\", wanted \"resolved\""}]
+pass 25/26 q-followup-only-review [0] 19499ms 
+pass 26/26 q-followup-only-review [1] 20212ms 
+{
+  "started": "2026-10-28T05:17:40.170Z",
+  "mode": "repeats",
+  "sha": "8e4134ba20dfe01b31baf41f151c794723ee1529",
+  "branch": "",
+  "remote": "https://github.com/tejasa97/highlevel-ask-ai-assignment.git",
+  "codexVersion": "codex-cli 0.159.0",
+  "productionDirty": false,
+  "fullSuiteFingerprint": "958de2e6710f",
+  "fullSuiteCount": 273,
+  "selected": 13,
+  "repeat": 2,
+  "concurrency": 3,
+  "scenarioDir": "eval/scenarios,eval/brief-scenarios,eval/param-scenarios,eval/module-scenarios/coverage,eval/module-scenarios/wave1,eval/module-scenarios/m45-m47/development,eval/module-scenarios/m45-m47/reporting,eval/module-scenarios/m45-m47/trails,eval/module-scenarios/questions,eval/module-scenarios/role-ids,eval/policy-scenarios/partial-confirmation",
+  "planner": "codex-cli",
+  "model": "gpt-6-luna",
+  "reasoning": "low",
+  "fastReasoning": "low",
+  "tier": "strong",
+  "retrieval": "hybrid",
+  "cacheReplay": false,
+  "implementedActions": 500,
+  "implementedModules": 50,
+  "scenarioModules": [
+    "M03",
+    "M05",
+    "M06",
+    "M11",
+    "M25",
+    "M26",
+    "M29",
+    "M30",
+    "M36",
+    "M38",
+    "M45",
+    "M47",
+    "M48",
+    "M50"
+  ],
+  "inputHashes": {
+    "server/src/planner/prompt.ts": "125bedb08dcf5329e8e5d75a32ff2baf38cc78fd2ee71183461db4739ae1d4f1",
+    "server/src/planner/turn.ts": "d006f21d5fcaeea02757991339cc1f270f9ab1f89760fe1fa6a46b0ca99d89f9",
+    "server/src/core/compile.ts": "1dde3e5dffd4ee10a9c14603d492936a4f6697410c22fe2df4a8a9a2e5382be4",
+    "server/src/core/execute.ts": "507c717d6aae4afe30bd3ce3aa47ea9ab8588f008df47f5c4cc7b1ea1d9ea8cb",
+    "server/src/server/conversation.ts": "fd0ae8e0501a883111a40476563e6afd0f026e9bf2a857d823bf196fb4a0e735"
+  },
+  "finished": "2026-10-28T05:20:13.829Z",
+  "runs": 26,
+  "cleanRuns": 26,
+  "passed": 15,
+  "failed": 11,
+  "failureRate": 0.4230769230769231,
+  "infraRuns": 0,
+  "stopRequested": false,
+  "consecutiveInfra": 0,
+  "notRun": 0,
+  "quotaHit": false,
+  "failedScenarioIds": [
+    "brief-complex-then-facebook-only",
+    "brief-heldout-quiet-leads",
+    "brief-heldout-then-facebook",
+    "cov-funnel-reorder-and-remove",
+    "cov-report-top-rep",
+    "m47-06",
+    "w1-blog-schedule"
+  ],
+  "totalPlannerRounds": 56,
+  "totalModelCalls": 56,
+  "wallMs": 153572
+}

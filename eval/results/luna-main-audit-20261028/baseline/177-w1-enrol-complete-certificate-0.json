@@ -1,0 +1,85 @@
+{
+ "id": "w1-enrol-complete-certificate",
+ "category": "multi",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-enrol-complete-certificate: no fixture \"course\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M42",
+  "M41",
+  "M40"
+ ],
+ "scenario": {
+  "id": "w1-enrol-complete-certificate",
+  "category": "multi",
+  "modules": [
+   "M42",
+   "M41",
+   "M40"
+  ],
+  "note": "Enrol, progress, certificate. Omar Larsen (ct_7) is enrolled in a one-lesson course; finishing that lesson is what earns the certificate.",
+  "setup": [
+   {
+    "fixture": "course",
+    "with": {
+     "title": "Sales 101",
+     "status": "published"
+    }
+   },
+   {
+    "fixture": "lesson",
+    "with": {
+     "courseId": "crs_1",
+     "title": "Intro",
+     "status": "published"
+    }
+   },
+   {
+    "fixture": "enrollment",
+    "with": {
+     "courseId": "crs_1",
+     "contactId": "ct_7"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Omar Larsen has finished the Intro lesson in Sales 101, so record that and issue his completion certificate",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M42.A08",
+     "M42.A10"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_array_length(json_extract(data,'$.completions')) FROM enrollments WHERE id='enr_1'",
+     "equals": 1
+    },
+    {
+     "sql": "SELECT json_extract(data,'$.certificate.number') IS NOT NULL FROM enrollments WHERE id='enr_1'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

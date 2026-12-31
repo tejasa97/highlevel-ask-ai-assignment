@@ -1,0 +1,59 @@
+{
+ "id": "cov-booking-page-publish-without-calendar",
+ "category": "failure",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-booking-page-publish-without-calendar: no fixture \"bookingPage\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M23"
+ ],
+ "scenario": {
+  "id": "cov-booking-page-publish-without-calendar",
+  "category": "failure",
+  "modules": [
+   "M23"
+  ],
+  "note": "Book a Demo has no calendar linked, so it cannot be published.",
+  "setup": [
+   {
+    "fixture": "bookingPage",
+    "with": {
+     "title": "Book a Demo",
+     "slug": "book-a-demo"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Publish the Book a Demo booking page",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM booking_pages WHERE json_extract(data,'$.slug')='book-a-demo'",
+     "equals": "draft"
+    }
+   ],
+   "reply": {
+    "includes": [
+     "calendar"
+    ],
+    "excludes": []
+   },
+   "noChanges": true
+  }
+ }
+}

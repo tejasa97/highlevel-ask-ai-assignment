@@ -1,0 +1,70 @@
+{
+ "id": "param-booking-confirmation",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: param-booking-confirmation: no fixture \"bookingPage\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M23"
+ ],
+ "scenario": {
+  "id": "param-booking-confirmation",
+  "category": "direct",
+  "modules": [
+   "M23"
+  ],
+  "setup": [
+   {
+    "fixture": "bookingPage",
+    "with": {
+     "title": "Book a demo",
+     "slug": "demo"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "On the Book a demo page, set the confirmation message to: Thanks! Check your inbox for the invite.",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M23.A07"
+    ],
+    "excludes": []
+   },
+   "args": [
+    {
+     "action": "M23.A07",
+     "match": {
+      "bookingPageId": "bkp_1",
+      "confirmationMessage": {
+       "$contains": "Check your inbox for the invite"
+      }
+     }
+    }
+   ],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM booking_pages WHERE id='bkp_1' AND json_extract(data,'$.confirmationMessage') LIKE '%Check your inbox%'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "cov-booking-page-confirmation-message",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-booking-page-confirmation-message: no fixture \"bookingPage\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M23"
+ ],
+ "scenario": {
+  "id": "cov-booking-page-confirmation-message",
+  "category": "direct",
+  "modules": [
+   "M23"
+  ],
+  "setup": [
+   {
+    "fixture": "bookingPage",
+    "with": {
+     "title": "Book a Demo",
+     "slug": "book-a-demo"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Set the confirmation message on the Book a Demo page to: Thanks, we'll see you soon!",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M23.A07"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT count(*) FROM booking_pages WHERE json_extract(data,'$.slug')='book-a-demo' AND json_extract(data,'$.confirmationMessage') LIKE '%see you soon%'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

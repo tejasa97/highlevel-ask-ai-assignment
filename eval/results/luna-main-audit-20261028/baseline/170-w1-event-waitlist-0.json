@@ -1,0 +1,72 @@
+{
+ "id": "w1-event-waitlist",
+ "category": "indirect",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: w1-event-waitlist: no fixture \"event\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M24"
+ ],
+ "scenario": {
+  "id": "w1-event-waitlist",
+  "category": "indirect",
+  "modules": [
+   "M24"
+  ],
+  "note": "Autumn Workshop has one seat and Tara Larsen (ct_9) has it. Ana Ruiz is ct_3.",
+  "setup": [
+   {
+    "fixture": "event",
+    "with": {
+     "title": "Autumn Workshop",
+     "capacity": 1
+    }
+   },
+   {
+    "fixture": "registration",
+    "with": {
+     "eventId": "ev_1",
+     "contactId": "ct_9"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Ana Ruiz wants to come to the Autumn Workshop but it's full, so put her on the waiting list",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M24.A08"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM event_registrations WHERE json_extract(data,'$.eventId')='ev_1' AND json_extract(data,'$.contactId')='ct_3'",
+     "equals": "waitlisted"
+    },
+    {
+     "sql": "SELECT count(*) FROM event_registrations WHERE json_extract(data,'$.status')='registered'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

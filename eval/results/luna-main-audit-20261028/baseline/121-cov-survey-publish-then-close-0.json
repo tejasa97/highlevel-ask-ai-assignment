@@ -1,0 +1,77 @@
+{
+ "id": "cov-survey-publish-then-close",
+ "category": "followup",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-survey-publish-then-close: no fixture \"survey\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M19"
+ ],
+ "scenario": {
+  "id": "cov-survey-publish-then-close",
+  "category": "followup",
+  "modules": [
+   "M19"
+  ],
+  "setup": [
+   {
+    "fixture": "survey",
+    "with": {
+     "name": "Customer Satisfaction",
+     "questions": [
+      {
+       "id": "q_1",
+       "text": "How satisfied are you?",
+       "type": "rating",
+       "options": [],
+       "required": true,
+       "branching": []
+      }
+     ]
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Publish the Customer Satisfaction survey",
+    "approve": true,
+    "status": [
+     "done"
+    ]
+   },
+   {
+    "user": "Actually we have enough answers, close it",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M19.A07",
+     "M19.A08"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.status') FROM surveys WHERE json_extract(data,'$.name')='Customer Satisfaction'",
+     "equals": "closed"
+    }
+   ]
+  }
+ }
+}

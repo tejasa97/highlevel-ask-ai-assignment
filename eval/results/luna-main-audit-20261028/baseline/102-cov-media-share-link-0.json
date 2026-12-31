@@ -1,0 +1,60 @@
+{
+ "id": "cov-media-share-link",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-media-share-link: no fixture \"mediaAsset\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M39"
+ ],
+ "scenario": {
+  "id": "cov-media-share-link",
+  "category": "direct",
+  "modules": [
+   "M39"
+  ],
+  "setup": [
+   {
+    "fixture": "mediaAsset",
+    "with": {
+     "name": "hero.jpg",
+     "mimeType": "image/jpeg"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Give me a share link for hero.jpg that expires on 2026-11-30 at 17:00 UTC",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M39.A09"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_array_length(data,'$.accessLinks') FROM media_assets WHERE json_extract(data,'$.name')='hero.jpg'",
+     "equals": 1
+    }
+   ]
+  }
+ }
+}

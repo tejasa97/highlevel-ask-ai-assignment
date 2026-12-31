@@ -1,0 +1,69 @@
+{
+ "id": "cov-community-pin-reply",
+ "category": "failure",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-community-pin-reply: no fixture \"community\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M43"
+ ],
+ "scenario": {
+  "id": "cov-community-pin-reply",
+  "category": "failure",
+  "modules": [
+   "M43"
+  ],
+  "note": "Only top-level posts can be pinned; 'Agreed!' is a reply to the first post.",
+  "setup": [
+   {
+    "fixture": "community",
+    "with": {
+     "name": "Customer Hub"
+    }
+   },
+   {
+    "fixture": "communityPost",
+    "with": {
+     "communityId": "com_1",
+     "authorId": "ct_35",
+     "body": "Any tips for onboarding?"
+    }
+   },
+   {
+    "fixture": "communityPost",
+    "with": {
+     "communityId": "com_1",
+     "authorId": "ct_33",
+     "body": "Agreed!",
+     "parentId": "cmp_1"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Pin post cmp_2 (the 'Agreed!' reply) in the Customer Hub community",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.pinned') FROM community_posts WHERE json_extract(data,'$.body')='Agreed!'",
+     "equals": 0
+    }
+   ],
+   "noChanges": true
+  }
+ }
+}

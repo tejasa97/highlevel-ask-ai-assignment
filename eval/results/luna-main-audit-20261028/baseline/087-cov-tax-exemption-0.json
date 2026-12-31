@@ -1,0 +1,64 @@
+{
+ "id": "cov-tax-exemption",
+ "category": "direct",
+ "pass": false,
+ "infra": "audit-harness",
+ "failures": [
+  {
+   "kind": "error",
+   "detail": "Error: cov-tax-exemption: no fixture \"taxRule\""
+  }
+ ],
+ "turns": [],
+ "metrics": {
+  "ms": 0
+ },
+ "iteration": 0,
+ "modules": [
+  "M34",
+  "M01"
+ ],
+ "scenario": {
+  "id": "cov-tax-exemption",
+  "category": "direct",
+  "modules": [
+   "M34",
+   "M01"
+  ],
+  "note": "Marcus Lee is ct_33.",
+  "setup": [
+   {
+    "fixture": "taxRule",
+    "with": {
+     "name": "CA Sales Tax",
+     "rate": 7.25,
+     "region": "US-CA"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "user": "Record a tax exemption for Marcus Lee for California, certificate number EX-4471",
+    "approve": true
+   }
+  ],
+  "expect": {
+   "status": [
+    "done"
+   ],
+   "actions": {
+    "includes": [
+     "M34.A08"
+    ],
+    "excludes": []
+   },
+   "args": [],
+   "state": [
+    {
+     "sql": "SELECT json_extract(data,'$.contactId') FROM tax_exemptions WHERE json_extract(data,'$.certificateNumber')='EX-4471'",
+     "equals": "ct_33"
+    }
+   ]
+  }
+ }
+}
