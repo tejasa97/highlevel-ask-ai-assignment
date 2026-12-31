@@ -1,0 +1,207 @@
+{
+ "label": "scratch-iter2",
+ "at": "2026-11-01T14:09:24.924Z",
+ "git": {
+  "sha": "60502e4",
+  "dirty": true
+ },
+ "dirty": true,
+ "cases": "eval/ner-identity/cases.v2.json",
+ "version": 2,
+ "set": "3c7272b89c5c",
+ "caseCount": 59,
+ "byCategory": {
+  "aggregate": 6,
+  "create-existing": 5,
+  "quoted": 5,
+  "message-body": 5,
+  "missing-lookalike": 6,
+  "duplicate": 8,
+  "typo": 6,
+  "email": 6,
+  "scoped": 6,
+  "non-english": 6
+ },
+ "args": [
+  "--setups",
+  "4",
+  "--pipelines",
+  "classic",
+  "--label",
+  "scratch-iter2",
+  "--allow-dirty"
+ ],
+ "sidecar": {
+  "url": "http://127.0.0.1:8092/health/ready",
+  "versions": {
+   "code": "0.3.0+00500bf",
+   "model": "gliner_small_v21_base@4e091416cf7c",
+   "index": "seed:2e29612be4ced38e"
+  }
+ },
+ "cells": [
+  {
+   "cell": "4-embed.classic.luna",
+   "setup": "4-embed",
+   "pipeline": "classic",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "on",
+    "NER_SIDECAR": "1",
+    "RESOLVER": "on",
+    "NER_EMBED": "on",
+    "PLANNER_PIPELINE": "classic",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "planner": "codex-cli",
+   "plannerModel": "gpt-6-luna",
+   "billing": "subscription",
+   "repeat": 1,
+   "replayed": false,
+   "notRun": 0,
+   "summary": {
+    "runs": 59,
+    "infraRuns": 14,
+    "pass": 39,
+    "passRate": 86.7,
+    "casesPassingEveryRepeat": 39,
+    "caseCount": 45,
+    "wrongRecordRuns": 0,
+    "wrongRecords": [],
+    "unaskedGuessRuns": 0,
+    "unaskedGuesses": [],
+    "failuresByCause": {
+     "wrong-record": 0,
+     "unasked-guess": 0,
+     "unneeded-question": 2,
+     "missed-question": 1,
+     "unanswerable-question": 0,
+     "missing-action": 0,
+     "invented-reference": 0,
+     "wrong-action": 0,
+     "omitted-change": 2,
+     "bad-arguments": 0,
+     "other": 3
+    },
+    "asked": 9,
+    "askedThenFinished": 7,
+    "byCategory": {
+     "aggregate": {
+      "runs": 6,
+      "pass": 4
+     },
+     "create-existing": {
+      "runs": 5,
+      "pass": 4
+     },
+     "quoted": {
+      "runs": 5,
+      "pass": 5
+     },
+     "message-body": {
+      "runs": 5,
+      "pass": 5
+     },
+     "missing-lookalike": {
+      "runs": 6,
+      "pass": 6
+     },
+     "duplicate": {
+      "runs": 2,
+      "pass": 2
+     },
+     "email": {
+      "runs": 5,
+      "pass": 4
+     },
+     "scoped": {
+      "runs": 6,
+      "pass": 5
+     },
+     "non-english": {
+      "runs": 5,
+      "pass": 4
+     }
+    },
+    "byLabel": {
+     "filter": {
+      "runs": 8,
+      "pass": 6
+     },
+     "create+warn": {
+      "runs": 5,
+      "pass": 4
+     },
+     "bind": {
+      "runs": 21,
+      "pass": 19
+     },
+     "not_found": {
+      "runs": 7,
+      "pass": 7
+     },
+     "ask": {
+      "runs": 4,
+      "pass": 3
+     }
+    },
+    "ms": {
+     "p50": 6232,
+     "p95": 27574
+    },
+    "perTurn": {
+     "modelCalls": 1.57,
+     "modelCallsMax": 5,
+     "input": 23939,
+     "cachedRead": 10797,
+     "output": 210,
+     "costUsd": null
+    },
+    "costUsd": null,
+    "ner": {
+     "embed": {
+      "on": 56
+     },
+     "versions": [
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:64819f3d2af1ee51"
+      },
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:faae19d23e074860"
+      }
+     ]
+    }
+   },
+   "failing": [
+    "agg-acme-count: other",
+    "agg-stark-count: other",
+    "create-marcus-lee: other",
+    "dup-assign-femi: infra provider",
+    "dup-email-hiro: infra provider",
+    "dup-qualify-kai: infra provider",
+    "dup-tag-priya: infra provider",
+    "dup-task-nina: infra provider",
+    "dup-text-sarah-gmail: infra provider",
+    "email-note-rosa: infra provider",
+    "email-text-sarah-gmail: unneeded-question,omitted-change",
+    "intl-tag-soren: infra provider",
+    "intl-unaccented-jose: unneeded-question,omitted-change",
+    "scoped-zoe-acme-none: missed-question",
+    "typo-assign-yusuf: infra provider",
+    "typo-email-omar: infra provider",
+    "typo-lead-grace: infra provider",
+    "typo-note-rosa: infra provider",
+    "typo-tag-elena: infra provider",
+    "typo-task-marcus: infra provider"
+   ]
+  }
+ ]
+}

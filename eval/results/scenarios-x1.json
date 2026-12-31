@@ -1,0 +1,1439 @@
+{
+ "summary": {
+  "label": "x1",
+  "planner": "codex-cli",
+  "model": "gpt-6-luna",
+  "scenarioDir": "eval/module-scenarios/coverage",
+  "set": "24638872d35a",
+  "tier": "strong",
+  "scenarios": 1,
+  "repeat": 6,
+  "runs": 6,
+  "infraRuns": 0,
+  "notRun": 0,
+  "passRate": 66.7,
+  "allPass": 0,
+  "measured": 1,
+  "flaky": 1,
+  "e2eMs": {
+   "p50": 13343,
+   "p95": 14233
+  },
+  "firstReplyMs": {
+   "p50": 13343,
+   "p95": 14233
+  },
+  "plannerRoundsPerRun": 2.67,
+  "callsPerRun": 3.7,
+  "clarified": {
+   "runs": 0,
+   "passed": 0
+  },
+  "costUsd": {
+   "perRun": null,
+   "total": null
+  },
+  "wallMs": 20139
+ },
+ "runs": [
+  {
+   "id": "cov-smartlist-count",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M09.A07 not planned (was offered; planned: M09.A03, M09.A08)"
+    }
+   ],
+   "failureClass": "other",
+   "turns": [
+    {
+     "user": "How many contacts are on the Umbrella contacts smart list?",
+     "status": "done",
+     "reply": "3\nFound 3 smart_lists: Kofi Brown, Omar Mensah, Zoe Costa.",
+     "offered": [
+      "M09.A01",
+      "M09.A03",
+      "M09.A08",
+      "M02.A10",
+      "M09.A07",
+      "M09.A02",
+      "M09.A10",
+      "M01.A03",
+      "M46.A06",
+      "M01.A09",
+      "M01.A05",
+      "M10.A03",
+      "M01.A06",
+      "M01.A02",
+      "M02.A06",
+      "M15.A03",
+      "M50.A03",
+      "M50.A09"
+     ],
+     "planned": [
+      "M09.A03",
+      "M09.A08"
+     ],
+     "calls": [
+      {
+       "action": "M09.A03",
+       "args": {
+        "target": "contact"
+       }
+      },
+      {
+       "action": "M09.A08",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      },
+      {
+       "action": "M09.A03",
+       "args": {
+        "target": "contact"
+       }
+      },
+      {
+       "action": "M09.A08",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M09.A03",
+          "argsJson": "{\"target\":\"contact\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M09.A08",
+          "argsJson": "{\"smartListId\":\"$s1.items[*].id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "3",
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 9081,
+     "ms": 9081,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "4d74c730e977",
+       "latencyMs": 4566,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12556,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 136,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "d81e9a986038",
+       "latencyMs": 4428,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12977,
+        "cachedRead": 3456,
+        "cacheWrite": 0,
+        "output": 76,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 9081,
+    "firstReplyMs": 9081,
+    "plannerMs": 8994,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 4,
+    "clarifications": 0,
+    "usage": {
+     "input": 25533,
+     "cachedRead": 9984,
+     "cacheWrite": 0,
+     "output": 212,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-smartlist-count",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many contacts are on the Umbrella contacts smart list?",
+     "status": "done",
+     "reply": "3 contacts match the Umbrella contacts smart list.\nSmart_list: count 3.",
+     "offered": [
+      "M09.A01",
+      "M09.A03",
+      "M09.A08",
+      "M02.A10",
+      "M09.A07",
+      "M09.A02",
+      "M09.A10",
+      "M01.A03",
+      "M46.A06",
+      "M01.A09",
+      "M01.A05",
+      "M10.A03",
+      "M01.A06",
+      "M01.A02",
+      "M02.A06",
+      "M15.A03",
+      "M50.A03",
+      "M50.A09"
+     ],
+     "planned": [
+      "M09.A07"
+     ],
+     "calls": [
+      {
+       "action": "M09.A07",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      },
+      {
+       "action": "M09.A07",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M09.A03",
+          "argsJson": "{\"target\":\"contact\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "resolve",
+          "entity": "smart_list",
+          "name": "Umbrella contacts",
+          "whereJson": "{\"target\":\"contact\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M09.A07",
+          "argsJson": "{\"smartListId\":\"$s1.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "3 contacts match the Umbrella contacts smart list.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "requested operation M09.A07 (Count matching records) is not in the plan: add a step that calls M09.A07 with its arguments from the message; M09.A03 does not do it"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 12720,
+     "ms": 12721,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "4d74c730e977",
+       "latencyMs": 4125,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12556,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 107,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "4a2a6bf1aa5f",
+       "latencyMs": 3654,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 12722,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 142,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "df81b0688cd4",
+       "latencyMs": 4833,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12715,
+        "cachedRead": 3456,
+        "cacheWrite": 0,
+        "output": 89,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 12721,
+    "firstReplyMs": 12720,
+    "plannerMs": 12612,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 37993,
+     "cachedRead": 16512,
+     "cacheWrite": 0,
+     "output": 338,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-smartlist-count",
+   "category": "direct",
+   "pass": false,
+   "failures": [
+    {
+     "kind": "action-missing",
+     "detail": "M09.A07 not planned (was offered; planned: M09.A03)"
+    },
+    {
+     "kind": "reply",
+     "detail": "missing /\\b3\\b/"
+    }
+   ],
+   "failureClass": "other",
+   "turns": [
+    {
+     "user": "How many contacts are on the Umbrella contacts smart list?",
+     "status": "done",
+     "reply": "I found the “Umbrella contacts” smart list, but its definition alone doesn’t show how many contacts currently match. I need to preview the matching records to get the count.\nFound 1 smart_list: Umbrella contacts: target contact, status active.",
+     "offered": [
+      "M09.A01",
+      "M09.A03",
+      "M09.A08",
+      "M02.A10",
+      "M09.A07",
+      "M09.A02",
+      "M09.A10",
+      "M01.A03",
+      "M46.A06",
+      "M01.A09",
+      "M01.A05",
+      "M10.A03",
+      "M01.A06",
+      "M01.A02",
+      "M02.A06",
+      "M15.A03",
+      "M50.A03",
+      "M50.A09"
+     ],
+     "planned": [
+      "M09.A03"
+     ],
+     "calls": [
+      {
+       "action": "M09.A03",
+       "args": {}
+      },
+      {
+       "action": "M09.A03",
+       "args": {}
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M09.A03",
+          "argsJson": "{}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "plan",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "I found the “Umbrella contacts” smart list, but its definition alone doesn’t show how many contacts currently match. I need to preview the matching records to get the count.",
+        "outcome": {
+         "effect": "read",
+         "actions": [],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "plan has no steps"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 13343,
+     "ms": 13343,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "4d74c730e977",
+       "latencyMs": 4577,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12554,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 97,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "fd5a75a68801",
+       "latencyMs": 4589,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12765,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 76,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "e69ed4be2574",
+       "latencyMs": 4093,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 12861,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 110,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 13343,
+    "firstReplyMs": 13343,
+    "plannerMs": 13259,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 38180,
+     "cachedRead": 19584,
+     "cacheWrite": 0,
+     "output": 283,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-smartlist-count",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many contacts are on the Umbrella contacts smart list?",
+     "status": "done",
+     "reply": "3 contacts are on the Umbrella contacts smart list.\nFound 1 smart_list: Umbrella contacts: target contact, status active.\nSmart_list: count 3.",
+     "offered": [
+      "M09.A01",
+      "M09.A03",
+      "M09.A08",
+      "M02.A10",
+      "M09.A07",
+      "M09.A02",
+      "M09.A10",
+      "M01.A03",
+      "M46.A06",
+      "M01.A09",
+      "M01.A05",
+      "M10.A03",
+      "M01.A06",
+      "M01.A02",
+      "M02.A06",
+      "M15.A03",
+      "M50.A03",
+      "M50.A09"
+     ],
+     "planned": [
+      "M09.A03",
+      "M09.A02",
+      "M09.A07"
+     ],
+     "calls": [
+      {
+       "action": "M09.A03",
+       "args": {
+        "target": "contact"
+       }
+      },
+      {
+       "action": "M09.A02",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      },
+      {
+       "action": "M09.A07",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      },
+      {
+       "action": "M09.A03",
+       "args": {
+        "target": "contact"
+       }
+      },
+      {
+       "action": "M09.A02",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      },
+      {
+       "action": "M09.A07",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M09.A03",
+          "argsJson": "{\"target\":\"contact\",\"query\":\"Umbrella contacts\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M09.A03",
+          "argsJson": "{\"target\":\"contact\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M09.A02",
+          "argsJson": "{\"smartListId\":{\"$lookup\":{\"entity\":\"smart_list\",\"name\":\"Umbrella contacts\",\"where\":{\"target\":\"contact\"}}}}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M09.A07",
+          "argsJson": "{\"smartListId\":\"$s2.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "3 contacts are on the Umbrella contacts smart list.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s1: M09.A03 arg (args): Unrecognized key: \"query\"; arguments: target, status, limit"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 14118,
+     "ms": 14118,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "4d74c730e977",
+       "latencyMs": 4356,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12556,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 113,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "3e7de6124a8d",
+       "latencyMs": 4439,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 12709,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 185,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "399e1f2c9aa4",
+       "latencyMs": 5242,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12915,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 90,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 14118,
+    "firstReplyMs": 14118,
+    "plannerMs": 14037,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 6,
+    "clarifications": 0,
+    "usage": {
+     "input": 38180,
+     "cachedRead": 19584,
+     "cacheWrite": 0,
+     "output": 388,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-smartlist-count",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many contacts are on the Umbrella contacts smart list?",
+     "status": "done",
+     "reply": "3 contacts are on the Umbrella contacts smart list.\nSmart_list: count 3.",
+     "offered": [
+      "M09.A01",
+      "M09.A03",
+      "M09.A08",
+      "M02.A10",
+      "M09.A07",
+      "M09.A02",
+      "M09.A10",
+      "M01.A03",
+      "M46.A06",
+      "M01.A09",
+      "M01.A05",
+      "M10.A03",
+      "M01.A06",
+      "M01.A02",
+      "M02.A06",
+      "M15.A03",
+      "M50.A03",
+      "M50.A09"
+     ],
+     "planned": [
+      "M09.A03",
+      "M09.A02",
+      "M09.A07"
+     ],
+     "calls": [
+      {
+       "action": "M09.A03",
+       "args": {
+        "target": "contact"
+       }
+      },
+      {
+       "action": "M09.A02",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      },
+      {
+       "action": "M09.A07",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      },
+      {
+       "action": "M09.A03",
+       "args": {
+        "target": "contact"
+       }
+      },
+      {
+       "action": "M09.A02",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      },
+      {
+       "action": "M09.A07",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      }
+     ],
+     "plannerRounds": 3,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M09.A03",
+          "argsJson": "{\"target\":\"contact\",\"query\":\"Umbrella contacts\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "repair",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M09.A03",
+          "argsJson": "{\"target\":\"contact\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "action",
+          "action": "M09.A02",
+          "argsJson": "{\"smartListId\":\"$s1.items[0].id\"}"
+         },
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M09.A07",
+          "argsJson": "{\"smartListId\":\"$s2.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "answer after look",
+       "reply": {
+        "type": "answer",
+        "steps": null,
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": "3 contacts are on the Umbrella contacts smart list.",
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [
+      "step s1: M09.A03 arg (args): Unrecognized key: \"query\"; arguments: target, status, limit"
+     ],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 14233,
+     "ms": 14233,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "4d74c730e977",
+       "latencyMs": 4288,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12556,
+        "cachedRead": 3456,
+        "cacheWrite": 0,
+        "output": 113,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "repair",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "3e7de6124a8d",
+       "latencyMs": 4651,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": true,
+       "usage": {
+        "input": 12707,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 173,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "answer after look",
+       "call": 3,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "351799dec0b1",
+       "latencyMs": 5131,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 25831,
+        "cachedRead": 19200,
+        "cacheWrite": 0,
+        "output": 115,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 14233,
+    "firstReplyMs": 14233,
+    "plannerMs": 14070,
+    "plannerRounds": 3,
+    "modelCalls": 3,
+    "calls": 6,
+    "clarifications": 0,
+    "usage": {
+     "input": 51094,
+     "cachedRead": 29184,
+     "cacheWrite": 0,
+     "output": 401,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  },
+  {
+   "id": "cov-smartlist-count",
+   "category": "direct",
+   "pass": true,
+   "failures": [],
+   "failureClass": null,
+   "turns": [
+    {
+     "user": "How many contacts are on the Umbrella contacts smart list?",
+     "status": "done",
+     "reply": "Smart_list: count 3.",
+     "offered": [
+      "M09.A01",
+      "M09.A03",
+      "M09.A08",
+      "M02.A10",
+      "M09.A07",
+      "M09.A02",
+      "M09.A10",
+      "M01.A03",
+      "M46.A06",
+      "M01.A09",
+      "M01.A05",
+      "M10.A03",
+      "M01.A06",
+      "M01.A02",
+      "M02.A06",
+      "M15.A03",
+      "M50.A03",
+      "M50.A09"
+     ],
+     "planned": [
+      "M09.A07"
+     ],
+     "calls": [
+      {
+       "action": "M09.A03",
+       "args": {
+        "target": "contact"
+       }
+      },
+      {
+       "action": "M09.A07",
+       "args": {
+        "smartListId": "sl_1"
+       }
+      }
+     ],
+     "plannerRounds": 2,
+     "planner": [
+      {
+       "tier": "strong",
+       "round": "plan",
+       "reply": {
+        "type": "look",
+        "steps": [
+         {
+          "id": "s1",
+          "kind": "action",
+          "action": "M09.A03",
+          "argsJson": "{\"target\":\"contact\"}"
+         },
+         {
+          "id": "s2",
+          "kind": "resolve",
+          "entity": "smart_list",
+          "name": "Umbrella contacts",
+          "whereJson": "{\"target\":\"contact\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      },
+      {
+       "tier": "strong",
+       "round": "plan after look",
+       "reply": {
+        "type": "plan",
+        "steps": [
+         {
+          "id": "s3",
+          "kind": "action",
+          "action": "M09.A07",
+          "argsJson": "{\"smartListId\":\"$s2.id\"}"
+         }
+        ],
+        "question": null,
+        "options": null,
+        "reason": null,
+        "alternatives": null,
+        "query": null,
+        "text": null,
+        "outcome": {
+         "effect": "read",
+         "actions": [
+          "M09.A07"
+         ],
+         "destination": null,
+         "amends": false
+        },
+        "clarification": null,
+        "lookup": null,
+        "missing": null
+       }
+      }
+     ],
+     "compileErrors": [],
+     "errors": [],
+     "approvals": 0,
+     "firstReplyMs": 10959,
+     "ms": 10959,
+     "plannerCalls": [
+      {
+       "label": "plan",
+       "call": 1,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "4d74c730e977",
+       "latencyMs": 6435,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 25307,
+        "cachedRead": 18944,
+        "cacheWrite": 0,
+        "output": 153,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      },
+      {
+       "label": "plan after look",
+       "call": 2,
+       "model": "gpt-6-luna",
+       "systemHash": "e5cd6ea8bcb8",
+       "promptHash": "d19633f6a61e",
+       "latencyMs": 4456,
+       "attempts": 1,
+       "modelCalls": 1,
+       "repair": false,
+       "usage": {
+        "input": 12747,
+        "cachedRead": 6528,
+        "cacheWrite": 0,
+        "output": 112,
+        "thinking": 0,
+        "billing": "subscription",
+        "costUsd": null
+       }
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "ms": 10959,
+    "firstReplyMs": 10959,
+    "plannerMs": 10891,
+    "plannerRounds": 2,
+    "modelCalls": 2,
+    "calls": 2,
+    "clarifications": 0,
+    "usage": {
+     "input": 38054,
+     "cachedRead": 25472,
+     "cacheWrite": 0,
+     "output": 265,
+     "thinking": 0,
+     "costUsd": null,
+     "billing": "subscription"
+    }
+   },
+   "models": [
+    "gpt-6-luna"
+   ]
+  }
+ ]
+}

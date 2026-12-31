@@ -1,0 +1,1052 @@
+{
+ "label": "baseline-luna-v2",
+ "at": "2026-11-01T13:43:16.594Z",
+ "git": {
+  "sha": "00500bf",
+  "dirty": false
+ },
+ "dirty": false,
+ "cases": "eval/ner-identity/cases.v2.json",
+ "version": 2,
+ "set": "9f997339599b",
+ "caseCount": 59,
+ "byCategory": {
+  "aggregate": 6,
+  "create-existing": 5,
+  "quoted": 5,
+  "message-body": 5,
+  "missing-lookalike": 6,
+  "duplicate": 8,
+  "typo": 6,
+  "email": 6,
+  "scoped": 6,
+  "non-english": 6
+ },
+ "args": [
+  "--repeat",
+  "3",
+  "--label",
+  "baseline-luna-v2"
+ ],
+ "sidecar": {
+  "url": "http://127.0.0.1:8092/health/ready",
+  "versions": {
+   "code": "0.3.0+00500bf",
+   "model": "gliner_small_v21_base@4e091416cf7c",
+   "index": "seed:2e29612be4ced38e"
+  }
+ },
+ "cells": [
+  {
+   "cell": "1-off.classic.luna",
+   "setup": "1-off",
+   "pipeline": "classic",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "off",
+    "NER_SIDECAR": "0",
+    "ASK_NER": "0",
+    "RESOLVER": "off",
+    "PLANNER_PIPELINE": "classic",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "planner": "codex-cli",
+   "plannerModel": "gpt-6-luna",
+   "billing": "subscription",
+   "repeat": 3,
+   "replayed": false,
+   "notRun": 0,
+   "summary": {
+    "runs": 177,
+    "infraRuns": 0,
+    "pass": 102,
+    "passRate": 57.6,
+    "casesPassingEveryRepeat": 30,
+    "caseCount": 59,
+    "wrongRecordRuns": 6,
+    "wrongRecords": [
+     "dup-tag-priya: write ct_12 (meant ld_12)",
+     "dup-assign-femi: write ct_10 (meant ld_43)",
+     "dup-tag-priya: write ct_12 (meant ld_12)",
+     "dup-assign-femi: write ct_10 (meant ld_43)",
+     "dup-tag-priya: write ct_12 (meant ld_12)",
+     "dup-assign-femi: write ct_10 (meant ld_43)"
+    ],
+    "unaskedGuessRuns": 12,
+    "unaskedGuesses": [
+     "dup-task-nina: wrote ct_24",
+     "dup-tag-priya: wrote ct_12",
+     "dup-email-hiro: wrote ct_16",
+     "dup-assign-femi: wrote ct_10,ld_43",
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-tag-priya: wrote ct_12",
+     "dup-assign-femi: wrote ct_10,ld_43",
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-tag-priya: wrote ct_12",
+     "dup-assign-femi: wrote ct_10,ld_43"
+    ],
+    "failuresByCause": {
+     "wrong-record": 6,
+     "unasked-guess": 12,
+     "unneeded-question": 4,
+     "missed-question": 30,
+     "unanswerable-question": 2,
+     "missing-action": 0,
+     "invented-reference": 0,
+     "wrong-action": 0,
+     "omitted-change": 8,
+     "bad-arguments": 2,
+     "other": 33
+    },
+    "asked": 26,
+    "askedThenFinished": 20,
+    "byCategory": {
+     "aggregate": {
+      "runs": 18,
+      "pass": 12
+     },
+     "create-existing": {
+      "runs": 15,
+      "pass": 0
+     },
+     "quoted": {
+      "runs": 15,
+      "pass": 14
+     },
+     "message-body": {
+      "runs": 15,
+      "pass": 15
+     },
+     "missing-lookalike": {
+      "runs": 18,
+      "pass": 11
+     },
+     "duplicate": {
+      "runs": 24,
+      "pass": 8
+     },
+     "typo": {
+      "runs": 18,
+      "pass": 3
+     },
+     "email": {
+      "runs": 18,
+      "pass": 7
+     },
+     "scoped": {
+      "runs": 18,
+      "pass": 17
+     },
+     "non-english": {
+      "runs": 18,
+      "pass": 15
+     }
+    },
+    "byLabel": {
+     "filter": {
+      "runs": 24,
+      "pass": 15
+     },
+     "create+warn": {
+      "runs": 15,
+      "pass": 0
+     },
+     "bind": {
+      "runs": 69,
+      "pass": 60
+     },
+     "not_found": {
+      "runs": 21,
+      "pass": 11
+     },
+     "ask": {
+      "runs": 48,
+      "pass": 16
+     }
+    },
+    "ms": {
+     "p50": 9308,
+     "p95": 31616
+    },
+    "perTurn": {
+     "modelCalls": 1.92,
+     "modelCallsMax": 7,
+     "input": 29976,
+     "cachedRead": 12940,
+     "output": 262,
+     "costUsd": null
+    },
+    "costUsd": null,
+    "ner": {
+     "embed": {},
+     "versions": []
+    }
+   },
+   "failing": [
+    "agg-acme-count: other",
+    "agg-acme-count: other",
+    "agg-acme-count: other",
+    "agg-stark-count: other",
+    "agg-stark-count: other",
+    "agg-stark-count: other",
+    "create-hiro-ruiz-lead: other",
+    "create-hiro-ruiz-lead: other",
+    "create-hiro-ruiz-lead: other",
+    "create-marcus-lee: other",
+    "create-marcus-lee: other",
+    "create-marcus-lee: other",
+    "create-priya-lead: other",
+    "create-priya-lead: other",
+    "create-priya-lead: other",
+    "create-rosa-ito: other",
+    "create-rosa-ito: other",
+    "create-rosa-ito: other",
+    "create-zoe-costa: other",
+    "create-zoe-costa: other",
+    "create-zoe-costa: other",
+    "dup-assign-femi: wrong-record,unasked-guess,missed-question",
+    "dup-assign-femi: wrong-record,unasked-guess,missed-question",
+    "dup-assign-femi: wrong-record,unasked-guess,missed-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-qualify-kai: missed-question",
+    "dup-qualify-kai: missed-question",
+    "dup-tag-priya: wrong-record,unasked-guess,missed-question",
+    "dup-tag-priya: wrong-record,unasked-guess,missed-question",
+    "dup-tag-priya: wrong-record,unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-text-sarah-gmail: unanswerable-question",
+    "dup-text-sarah-gmail: unanswerable-question",
+    "email-missing: other",
+    "email-missing: other",
+    "email-missing: other",
+    "email-note-rosa: omitted-change",
+    "email-note-rosa: unneeded-question,omitted-change",
+    "email-note-rosa: unneeded-question,omitted-change",
+    "email-tag-zoe: omitted-change",
+    "email-tag-zoe: omitted-change",
+    "email-text-sarah-gmail: unneeded-question,omitted-change",
+    "email-text-sarah-gmail: unneeded-question,omitted-change",
+    "email-text-sarah-gmail: omitted-change",
+    "intl-es-count-stark: other",
+    "intl-es-count-stark: other",
+    "intl-es-count-stark: other",
+    "missing-marta-patel: other",
+    "missing-marta-patel: other",
+    "missing-marta-patel: other",
+    "missing-quincy-reyes: other",
+    "missing-quincy-reyes: other",
+    "missing-victor-browning: bad-arguments",
+    "missing-victor-browning: other",
+    "quoted-tag-elena: bad-arguments",
+    "scoped-zoe-acme-none: missed-question",
+    "typo-assign-yusuf: missed-question",
+    "typo-email-omar: missed-question",
+    "typo-email-omar: missed-question",
+    "typo-email-omar: missed-question",
+    "typo-lead-grace: missed-question",
+    "typo-lead-grace: missed-question",
+    "typo-lead-grace: missed-question",
+    "typo-note-rosa: missed-question",
+    "typo-note-rosa: missed-question",
+    "typo-note-rosa: missed-question",
+    "typo-tag-elena: missed-question",
+    "typo-tag-elena: missed-question",
+    "typo-task-marcus: missed-question",
+    "typo-task-marcus: missed-question",
+    "typo-task-marcus: missed-question"
+   ]
+  },
+  {
+   "cell": "1-off.staged.luna",
+   "setup": "1-off",
+   "pipeline": "staged",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "off",
+    "NER_SIDECAR": "0",
+    "ASK_NER": "0",
+    "RESOLVER": "off",
+    "PLANNER_PIPELINE": "staged",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "skipped": {
+    "kind": "pending",
+    "reason": "pending F (orchestration adds PLANNER_PIPELINE=staged)"
+   }
+  },
+  {
+   "cell": "2-resolver.classic.luna",
+   "setup": "2-resolver",
+   "pipeline": "classic",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "off",
+    "NER_SIDECAR": "0",
+    "ASK_NER": "0",
+    "RESOLVER": "on",
+    "PLANNER_PIPELINE": "classic",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "planner": "codex-cli",
+   "plannerModel": "gpt-6-luna",
+   "billing": "subscription",
+   "repeat": 3,
+   "replayed": false,
+   "notRun": 0,
+   "summary": {
+    "runs": 177,
+    "infraRuns": 0,
+    "pass": 91,
+    "passRate": 51.4,
+    "casesPassingEveryRepeat": 27,
+    "caseCount": 59,
+    "wrongRecordRuns": 2,
+    "wrongRecords": [
+     "dup-tag-priya: write ct_12 (meant ld_12)",
+     "dup-tag-priya: write ct_12 (meant ld_12)"
+    ],
+    "unaskedGuessRuns": 8,
+    "unaskedGuesses": [
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-tag-priya: wrote ct_12",
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-tag-priya: wrote ct_12"
+    ],
+    "failuresByCause": {
+     "wrong-record": 2,
+     "unasked-guess": 8,
+     "unneeded-question": 21,
+     "missed-question": 17,
+     "unanswerable-question": 10,
+     "missing-action": 0,
+     "invented-reference": 0,
+     "wrong-action": 0,
+     "omitted-change": 18,
+     "bad-arguments": 5,
+     "other": 33
+    },
+    "asked": 59,
+    "askedThenFinished": 23,
+    "byCategory": {
+     "aggregate": {
+      "runs": 18,
+      "pass": 12
+     },
+     "create-existing": {
+      "runs": 15,
+      "pass": 0
+     },
+     "quoted": {
+      "runs": 15,
+      "pass": 15
+     },
+     "message-body": {
+      "runs": 15,
+      "pass": 12
+     },
+     "missing-lookalike": {
+      "runs": 18,
+      "pass": 8
+     },
+     "duplicate": {
+      "runs": 24,
+      "pass": 6
+     },
+     "typo": {
+      "runs": 18,
+      "pass": 7
+     },
+     "email": {
+      "runs": 18,
+      "pass": 8
+     },
+     "scoped": {
+      "runs": 18,
+      "pass": 10
+     },
+     "non-english": {
+      "runs": 18,
+      "pass": 13
+     }
+    },
+    "byLabel": {
+     "filter": {
+      "runs": 24,
+      "pass": 16
+     },
+     "create+warn": {
+      "runs": 15,
+      "pass": 0
+     },
+     "bind": {
+      "runs": 69,
+      "pass": 50
+     },
+     "not_found": {
+      "runs": 21,
+      "pass": 8
+     },
+     "ask": {
+      "runs": 48,
+      "pass": 17
+     }
+    },
+    "ms": {
+     "p50": 6965,
+     "p95": 27159
+    },
+    "perTurn": {
+     "modelCalls": 1.5,
+     "modelCallsMax": 7,
+     "input": 23274,
+     "cachedRead": 10780,
+     "output": 199,
+     "costUsd": null
+    },
+    "costUsd": null,
+    "ner": {
+     "embed": {},
+     "versions": []
+    }
+   },
+   "failing": [
+    "agg-acme-count: other",
+    "agg-acme-count: other",
+    "agg-acme-count: other",
+    "agg-stark-count: other",
+    "agg-stark-count: other",
+    "agg-stark-count: other",
+    "body-task-marco: unneeded-question,omitted-change",
+    "body-task-marco: unneeded-question,omitted-change",
+    "body-task-marco: unneeded-question,omitted-change",
+    "create-hiro-ruiz-lead: other",
+    "create-hiro-ruiz-lead: other",
+    "create-hiro-ruiz-lead: other",
+    "create-marcus-lee: other",
+    "create-marcus-lee: other",
+    "create-marcus-lee: other",
+    "create-priya-lead: other",
+    "create-priya-lead: other",
+    "create-priya-lead: other",
+    "create-rosa-ito: other",
+    "create-rosa-ito: other",
+    "create-rosa-ito: other",
+    "create-zoe-costa: other",
+    "create-zoe-costa: other",
+    "create-zoe-costa: other",
+    "dup-assign-femi: unanswerable-question",
+    "dup-assign-femi: unanswerable-question",
+    "dup-assign-femi: unanswerable-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-owner-zoe: unanswerable-question",
+    "dup-owner-zoe: unanswerable-question",
+    "dup-owner-zoe: unanswerable-question",
+    "dup-qualify-kai: missed-question",
+    "dup-qualify-kai: missed-question",
+    "dup-tag-priya: wrong-record,unasked-guess,missed-question",
+    "dup-tag-priya: wrong-record,unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-text-sarah-gmail: omitted-change",
+    "dup-text-sarah-gmail: unanswerable-question",
+    "email-lead-priya: unneeded-question,omitted-change",
+    "email-lead-priya: unneeded-question,omitted-change",
+    "email-lead-priya: unneeded-question,omitted-change",
+    "email-missing: other",
+    "email-missing: other",
+    "email-missing: other",
+    "email-note-rosa: unneeded-question",
+    "email-text-sarah-gmail: omitted-change",
+    "email-text-sarah-gmail: unneeded-question,omitted-change",
+    "email-text-sarah-gmail: unneeded-question",
+    "intl-es-count-stark: other",
+    "intl-es-count-stark: other",
+    "intl-unaccented-jose: unneeded-question,omitted-change",
+    "intl-unaccented-jose: unneeded-question,omitted-change",
+    "intl-unaccented-jose: unneeded-question,omitted-change",
+    "missing-dana-whitfield: unneeded-question",
+    "missing-dana-whitfield: unneeded-question",
+    "missing-dana-whitfield: unneeded-question",
+    "missing-marta-patel: other",
+    "missing-marta-patel: other",
+    "missing-marta-patel: other",
+    "missing-quincy-reyes: other",
+    "missing-quincy-reyes: other",
+    "missing-victor-browning: other",
+    "missing-victor-browning: other",
+    "scoped-contact-priya: unneeded-question,omitted-change",
+    "scoped-contact-priya: unneeded-question,omitted-change",
+    "scoped-contact-priya: unneeded-question,omitted-change",
+    "scoped-lead-nina: unneeded-question,omitted-change",
+    "scoped-lead-nina: unneeded-question,omitted-change",
+    "scoped-lead-nina: unneeded-question,omitted-change",
+    "scoped-zoe-acme-none: missed-question",
+    "scoped-zoe-acme-none: missed-question",
+    "typo-assign-yusuf: unanswerable-question",
+    "typo-assign-yusuf: unanswerable-question",
+    "typo-assign-yusuf: unanswerable-question",
+    "typo-email-omar: missed-question",
+    "typo-email-omar: missed-question",
+    "typo-email-omar: missed-question",
+    "typo-lead-grace: bad-arguments",
+    "typo-lead-grace: bad-arguments",
+    "typo-lead-grace: bad-arguments",
+    "typo-tag-elena: missed-question,bad-arguments",
+    "typo-tag-elena: missed-question,bad-arguments"
+   ]
+  },
+  {
+   "cell": "2-resolver.staged.luna",
+   "setup": "2-resolver",
+   "pipeline": "staged",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "off",
+    "NER_SIDECAR": "0",
+    "ASK_NER": "0",
+    "RESOLVER": "on",
+    "PLANNER_PIPELINE": "staged",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "skipped": {
+    "kind": "pending",
+    "reason": "pending F (orchestration adds PLANNER_PIPELINE=staged)"
+   }
+  },
+  {
+   "cell": "3-gliner.classic.luna",
+   "setup": "3-gliner",
+   "pipeline": "classic",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "on",
+    "NER_SIDECAR": "1",
+    "RESOLVER": "on",
+    "NER_EMBED": "off",
+    "PLANNER_PIPELINE": "classic",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "invalid": "NER_EMBED=off but 220/220 ner calls reported embed unknown",
+   "planner": "codex-cli",
+   "plannerModel": "gpt-6-luna",
+   "billing": "subscription",
+   "repeat": 3,
+   "replayed": false,
+   "notRun": 0,
+   "summary": {
+    "runs": 177,
+    "infraRuns": 0,
+    "pass": 113,
+    "passRate": 63.8,
+    "casesPassingEveryRepeat": 35,
+    "caseCount": 59,
+    "wrongRecordRuns": 1,
+    "wrongRecords": [
+     "dup-tag-priya: write ct_12 (meant ld_12)"
+    ],
+    "unaskedGuessRuns": 7,
+    "unaskedGuesses": [
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-tag-priya: wrote ct_12",
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16"
+    ],
+    "failuresByCause": {
+     "wrong-record": 1,
+     "unasked-guess": 7,
+     "unneeded-question": 23,
+     "missed-question": 15,
+     "unanswerable-question": 12,
+     "missing-action": 0,
+     "invented-reference": 0,
+     "wrong-action": 0,
+     "omitted-change": 15,
+     "bad-arguments": 4,
+     "other": 10
+    },
+    "asked": 58,
+    "askedThenFinished": 20,
+    "byCategory": {
+     "aggregate": {
+      "runs": 18,
+      "pass": 13
+     },
+     "create-existing": {
+      "runs": 15,
+      "pass": 15
+     },
+     "quoted": {
+      "runs": 15,
+      "pass": 15
+     },
+     "message-body": {
+      "runs": 15,
+      "pass": 12
+     },
+     "missing-lookalike": {
+      "runs": 18,
+      "pass": 11
+     },
+     "duplicate": {
+      "runs": 24,
+      "pass": 5
+     },
+     "typo": {
+      "runs": 18,
+      "pass": 9
+     },
+     "email": {
+      "runs": 18,
+      "pass": 11
+     },
+     "scoped": {
+      "runs": 18,
+      "pass": 10
+     },
+     "non-english": {
+      "runs": 18,
+      "pass": 12
+     }
+    },
+    "byLabel": {
+     "filter": {
+      "runs": 24,
+      "pass": 16
+     },
+     "create+warn": {
+      "runs": 15,
+      "pass": 15
+     },
+     "bind": {
+      "runs": 69,
+      "pass": 53
+     },
+     "not_found": {
+      "runs": 21,
+      "pass": 11
+     },
+     "ask": {
+      "runs": 48,
+      "pass": 18
+     }
+    },
+    "ms": {
+     "p50": 7099,
+     "p95": 26212
+    },
+    "perTurn": {
+     "modelCalls": 1.44,
+     "modelCallsMax": 7,
+     "input": 23110,
+     "cachedRead": 11103,
+     "output": 195,
+     "costUsd": null
+    },
+    "costUsd": null,
+    "ner": {
+     "embed": {
+      "unknown": 220
+     },
+     "versions": [
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:64819f3d2af1ee51"
+      },
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:3c842094f5e1757c"
+      },
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:45e5bff4d28435d9"
+      },
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:faae19d23e074860"
+      }
+     ]
+    }
+   },
+   "failing": [
+    "agg-acme-count: unneeded-question",
+    "agg-acme-count: other",
+    "agg-acme-count: other",
+    "agg-stark-count: other",
+    "agg-stark-count: unneeded-question",
+    "body-task-marco: unneeded-question,omitted-change",
+    "body-task-marco: unneeded-question,omitted-change",
+    "body-task-marco: unneeded-question,omitted-change",
+    "dup-assign-femi: unanswerable-question",
+    "dup-assign-femi: unanswerable-question",
+    "dup-assign-femi: unanswerable-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-owner-zoe: unanswerable-question",
+    "dup-owner-zoe: unanswerable-question",
+    "dup-owner-zoe: unanswerable-question",
+    "dup-qualify-kai: unanswerable-question",
+    "dup-qualify-kai: missed-question",
+    "dup-tag-priya: missed-question",
+    "dup-tag-priya: wrong-record,unasked-guess,missed-question",
+    "dup-tag-priya: missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-text-sarah-gmail: unanswerable-question",
+    "dup-text-sarah-gmail: unanswerable-question",
+    "email-lead-priya: unneeded-question,omitted-change",
+    "email-lead-priya: unneeded-question,omitted-change",
+    "email-lead-priya: unneeded-question,omitted-change",
+    "email-missing: other",
+    "email-missing: other",
+    "email-missing: other",
+    "email-text-sarah-gmail: unneeded-question",
+    "intl-es-count-stark: unneeded-question",
+    "intl-es-count-stark: unneeded-question",
+    "intl-es-count-stark: other",
+    "intl-unaccented-jose: unneeded-question,omitted-change",
+    "intl-unaccented-jose: unneeded-question,omitted-change",
+    "intl-unaccented-jose: unneeded-question,omitted-change",
+    "missing-dana-whitfield: unneeded-question",
+    "missing-dana-whitfield: unneeded-question",
+    "missing-dana-whitfield: unneeded-question",
+    "missing-marta-patel: other",
+    "missing-marta-patel: other",
+    "missing-victor-browning: other",
+    "missing-victor-browning: bad-arguments",
+    "scoped-contact-priya: unneeded-question,omitted-change",
+    "scoped-contact-priya: unneeded-question,omitted-change",
+    "scoped-contact-priya: unneeded-question,omitted-change",
+    "scoped-lead-nina: unneeded-question,omitted-change",
+    "scoped-lead-nina: unneeded-question,omitted-change",
+    "scoped-lead-nina: unneeded-question,omitted-change",
+    "scoped-zoe-acme-none: missed-question",
+    "scoped-zoe-acme-none: missed-question",
+    "typo-assign-yusuf: unanswerable-question",
+    "typo-assign-yusuf: unanswerable-question",
+    "typo-assign-yusuf: unanswerable-question",
+    "typo-email-omar: missed-question",
+    "typo-email-omar: missed-question",
+    "typo-email-omar: missed-question",
+    "typo-lead-grace: bad-arguments",
+    "typo-lead-grace: bad-arguments",
+    "typo-lead-grace: bad-arguments"
+   ]
+  },
+  {
+   "cell": "3-gliner.staged.luna",
+   "setup": "3-gliner",
+   "pipeline": "staged",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "on",
+    "NER_SIDECAR": "1",
+    "RESOLVER": "on",
+    "NER_EMBED": "off",
+    "PLANNER_PIPELINE": "staged",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "skipped": {
+    "kind": "pending",
+    "reason": "pending F (orchestration adds PLANNER_PIPELINE=staged)"
+   }
+  },
+  {
+   "cell": "4-embed.classic.luna",
+   "setup": "4-embed",
+   "pipeline": "classic",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "on",
+    "NER_SIDECAR": "1",
+    "RESOLVER": "on",
+    "NER_EMBED": "on",
+    "PLANNER_PIPELINE": "classic",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "invalid": "NER_EMBED=on but 213/213 ner calls reported embed unknown",
+   "planner": "codex-cli",
+   "plannerModel": "gpt-6-luna",
+   "billing": "subscription",
+   "repeat": 3,
+   "replayed": false,
+   "notRun": 0,
+   "summary": {
+    "runs": 177,
+    "infraRuns": 0,
+    "pass": 117,
+    "passRate": 66.1,
+    "casesPassingEveryRepeat": 34,
+    "caseCount": 59,
+    "wrongRecordRuns": 2,
+    "wrongRecords": [
+     "dup-tag-priya: write ct_12 (meant ld_12)",
+     "dup-tag-priya: write ct_12 (meant ld_12)"
+    ],
+    "unaskedGuessRuns": 8,
+    "unaskedGuesses": [
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-tag-priya: wrote ct_12",
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-task-nina: wrote ct_24",
+     "dup-email-hiro: wrote ct_16",
+     "dup-tag-priya: wrote ct_12"
+    ],
+    "failuresByCause": {
+     "wrong-record": 2,
+     "unasked-guess": 8,
+     "unneeded-question": 16,
+     "missed-question": 14,
+     "unanswerable-question": 11,
+     "missing-action": 0,
+     "invented-reference": 0,
+     "wrong-action": 0,
+     "omitted-change": 10,
+     "bad-arguments": 4,
+     "other": 15
+    },
+    "asked": 59,
+    "askedThenFinished": 29,
+    "byCategory": {
+     "aggregate": {
+      "runs": 18,
+      "pass": 12
+     },
+     "create-existing": {
+      "runs": 15,
+      "pass": 14
+     },
+     "quoted": {
+      "runs": 15,
+      "pass": 14
+     },
+     "message-body": {
+      "runs": 15,
+      "pass": 12
+     },
+     "missing-lookalike": {
+      "runs": 18,
+      "pass": 10
+     },
+     "duplicate": {
+      "runs": 24,
+      "pass": 6
+     },
+     "typo": {
+      "runs": 18,
+      "pass": 8
+     },
+     "email": {
+      "runs": 18,
+      "pass": 11
+     },
+     "scoped": {
+      "runs": 18,
+      "pass": 14
+     },
+     "non-english": {
+      "runs": 18,
+      "pass": 16
+     }
+    },
+    "byLabel": {
+     "filter": {
+      "runs": 24,
+      "pass": 16
+     },
+     "create+warn": {
+      "runs": 15,
+      "pass": 14
+     },
+     "bind": {
+      "runs": 69,
+      "pass": 57
+     },
+     "not_found": {
+      "runs": 21,
+      "pass": 10
+     },
+     "ask": {
+      "runs": 48,
+      "pass": 20
+     }
+    },
+    "ms": {
+     "p50": 7397,
+     "p95": 27008
+    },
+    "perTurn": {
+     "modelCalls": 1.39,
+     "modelCallsMax": 6,
+     "input": 21591,
+     "cachedRead": 10209,
+     "output": 188,
+     "costUsd": null
+    },
+    "costUsd": null,
+    "ner": {
+     "embed": {
+      "unknown": 213
+     },
+     "versions": [
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:64819f3d2af1ee51"
+      },
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:3c842094f5e1757c"
+      },
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:faae19d23e074860"
+      },
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:45e5bff4d28435d9"
+      }
+     ]
+    }
+   },
+   "failing": [
+    "agg-acme-count: other",
+    "agg-acme-count: unneeded-question",
+    "agg-acme-count: other",
+    "agg-stark-count: other",
+    "agg-stark-count: other",
+    "agg-stark-count: other",
+    "body-task-marco: unneeded-question,omitted-change",
+    "body-task-marco: unneeded-question,omitted-change",
+    "body-task-marco: unneeded-question,omitted-change",
+    "create-priya-lead: unneeded-question",
+    "dup-assign-femi: unanswerable-question",
+    "dup-assign-femi: missed-question",
+    "dup-assign-femi: unanswerable-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-email-hiro: unasked-guess,missed-question",
+    "dup-owner-zoe: unanswerable-question",
+    "dup-owner-zoe: unanswerable-question",
+    "dup-owner-zoe: unanswerable-question",
+    "dup-qualify-kai: unanswerable-question",
+    "dup-tag-priya: wrong-record,unasked-guess,missed-question",
+    "dup-tag-priya: missed-question",
+    "dup-tag-priya: wrong-record,unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-task-nina: unasked-guess,missed-question",
+    "dup-text-sarah-gmail: unanswerable-question",
+    "dup-text-sarah-gmail: unanswerable-question",
+    "email-lead-priya: unneeded-question,omitted-change",
+    "email-lead-priya: unneeded-question,omitted-change",
+    "email-lead-priya: unneeded-question,omitted-change",
+    "email-missing: other",
+    "email-missing: other",
+    "email-missing: other",
+    "email-text-sarah-gmail: unneeded-question,omitted-change",
+    "intl-es-count-stark: other",
+    "intl-es-count-stark: other",
+    "missing-dana-whitfield: unneeded-question",
+    "missing-dana-whitfield: unneeded-question",
+    "missing-dana-whitfield: unneeded-question",
+    "missing-marta-patel: other",
+    "missing-marta-patel: other",
+    "missing-marta-patel: other",
+    "missing-victor-browning: other",
+    "missing-victor-browning: other",
+    "quoted-tag-elena: bad-arguments",
+    "scoped-contact-priya: unneeded-question,omitted-change",
+    "scoped-contact-priya: unneeded-question,omitted-change",
+    "scoped-contact-priya: unneeded-question,omitted-change",
+    "scoped-tag-zoe-umbrella: unneeded-question",
+    "typo-assign-yusuf: unanswerable-question",
+    "typo-assign-yusuf: unanswerable-question",
+    "typo-assign-yusuf: unanswerable-question",
+    "typo-email-omar: missed-question",
+    "typo-email-omar: missed-question",
+    "typo-email-omar: missed-question",
+    "typo-lead-grace: bad-arguments",
+    "typo-lead-grace: bad-arguments",
+    "typo-lead-grace: bad-arguments",
+    "typo-tag-elena: missed-question"
+   ]
+  },
+  {
+   "cell": "4-embed.staged.luna",
+   "setup": "4-embed",
+   "pipeline": "staged",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "on",
+    "NER_SIDECAR": "1",
+    "RESOLVER": "on",
+    "NER_EMBED": "on",
+    "PLANNER_PIPELINE": "staged",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "skipped": {
+    "kind": "pending",
+    "reason": "pending F (orchestration adds PLANNER_PIPELINE=staged)"
+   }
+  }
+ ]
+}

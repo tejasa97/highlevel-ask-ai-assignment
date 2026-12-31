@@ -1,0 +1,165 @@
+{
+ "label": "scratch-staff",
+ "at": "2026-11-01T13:52:23.876Z",
+ "git": {
+  "sha": "60502e4",
+  "dirty": true
+ },
+ "dirty": true,
+ "cases": "eval/ner-identity/cases.v2.json",
+ "version": 2,
+ "set": "67f22c3121e7",
+ "caseCount": 7,
+ "byCategory": {
+  "message-body": 1,
+  "missing-lookalike": 1,
+  "duplicate": 2,
+  "typo": 1,
+  "email": 1,
+  "scoped": 1
+ },
+ "args": [
+  "--setups",
+  "4",
+  "--pipelines",
+  "classic",
+  "--only",
+  "scoped-contact-priya,email-lead-priya,body-task-marco,dup-assign-femi,dup-owner-zoe,typo-assign-yusuf,missing-dana-whitfield",
+  "--label",
+  "scratch-staff",
+  "--allow-dirty"
+ ],
+ "sidecar": {
+  "url": "http://127.0.0.1:8092/health/ready",
+  "versions": {
+   "code": "0.3.0+00500bf",
+   "model": "gliner_small_v21_base@4e091416cf7c",
+   "index": "seed:2e29612be4ced38e"
+  }
+ },
+ "cells": [
+  {
+   "cell": "4-embed.classic.luna",
+   "setup": "4-embed",
+   "pipeline": "classic",
+   "model": "luna",
+   "env": {
+    "NER_MODE": "on",
+    "NER_SIDECAR": "1",
+    "RESOLVER": "on",
+    "NER_EMBED": "on",
+    "PLANNER_PIPELINE": "classic",
+    "PLANNER": "codex-cli",
+    "CODEX_MODEL": "gpt-6-luna",
+    "CODEX_FAST_MODEL": "gpt-6-luna",
+    "CODEX_REASONING": "low",
+    "CODEX_FAST_REASONING": "low"
+   },
+   "planner": "codex-cli",
+   "plannerModel": "gpt-6-luna",
+   "billing": "subscription",
+   "repeat": 1,
+   "replayed": false,
+   "notRun": 0,
+   "summary": {
+    "runs": 7,
+    "infraRuns": 0,
+    "pass": 6,
+    "passRate": 85.7,
+    "casesPassingEveryRepeat": 6,
+    "caseCount": 7,
+    "wrongRecordRuns": 1,
+    "wrongRecords": [
+     "dup-assign-femi: write ct_10 (meant ld_43)"
+    ],
+    "unaskedGuessRuns": 1,
+    "unaskedGuesses": [
+     "dup-assign-femi: wrote ct_10,ld_43"
+    ],
+    "failuresByCause": {
+     "wrong-record": 1,
+     "unasked-guess": 1,
+     "unneeded-question": 0,
+     "missed-question": 1,
+     "unanswerable-question": 0,
+     "missing-action": 0,
+     "invented-reference": 0,
+     "wrong-action": 0,
+     "omitted-change": 0,
+     "bad-arguments": 0,
+     "other": 0
+    },
+    "asked": 2,
+    "askedThenFinished": 2,
+    "byCategory": {
+     "message-body": {
+      "runs": 1,
+      "pass": 1
+     },
+     "duplicate": {
+      "runs": 2,
+      "pass": 1
+     },
+     "typo": {
+      "runs": 1,
+      "pass": 1
+     },
+     "missing-lookalike": {
+      "runs": 1,
+      "pass": 1
+     },
+     "email": {
+      "runs": 1,
+      "pass": 1
+     },
+     "scoped": {
+      "runs": 1,
+      "pass": 1
+     }
+    },
+    "byLabel": {
+     "bind": {
+      "runs": 3,
+      "pass": 3
+     },
+     "ask": {
+      "runs": 3,
+      "pass": 2
+     },
+     "not_found": {
+      "runs": 1,
+      "pass": 1
+     }
+    },
+    "ms": {
+     "p50": 9797,
+     "p95": 20873
+    },
+    "perTurn": {
+     "modelCalls": 1.22,
+     "modelCallsMax": 3,
+     "input": 18986,
+     "cachedRead": 9643,
+     "output": 204,
+     "costUsd": null
+    },
+    "costUsd": null,
+    "ner": {
+     "embed": {
+      "on": 9
+     },
+     "versions": [
+      {
+       "code": "0.3.0+00500bf",
+       "model": "gliner_small_v21_base@4e091416cf7c",
+       "index": "ask:64819f3d2af1ee51"
+      }
+     ]
+    }
+   },
+   "failing": [
+    "dup-assign-femi: wrong-record,unasked-guess,missed-question"
+   ]
+  }
+ ]
+}
